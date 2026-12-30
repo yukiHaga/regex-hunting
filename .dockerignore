@@ -1,0 +1,31 @@
+# Git 履歴やエディタ設定（サイズ削減）
+.git
+.gitignore
+.github
+.vscode
+.idea
+
+# Docker 関連ファイル自身
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# ログ・一時ファイル・ローカルDB（ビルドキャッシュ無効化＆肥大化防止）
+log/*
+tmp/*
+storage/*
+db/*.sqlite3*
+!/log/.keep
+!/tmp/.keep
+!/storage/.keep
+
+# 機密情報（絶対にイメージに焼き込まない）
+.env*
+config/master.key
+config/credentials/*.key
+
+# フロントエンドやテスト関連（API専用Railsの場合）
+node_modules
+coverage
+spec
+test
