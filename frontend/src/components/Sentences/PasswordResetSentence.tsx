@@ -15,11 +15,9 @@ const PasswordResetSentenceWrapper = styled(DescriptionWrapper)`
 
 export const PasswordResetSentence = (): JSX.Element => {
   return (
-    <>
-      <PasswordResetSentenceWrapper>
-        パスワードを忘れた場合は
-        <BlueBaseLink to={'/users/password/new'}>こちら</BlueBaseLink>
-      </PasswordResetSentenceWrapper>
-    </>
+    <PasswordResetSentenceWrapper>
+      パスワードを忘れた場合は
+      <BlueBaseLink to={'/users/password/new'}>こちら</BlueBaseLink>
+    </PasswordResetSentenceWrapper>
   );
 };

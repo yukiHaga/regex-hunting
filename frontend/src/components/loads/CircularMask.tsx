@@ -11,10 +11,8 @@ const CustomDiv = styled.div`
 
 export const CircularMask = (): JSX.Element => {
   return (
-    <>
-      <CustomDiv>
-        <CircularProgress />
-      </CustomDiv>
-    </>
+    <CustomDiv>
+      <CircularProgress />
+    </CustomDiv>
   );
 };

@@ -15,7 +15,7 @@ import { HTTP_STATUS_CODE } from '../../constants';
 // タイトルを設定した情報を取得するapiコール関数
 import { patchTitleSetting } from '../../apis/titleSetting';
 
-import { SetMyPageState } from '../../types/containers/myPages';
+import type { SetMyPageState } from '../../types/containers/myPages';
 
 const TitleSettingButtonWrapper = styled(BaseLink)<{ disabled: boolean }>`
   border-style: none;
@@ -108,10 +108,8 @@ export const TitleSettingButton = ({
   };
 
   return (
-    <>
-      <TitleSettingButtonWrapper to={'/my-page'} onClick={handleTitleSetting} disabled={disabled}>
-        <TitleSettingButtonTextWrapper>称号を変更する</TitleSettingButtonTextWrapper>
-      </TitleSettingButtonWrapper>
-    </>
+    <TitleSettingButtonWrapper to={'/my-page'} onClick={handleTitleSetting} disabled={disabled}>
+      <TitleSettingButtonTextWrapper>称号を変更する</TitleSettingButtonTextWrapper>
+    </TitleSettingButtonWrapper>
   );
 };

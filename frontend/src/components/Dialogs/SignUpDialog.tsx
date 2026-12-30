@@ -97,7 +97,7 @@ export const SignUpDialog = ({ isOpen, onClose, onClick }: SignUpDialogArg): JSX
   const { requestUserState, dispatch, requestUserActionTyps } = useContext(UserContext);
 
   // navigate
-  let navigate = useNavigate();
+  const navigate = useNavigate();
 
   // useForm
   const {

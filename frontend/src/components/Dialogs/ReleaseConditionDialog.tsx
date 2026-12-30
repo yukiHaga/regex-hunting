@@ -26,7 +26,7 @@ import DarkManhoodBackground from '../../images/dark_manhood_background.jpg';
 import DarkSelfEffacementBackground from '../../images/dark_self_effacement_background.jpg';
 import DarkHeroBackground from '../../images/dark_hero_background.jpg';
 
-import { SetMyPageState } from '../../types/containers/myPages';
+import type { SetMyPageState } from '../../types/containers/myPages';
 
 const CustomDialogInnerWrapper = styled.div<{ name: string }>`
   border-radius: 3px;

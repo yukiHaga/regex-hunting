@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { COLORS } from '../../style_constants';
 
 // gameStateの型
-import { SetGameState } from '../../types/containers/games';
+import type { SetGameState } from '../../types/containers/games';
 
 const FinallyGameRestartButtonWrapper = styled.div<{ slideNum: number | undefined }>`
   margin-top: 2%;
@@ -52,13 +52,11 @@ export const FinallyGameRestartButton = ({
   };
 
   return (
-    <>
-      <FinallyGameRestartButtonWrapper
-        onClick={() => handleFinallyRestart(setGameState)}
-        slideNum={slideNum}
-      >
-        <FinallyGameRestartButtonTextWrapper>ゲームを再開する</FinallyGameRestartButtonTextWrapper>
-      </FinallyGameRestartButtonWrapper>
-    </>
+    <FinallyGameRestartButtonWrapper
+      onClick={() => handleFinallyRestart(setGameState)}
+      slideNum={slideNum}
+    >
+      <FinallyGameRestartButtonTextWrapper>ゲームを再開する</FinallyGameRestartButtonTextWrapper>
+    </FinallyGameRestartButtonWrapper>
   );
 };

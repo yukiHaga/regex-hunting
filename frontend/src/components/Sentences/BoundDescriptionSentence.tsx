@@ -31,10 +31,8 @@ const BouncyDiv = styled.div`
 
 export const BoundDescriptionSentence = (): JSX.Element => {
   return (
-    <>
-      <BouncyDiv>
-        <BoundDescriptionSentenceWrapper>⬇︎ What's Regex Hunting？⬇︎</BoundDescriptionSentenceWrapper>
-      </BouncyDiv>
-    </>
+    <BouncyDiv>
+      <BoundDescriptionSentenceWrapper>⬇︎ What's Regex Hunting？⬇︎</BoundDescriptionSentenceWrapper>
+    </BouncyDiv>
   );
 };

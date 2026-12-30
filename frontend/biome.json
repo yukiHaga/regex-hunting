@@ -7,7 +7,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!pnpm-lock.yaml", "!public"]
+    "includes": ["**", "!pnpm-lock.yaml", "!public", "!src/images"]
   },
   "formatter": {
     "indentStyle": "space",
@@ -26,5 +26,36 @@
   },
   "assist": {
     "enabled": false
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["index.html"],
+      "linter": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": ["src/apis/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/components/Dialogs/*GameDescriptionDialog.tsx",
+        "src/components/Dialogs/CheckMetaDialog.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noSuspiciousSemicolonInJsx": "off"
+          }
+        }
+      }
+    }
+  ]
 }

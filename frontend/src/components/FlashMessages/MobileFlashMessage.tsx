@@ -38,25 +38,23 @@ export const MobileFlashMessage = ({
   }, [display]);
 
   return (
-    <>
-      <Snackbar
-        open={open}
-        autoHideDuration={3000}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        sx={{
-          position: 'fixed',
-          zIndex: 1100,
-          top: { xs: '10%', md: '11%' },
-        }}
-        onClose={handleClose}
-      >
-        <Alert variant="filled" severity="success">
-          {message}
-        </Alert>
-      </Snackbar>
-    </>
+    <Snackbar
+      open={open}
+      autoHideDuration={3000}
+      anchorOrigin={{
+        vertical: 'top',
+        horizontal: 'right',
+      }}
+      sx={{
+        position: 'fixed',
+        zIndex: 1100,
+        top: { xs: '10%', md: '11%' },
+      }}
+      onClose={handleClose}
+    >
+      <Alert variant="filled" severity="success">
+        {message}
+      </Alert>
+    </Snackbar>
   );
 };

@@ -33,25 +33,23 @@ export const SessionFlashMessage = ({
   };
 
   return (
-    <>
-      <Snackbar
-        open={open}
-        autoHideDuration={3000}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        sx={{
-          position: 'fixed',
-          zIndex: 1100,
-          top: { xs: '10%', md: '12%' },
-        }}
-        onClose={handleClose}
-      >
-        <Alert variant="filled" severity={collorFunc(state)}>
-          {state?.success}
-        </Alert>
-      </Snackbar>
-    </>
+    <Snackbar
+      open={open}
+      autoHideDuration={3000}
+      anchorOrigin={{
+        vertical: 'top',
+        horizontal: 'right',
+      }}
+      sx={{
+        position: 'fixed',
+        zIndex: 1100,
+        top: { xs: '10%', md: '12%' },
+      }}
+      onClose={handleClose}
+    >
+      <Alert variant="filled" severity={collorFunc(state)}>
+        {state?.success}
+      </Alert>
+    </Snackbar>
   );
 };

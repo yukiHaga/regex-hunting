@@ -22,10 +22,6 @@ const SubTitleSentenceWrapper = styled.div`
 
 export const SubTitleSentence = memo(
   ({ color, children }: { color: string; children: ReactNode }): JSX.Element => {
-    return (
-      <>
-        <SubTitleSentenceWrapper color={color}>{children}</SubTitleSentenceWrapper>
-      </>
-    );
+    return <SubTitleSentenceWrapper color={color}>{children}</SubTitleSentenceWrapper>;
   },
 );

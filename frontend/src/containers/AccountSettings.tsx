@@ -110,22 +110,20 @@ export const AccountSettings = (): JSX.Element => {
   // マウント時には、フォームがマウントされるが、すぐにCircularが表示される。
   // その後、フォームがまたマウントされる
   return (
-    <>
-      <CustomWrapper>
-        {requestState === REQUEST_STATE.LOADING ? (
-          <CircularMask />
-        ) : (
-          <>
-            <Header />
-            <MainWrapper>
-              <AccountSettingBox requestUserState={requestUserState} user={user} />
-            </MainWrapper>
-            <BottomWrapper>
-              <Footer />
-            </BottomWrapper>
-          </>
-        )}
-      </CustomWrapper>
-    </>
+    <CustomWrapper>
+      {requestState === REQUEST_STATE.LOADING ? (
+        <CircularMask />
+      ) : (
+        <>
+          <Header />
+          <MainWrapper>
+            <AccountSettingBox requestUserState={requestUserState} user={user} />
+          </MainWrapper>
+          <BottomWrapper>
+            <Footer />
+          </BottomWrapper>
+        </>
+      )}
+    </CustomWrapper>
   );
 };

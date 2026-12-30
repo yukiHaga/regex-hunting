@@ -10,7 +10,7 @@ declare global {
 export const useTracking = (
   trackingId: string | undefined = import.meta.env.VITE_G_TRACKING_ID,
 ) => {
-  let location = useLocation();
+  const location = useLocation();
 
   useEffect(() => {
     if (!window.gtag) return;

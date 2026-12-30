@@ -28,10 +28,8 @@ export const GameStartDescriptionSentence = ({
   children: ReactNode;
 }): JSX.Element => {
   return (
-    <>
-      <GameStartDescriptionWrapper>
-        <GameStartDescriptionSentenceWrapper>{children}</GameStartDescriptionSentenceWrapper>
-      </GameStartDescriptionWrapper>
-    </>
+    <GameStartDescriptionWrapper>
+      <GameStartDescriptionSentenceWrapper>{children}</GameStartDescriptionSentenceWrapper>
+    </GameStartDescriptionWrapper>
   );
 };

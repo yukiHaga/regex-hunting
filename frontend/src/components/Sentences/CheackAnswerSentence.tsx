@@ -11,7 +11,7 @@ import { BlueBaseLink } from '../shared_style';
 import { COLORS } from '../../style_constants';
 
 // setGameStateの型
-import { SetGameState } from '../../types/containers/games';
+import type { SetGameState } from '../../types/containers/games';
 
 // SignUpSentenceWrapepr
 const CheackAnswerSentenceWrapper = styled(DescriptionWrapper)`
@@ -32,12 +32,10 @@ export const CheackAnswerSentence = ({ setGameState }: CheackAnswerSentenceArg):
   };
 
   return (
-    <>
-      <CheackAnswerSentenceWrapper>
-        <BlueBaseLink to={'#'} onClick={handleAnswer}>
-          答えを確認する
-        </BlueBaseLink>
-      </CheackAnswerSentenceWrapper>
-    </>
+    <CheackAnswerSentenceWrapper>
+      <BlueBaseLink to={'#'} onClick={handleAnswer}>
+        答えを確認する
+      </BlueBaseLink>
+    </CheackAnswerSentenceWrapper>
   );
 };

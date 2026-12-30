@@ -19,7 +19,7 @@ import { DescriptionWrapper } from '../shared_style';
 
 import { WIDTH } from '../../style_constants';
 
-import { SetMyPageState } from '../../types/containers/myPages';
+import type { SetMyPageState } from '../../types/containers/myPages';
 
 const TitleLineWrapper = styled.div`
   display: flex;

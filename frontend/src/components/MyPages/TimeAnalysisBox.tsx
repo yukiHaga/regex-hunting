@@ -60,39 +60,37 @@ export const TimeAnalysisBox = memo(({ time }: { time: number }): JSX.Element =>
   }, [formatMin]);
 
   return (
-    <>
-      <TimeAnalysisBoxWrapper>
-        <CircularProgressbarWithChildren
-          value={timeState ? timeState : 0}
-          strokeWidth={4}
-          styles={buildStyles({
-            // Rotation of path and trail, in number of turns (0-1)
-            rotation: 0,
+    <TimeAnalysisBoxWrapper>
+      <CircularProgressbarWithChildren
+        value={timeState ? timeState : 0}
+        strokeWidth={4}
+        styles={buildStyles({
+          // Rotation of path and trail, in number of turns (0-1)
+          rotation: 0,
 
-            // Whether to use rounded or flat corners on the ends - can use 'butt' or 'round'
-            strokeLinecap: 'round',
+          // Whether to use rounded or flat corners on the ends - can use 'butt' or 'round'
+          strokeLinecap: 'round',
 
-            // How long animation takes to go from one percentage to another, in seconds
-            pathTransitionDuration: 0.7,
+          // How long animation takes to go from one percentage to another, in seconds
+          pathTransitionDuration: 0.7,
 
-            // Can specify path transition in more detail, or remove it entirely
-            // pathTransition: 'none',
+          // Can specify path transition in more detail, or remove it entirely
+          // pathTransition: 'none',
 
-            // Colors
-            pathColor: `${COLORS.MAIN}`,
-            textColor: `${COLORS.MAIN}`,
-            trailColor: '#d6d6d6',
-            backgroundColor: '#3e98c7',
-          })}
-          maxValue={60}
-        >
-          <ContentTitleWrapper>プレイ時間</ContentTitleWrapper>
-          <ContentTimeWrapper>
-            {timeState ? timeState : 0}
-            <CustomSpan>分</CustomSpan>
-          </ContentTimeWrapper>
-        </CircularProgressbarWithChildren>
-      </TimeAnalysisBoxWrapper>
-    </>
+          // Colors
+          pathColor: `${COLORS.MAIN}`,
+          textColor: `${COLORS.MAIN}`,
+          trailColor: '#d6d6d6',
+          backgroundColor: '#3e98c7',
+        })}
+        maxValue={60}
+      >
+        <ContentTitleWrapper>プレイ時間</ContentTitleWrapper>
+        <ContentTimeWrapper>
+          {timeState ? timeState : 0}
+          <CustomSpan>分</CustomSpan>
+        </ContentTimeWrapper>
+      </CircularProgressbarWithChildren>
+    </TimeAnalysisBoxWrapper>
   );
 });

@@ -32,7 +32,7 @@ import { getMonsterName } from '../../functions/getMonsterName';
 import { getClearTime } from '../../functions/getClearTime';
 
 // GameClearDialogの引数の型
-import { GameClearDialogArg } from '../../types/components/dialogs';
+import type { GameClearDialogArg } from '../../types/components/dialogs';
 
 const CustomDialogInnerWrapper = styled.div`
   width: 40vw;

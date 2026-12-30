@@ -87,15 +87,9 @@ type TitleCardArg = {
 
 export const TitleCard = memo(({ name, releaseDate, onClick }: TitleCardArg): JSX.Element => {
   return (
-    <>
-      <InnerTitleCardWrapper onClick={onClick} name={name}>
-        {!releaseDate && (
-          <>
-            <MaskTitleCardWrapper />
-          </>
-        )}
-        <TitleCardSentenceWrapper>{name}</TitleCardSentenceWrapper>
-      </InnerTitleCardWrapper>
-    </>
+    <InnerTitleCardWrapper onClick={onClick} name={name}>
+      {!releaseDate && <MaskTitleCardWrapper />}
+      <TitleCardSentenceWrapper>{name}</TitleCardSentenceWrapper>
+    </InnerTitleCardWrapper>
   );
 });

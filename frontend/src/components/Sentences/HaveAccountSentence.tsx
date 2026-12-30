@@ -20,13 +20,11 @@ type HaveAccountSentenceArg = {
 
 export const HaveAccountSentence = ({ onClick }: HaveAccountSentenceArg): JSX.Element => {
   return (
-    <>
-      <HaveAccountSentenceWrapper>
-        すでにアカウントをお持ちですか？&nbsp;&nbsp;
-        <BlueBaseLink to={'#'} onClick={onClick}>
-          ログイン
-        </BlueBaseLink>
-      </HaveAccountSentenceWrapper>
-    </>
+    <HaveAccountSentenceWrapper>
+      すでにアカウントをお持ちですか？&nbsp;&nbsp;
+      <BlueBaseLink to={'#'} onClick={onClick}>
+        ログイン
+      </BlueBaseLink>
+    </HaveAccountSentenceWrapper>
   );
 };

@@ -48,8 +48,8 @@ const InnerExperienceGageWrapper = styled.div<{
 }>`
   width: ${({ temporaryExperience, maximumExperiencePerRank }) =>
     handleExperienceGage(temporaryExperience, maximumExperiencePerRank)};
-  transition: ${({ dialogGageUp }) => '2s'};
-  transition-timing-function: ${({ dialogGageUp }) => 'linear'};
+  transition: 2s;
+  transition-timing-function: linear;
   height: 10px;
   background-color: ${COLORS.EXPERIENCE};
   border-radius: 10px;
@@ -70,7 +70,6 @@ type DialogExperienceBoxArg = {
 };
 
 export const DialogExperienceBox = ({
-  rank,
   totalExperience,
   maximumExperiencePerRank,
   temporaryExperience,
@@ -84,6 +83,7 @@ export const DialogExperienceBox = ({
   const [temporaryExperienceState, setTemporaryExperienceState] = useState(initialState);
 
   // 最初にマウントされた後に実行されるuseEffect
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 依存を減らすとタイマーを張り直す条件が変わるため
   useEffect(() => {
     if (dialogGageUp) {
       const timer = setTimeout(() => {
@@ -101,30 +101,28 @@ export const DialogExperienceBox = ({
   // 本当はprevTotalExperience的なのを作ればいいのだが、
   // 1つの変更に対する影響範囲が大きい為、やめた
   return (
-    <>
-      <ExperienceBoxWrapper>
-        <ExperienceTextWrapper>
-          現在の経験値：{' '}
-          {temporaryExperienceState.temporaryExperience === prevTemporaryExperience
-            ? totalExperience - (temporaryExperience - prevTemporaryExperience)
-            : totalExperience}
-        </ExperienceTextWrapper>
-        <ExperienceGageWrapper>
-          {temporaryExperience / maximumExperiencePerRank !== 0 && (
-            <InnerExperienceGageWrapper
-              temporaryExperience={temporaryExperienceState.temporaryExperience}
-              maximumExperiencePerRank={maximumExperiencePerRank}
-              dialogGageUp={dialogGageUp}
-            />
-          )}
-        </ExperienceGageWrapper>
-        <ExperienceTextWrapper>
-          レベルアップに必要な経験値：{' '}
-          {temporaryExperienceState.temporaryExperience >= maximumExperiencePerRank
-            ? 0
-            : maximumExperiencePerRank - temporaryExperienceState.temporaryExperience}
-        </ExperienceTextWrapper>
-      </ExperienceBoxWrapper>
-    </>
+    <ExperienceBoxWrapper>
+      <ExperienceTextWrapper>
+        現在の経験値：{' '}
+        {temporaryExperienceState.temporaryExperience === prevTemporaryExperience
+          ? totalExperience - (temporaryExperience - prevTemporaryExperience)
+          : totalExperience}
+      </ExperienceTextWrapper>
+      <ExperienceGageWrapper>
+        {temporaryExperience / maximumExperiencePerRank !== 0 && (
+          <InnerExperienceGageWrapper
+            temporaryExperience={temporaryExperienceState.temporaryExperience}
+            maximumExperiencePerRank={maximumExperiencePerRank}
+            dialogGageUp={dialogGageUp}
+          />
+        )}
+      </ExperienceGageWrapper>
+      <ExperienceTextWrapper>
+        レベルアップに必要な経験値：{' '}
+        {temporaryExperienceState.temporaryExperience >= maximumExperiencePerRank
+          ? 0
+          : maximumExperiencePerRank - temporaryExperienceState.temporaryExperience}
+      </ExperienceTextWrapper>
+    </ExperienceBoxWrapper>
   );
 };

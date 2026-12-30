@@ -47,10 +47,8 @@ const StartButtonTextWrapper = styled.div`
 
 export const StartButton = (): JSX.Element => {
   return (
-    <>
-      <StartButtonWrapper type="button">
-        <StartButtonTextWrapper>start</StartButtonTextWrapper>
-      </StartButtonWrapper>
-    </>
+    <StartButtonWrapper type="button">
+      <StartButtonTextWrapper>start</StartButtonTextWrapper>
+    </StartButtonWrapper>
   );
 };

@@ -42,7 +42,7 @@ export const IconMenu = memo(
     } = useContext(UserContext);
 
     // navigate
-    let navigate = useNavigate();
+    const navigate = useNavigate();
 
     // ログアウトを管理する関数
     const handleLogout = () => {
@@ -77,46 +77,44 @@ export const IconMenu = memo(
     };
 
     return (
-      <>
-        <Box sx={{ flexGrow: 0, mx: 2 }}>
-          <Tooltip title={user.name as string}>
-            <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-              <Avatar alt="user-icon" src={user.image || DefaultAvatarImage} />
-            </IconButton>
-          </Tooltip>
-          <Menu
-            sx={{ mt: '45px' }}
-            id="menu-appbar"
-            anchorEl={anchorElUser}
-            anchorOrigin={{
-              vertical: 'top',
-              horizontal: 'right',
-            }}
-            keepMounted
-            transformOrigin={{
-              vertical: 'top',
-              horizontal: 'right',
-            }}
-            open={Boolean(anchorElUser)}
-            onClose={handleCloseUserMenu}
+      <Box sx={{ flexGrow: 0, mx: 2 }}>
+        <Tooltip title={user.name as string}>
+          <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+            <Avatar alt="user-icon" src={user.image || DefaultAvatarImage} />
+          </IconButton>
+        </Tooltip>
+        <Menu
+          sx={{ mt: '45px' }}
+          id="menu-appbar"
+          anchorEl={anchorElUser}
+          anchorOrigin={{
+            vertical: 'top',
+            horizontal: 'right',
+          }}
+          keepMounted
+          transformOrigin={{
+            vertical: 'top',
+            horizontal: 'right',
+          }}
+          open={Boolean(anchorElUser)}
+          onClose={handleCloseUserMenu}
+        >
+          <MenuItem key="1" component={BaseLink} to="/my-page" onClick={handleCloseUserMenu}>
+            <Typography sx={{ textAlign: 'center' }}>マイページ</Typography>
+          </MenuItem>
+          <MenuItem
+            key="2"
+            component={BaseLink}
+            to="/account-settings"
+            onClick={handleCloseUserMenu}
           >
-            <MenuItem key="1" component={BaseLink} to="/my-page" onClick={handleCloseUserMenu}>
-              <Typography sx={{ textAlign: 'center' }}>マイページ</Typography>
-            </MenuItem>
-            <MenuItem
-              key="2"
-              component={BaseLink}
-              to="/account-settings"
-              onClick={handleCloseUserMenu}
-            >
-              <Typography sx={{ textAlign: 'center' }}>アカウント設定</Typography>
-            </MenuItem>
-            <MenuItem onClick={handleLogout}>
-              <Typography sx={{ textAlign: 'center' }}>ログアウト</Typography>
-            </MenuItem>
-          </Menu>
-        </Box>
-      </>
+            <Typography sx={{ textAlign: 'center' }}>アカウント設定</Typography>
+          </MenuItem>
+          <MenuItem onClick={handleLogout}>
+            <Typography sx={{ textAlign: 'center' }}>ログアウト</Typography>
+          </MenuItem>
+        </Menu>
+      </Box>
     );
   },
 );

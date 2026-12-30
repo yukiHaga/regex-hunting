@@ -153,6 +153,7 @@ export const PrivacyPolicies = (): JSX.Element => {
   const navigate = useNavigate();
 
   // ブラウザをリロードしてもログイン状態を維持するためのuseEffect
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 依存を減らすとログイン確認を再実行する条件が変わるため
   useEffect(() => {
     if (sessionState === false) {
       dispatch({ type: requestUserActionTyps.REQUEST });

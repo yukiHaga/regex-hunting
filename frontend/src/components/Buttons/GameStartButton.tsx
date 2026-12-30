@@ -69,10 +69,8 @@ export const GameStartButton = ({
   };
 
   return (
-    <>
-      <GameStartButtonWrapper to={url} onClick={handleMobileState}>
-        <GameStartButtonTextWrapper>スタート</GameStartButtonTextWrapper>
-      </GameStartButtonWrapper>
-    </>
+    <GameStartButtonWrapper to={url} onClick={handleMobileState}>
+      <GameStartButtonTextWrapper>スタート</GameStartButtonTextWrapper>
+    </GameStartButtonWrapper>
   );
 };

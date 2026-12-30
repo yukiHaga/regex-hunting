@@ -48,7 +48,7 @@ import {
 import { WarningSentenceWrapper, BalloonWrapper, BalloonContentWrapper } from '../shared_style';
 
 // スライド関連のコンポーネントやstateの型
-import { GameDescriptionDialogArg, SlideState } from '../../types/components/dialogs';
+import type { GameDescriptionDialogArg, SlideState } from '../../types/components/dialogs';
 
 const CustomDialogInnerWrapper = styled.div`
   background-color: ${COLORS.SUB};
@@ -201,9 +201,9 @@ export const AdvancedGameDescriptionDialog = ({
   );
 
   const initialState: SlideState = {
-    title: slideContent[0]['title'],
-    sentence: slideContent[0]['sentence'],
-    slideNum: slideContent[0]['slideNum'],
+    title: slideContent[0].title,
+    sentence: slideContent[0].sentence,
+    slideNum: slideContent[0].slideNum,
     slideIn: false,
     slideOut: false,
     direction: 'right',
@@ -227,9 +227,9 @@ export const AdvancedGameDescriptionDialog = ({
       setTimeout(() => {
         setSlideState((prev) => ({
           ...prev,
-          title: slideContent[prev.slideNum + 1]['title'],
-          sentence: slideContent[prev.slideNum + 1]['sentence'],
-          slideNum: slideContent[prev.slideNum + 1]['slideNum'],
+          title: slideContent[prev.slideNum + 1].title,
+          sentence: slideContent[prev.slideNum + 1].sentence,
+          slideNum: slideContent[prev.slideNum + 1].slideNum,
           slideIn: true,
           slideOut: false,
           direction: 'left',
@@ -254,9 +254,9 @@ export const AdvancedGameDescriptionDialog = ({
       setTimeout(() => {
         setSlideState((prev) => ({
           ...prev,
-          title: slideContent[prev.slideNum - 1]['title'],
-          sentence: slideContent[prev.slideNum - 1]['sentence'],
-          slideNum: slideContent[prev.slideNum - 1]['slideNum'],
+          title: slideContent[prev.slideNum - 1].title,
+          sentence: slideContent[prev.slideNum - 1].sentence,
+          slideNum: slideContent[prev.slideNum - 1].slideNum,
           slideIn: true,
           slideOut: false,
           direction: 'right',
@@ -295,339 +295,325 @@ export const AdvancedGameDescriptionDialog = ({
   }, [gameDescriptionOpen, changeSlideToRight, changeSlideToLeft, slideState.keyAndClickAvailable]);
 
   return (
-    <>
-      <Dialog open={isOpen} maxWidth="lg" fullWidth={true}>
-        <CustomDialogInnerWrapper>
-          <DialogContent
-            sx={{
-              height: '77vh',
-              pb: '0',
-              overflowX: 'hidden',
-            }}
-          >
-            <DynamicSlideContentWrapper>
-              <SlideContentWrapper
-                slideIn={slideState.slideIn}
-                slideOut={slideState.slideOut}
-                direction={slideState.direction}
-              >
-                <TitleWrapper>{slideState.title}</TitleWrapper>
-                <SentenceWrapper>{slideState.sentence}</SentenceWrapper>
-                {slideState.slideNum === 0 && (
-                  <>
-                    <WarningSentenceWrapper>
-                      ※
-                      JavaScriptにおける正規表現を説明していますが、内容自体は他の言語にも適用できます。
-                    </WarningSentenceWrapper>
-                    <FirstOuterButtonsWrapper>
-                      {hasUser ? <DescriptionBackToMyPageButton /> : <DescriptionBackToTopButton />}
-                      {clickDescriptionOpen ? (
-                        <FinallyGameRestartButton
-                          setGameState={setGameState}
-                          slideNum={slideState.slideNum}
-                        />
-                      ) : (
-                        <NowGameStartButton setGameState={setGameState} />
-                      )}
-                    </FirstOuterButtonsWrapper>
-                  </>
-                )}
-                {slideState.slideNum === 1 && (
-                  <>
-                    <CaptureCodeBlockWrapper>
-                      <CodeBlockDiv>
-                        <ComentLineWrapper>{'//'} 正規表現を適用させる文字列</ComentLineWrapper>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>'Python JavaScript Java'</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <ComentLineWrapper>
-                          {'//'} Java(Script)?は、JavaScript, Javaにマッチする正規表現です。
-                        </ComentLineWrapper>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> regex <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>/Java(Script)?/g</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                      </CodeBlockDiv>
-                    </CaptureCodeBlockWrapper>
-                  </>
-                )}
-                {slideState.slideNum === 2 && (
-                  <>
-                    <CustomWarningSentenceWrapper>
-                      ※本サービスではgオプションを採用しています。
-                    </CustomWarningSentenceWrapper>
-                    <CaptureCodeBlockWrapper>
-                      <CustomCodeBlockDiv>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>'Python JavaScript Java'</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> regex1 <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>/Java(Script)?/</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> regex2 <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>/Java(Script)?/g</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <CodeLineWrapper>
-                          console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                          <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
-                          <CodeComentSpan>
-                            {'//'} ={'>'} ['JavaScript','Script', index: 7, input: 'Python
-                            JavaScript Java',groups: undefined]
-                          </CodeComentSpan>
-                        </CodeLineWrapper>
-                        <CodeLineWrapper>
-                          console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                          <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
-                          <CodeComentSpan>
-                            {'//'} ={'>'} ['JavaScript', 'Java']
-                          </CodeComentSpan>
-                        </CodeLineWrapper>
-                      </CustomCodeBlockDiv>
-                    </CaptureCodeBlockWrapper>
-                  </>
-                )}
-                {slideState.slideNum === 3 && (
-                  <>
-                    <CaptureCodeBlockWrapper>
-                      <CodeBlockDiv>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>'This water(100ml) is 100yen'</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <ComentLineWrapper>{'//'} 金額の数字にマッチする正規表現</ComentLineWrapper>
-                        <ComentLineWrapper>
-                          {'//'}{' '}
-                          3桁の数字の後ろにyenという文字列があるような3桁の数字にマッチします。
-                        </ComentLineWrapper>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> regex <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>/\d{3}(?=yen)/g</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <CodeLineWrapper>
-                          console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                          <CodeBlueSpan>match</CodeBlueSpan>(regex));{' '}
-                          <CodeComentSpan>
-                            {'//'} ={'>'} ['100']
-                          </CodeComentSpan>
-                        </CodeLineWrapper>
-                      </CodeBlockDiv>
-                    </CaptureCodeBlockWrapper>
-                  </>
-                )}
-                {slideState.slideNum === 4 && (
-                  <>
-                    <CodeBlockWrapper>
-                      <CodeBlockDiv>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>'This water(500ml) is 100yen'</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <ComentLineWrapper>{'//'} mlの数字にマッチする正規表現</ComentLineWrapper>
-                        <ComentLineWrapper>
-                          {'//'}{' '}
-                          3桁の数字の後ろにyenという文字列がないような3桁の数字にマッチします。
-                        </ComentLineWrapper>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> regex1 <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>/\\d{3}(?!yen)/g</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <CodeLineWrapper>
-                          console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                          <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
-                          <CodeComentSpan>
-                            {'//'} ={'>'} ['500']
-                          </CodeComentSpan>
-                        </CodeLineWrapper>
-                      </CodeBlockDiv>
-                    </CodeBlockWrapper>
-                  </>
-                )}
-                {slideState.slideNum === 5 && (
-                  <>
-                    <CaptureCodeBlockWrapper>
-                      <CodeBlockDiv>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>'This is React This is JavaScript'</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> regex1 <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>/This is React|JavaScript/g</CodeYellowSpan>;{' '}
-                          <CodeComentSpan>{'//'} 選択のみを使用した正規表現</CodeComentSpan>
-                        </CodeLineWrapper>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> regex2 <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>/This is (React|JavaScript)/g</CodeYellowSpan>;{' '}
-                          <CodeComentSpan>
-                            {'//'} キャプチャグループと選択を使用した正規表現
-                          </CodeComentSpan>
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <CodeLineWrapper>
-                          console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                          <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
-                          <CodeComentSpan>
-                            {'//'} ={'>'} ['This is React', 'JavaScript']
-                          </CodeComentSpan>
-                        </CodeLineWrapper>
-                        <CodeLineWrapper>
-                          console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                          <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
-                          <CodeComentSpan>
-                            {'//'} ={'>'} ['This is React', 'This is JavaScript']
-                          </CodeComentSpan>
-                        </CodeLineWrapper>
-                      </CodeBlockDiv>
-                    </CaptureCodeBlockWrapper>
-                  </>
-                )}
-                {slideState.slideNum === 6 && (
-                  <>
-                    <CaptureCodeBlockWrapper>
-                      <CodeBlockDiv>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>'cat dog cat'</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> regex1 <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>/cat/g</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <ComentLineWrapper>
-                          {'//'}{' '}
-                          ^でターゲット文字列の行頭にマッチさせます。ターゲット文字列の行頭にマッチした後、
-                        </ComentLineWrapper>
-                        <ComentLineWrapper>
-                          {'//'} 残りの正規表現catが、ターゲット文字列にマッチするか調べます。
-                        </ComentLineWrapper>
-                        <ComentLineWrapper>
-                          {'//'} そのため、2番目のcatではなく、1番目のcatにのみマッチします。
-                        </ComentLineWrapper>
-                        <CodeLineWrapper>
-                          <CodeRedSpan>const</CodeRedSpan> regex2 <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                          <CodeYellowSpan>/^cat/g</CodeYellowSpan>;
-                        </CodeLineWrapper>
-                        <BlankLineWrapper />
-                        <CodeLineWrapper>
-                          console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                          <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
-                          <CodeComentSpan>
-                            {'//'} ={'>'} ['cat', 'cat']
-                          </CodeComentSpan>
-                        </CodeLineWrapper>
-                        <CodeLineWrapper>
-                          console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                          <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
-                          <CodeComentSpan>
-                            {'//'} ={'>'} ['cat']
-                          </CodeComentSpan>
-                        </CodeLineWrapper>
-                      </CodeBlockDiv>
-                    </CaptureCodeBlockWrapper>
-                  </>
-                )}
-                {slideState.slideNum === 7 && (
-                  <>
-                    <WarningSentenceWrapper>
-                      ※ UX向上の為、音が出ます。音量が気になる方は下げて頂くようお願いします。
-                    </WarningSentenceWrapper>
-                    <OuterButtonsWrapper>
-                      {clickDescriptionOpen ? (
-                        <FinallyGameRestartButton setGameState={setGameState} />
-                      ) : (
-                        <FinallyGameStartButton setGameState={setGameState} />
-                      )}
-                    </OuterButtonsWrapper>
-                  </>
-                )}
-              </SlideContentWrapper>
+    <Dialog open={isOpen} maxWidth="lg" fullWidth={true}>
+      <CustomDialogInnerWrapper>
+        <DialogContent
+          sx={{
+            height: '77vh',
+            pb: '0',
+            overflowX: 'hidden',
+          }}
+        >
+          <DynamicSlideContentWrapper>
+            <SlideContentWrapper
+              slideIn={slideState.slideIn}
+              slideOut={slideState.slideOut}
+              direction={slideState.direction}
+            >
+              <TitleWrapper>{slideState.title}</TitleWrapper>
+              <SentenceWrapper>{slideState.sentence}</SentenceWrapper>
               {slideState.slideNum === 0 && (
-                <BalloonWrapper>
-                  <BalloonContentWrapper>
-                    ▶︎をクリックして(または→キーで)
-                    <br />
-                    次のスライドを見ましょう
-                  </BalloonContentWrapper>
-                </BalloonWrapper>
+                <>
+                  <WarningSentenceWrapper>
+                    ※
+                    JavaScriptにおける正規表現を説明していますが、内容自体は他の言語にも適用できます。
+                  </WarningSentenceWrapper>
+                  <FirstOuterButtonsWrapper>
+                    {hasUser ? <DescriptionBackToMyPageButton /> : <DescriptionBackToTopButton />}
+                    {clickDescriptionOpen ? (
+                      <FinallyGameRestartButton
+                        setGameState={setGameState}
+                        slideNum={slideState.slideNum}
+                      />
+                    ) : (
+                      <NowGameStartButton setGameState={setGameState} />
+                    )}
+                  </FirstOuterButtonsWrapper>
+                </>
               )}
-            </DynamicSlideContentWrapper>
-            <ButtonLineWrapper>
-              {slideState.slideNum !== 0 && (
-                <ButtonWrapper onClick={changeSlideToLeft}>
-                  <Tooltip
-                    title={
-                      <div>
-                        戻る
-                        <br />( 左矢印キー ← )
-                      </div>
-                    }
-                    placement="top"
-                  >
-                    <IconButton
-                      sx={{
-                        fontSize: '4.0em',
-                      }}
-                    >
-                      <ArrowLeftIcon fontSize="inherit" sx={{ color: `${COLORS.BLACK}` }} />
-                    </IconButton>
-                  </Tooltip>
-                </ButtonWrapper>
+              {slideState.slideNum === 1 && (
+                <CaptureCodeBlockWrapper>
+                  <CodeBlockDiv>
+                    <ComentLineWrapper>{'//'} 正規表現を適用させる文字列</ComentLineWrapper>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>'Python JavaScript Java'</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <ComentLineWrapper>
+                      {'//'} Java(Script)?は、JavaScript, Javaにマッチする正規表現です。
+                    </ComentLineWrapper>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> regex <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>/Java(Script)?/g</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                  </CodeBlockDiv>
+                </CaptureCodeBlockWrapper>
               )}
-              <ButtonWrapper onClick={changeSlideToRight}>
-                {slideState.slideNum !== 0 ? (
-                  <Tooltip
-                    title={
-                      <div>
-                        進む
-                        <br />( 右矢印キー → )
-                      </div>
-                    }
-                    placement="top"
-                    disableHoverListener={slideState.slideNum === 7}
-                    sx={{
-                      opacity: slideState.slideNum === 7 ? 0 : 1,
-                    }}
-                  >
-                    <IconButton
-                      sx={{
-                        fontSize: '4.0em',
-                        opacity: slideState.slideNum === 7 ? 0.1 : 1,
-                        cursor: slideState.slideNum === 7 ? 'default' : 'pointer',
-                      }}
-                      disableRipple={slideState.slideNum === 7}
-                    >
-                      <ArrowRightIcon fontSize="inherit" sx={{ color: `${COLORS.BLACK}` }} />
-                    </IconButton>
-                  </Tooltip>
-                ) : (
+              {slideState.slideNum === 2 && (
+                <>
+                  <CustomWarningSentenceWrapper>
+                    ※本サービスではgオプションを採用しています。
+                  </CustomWarningSentenceWrapper>
+                  <CaptureCodeBlockWrapper>
+                    <CustomCodeBlockDiv>
+                      <CodeLineWrapper>
+                        <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                        <CodeYellowSpan>'Python JavaScript Java'</CodeYellowSpan>;
+                      </CodeLineWrapper>
+                      <CodeLineWrapper>
+                        <CodeRedSpan>const</CodeRedSpan> regex1 <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                        <CodeYellowSpan>/Java(Script)?/</CodeYellowSpan>;
+                      </CodeLineWrapper>
+                      <CodeLineWrapper>
+                        <CodeRedSpan>const</CodeRedSpan> regex2 <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                        <CodeYellowSpan>/Java(Script)?/g</CodeYellowSpan>;
+                      </CodeLineWrapper>
+                      <BlankLineWrapper />
+                      <CodeLineWrapper>
+                        console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                        <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
+                        <CodeComentSpan>
+                          {'//'} ={'>'} ['JavaScript','Script', index: 7, input: 'Python JavaScript
+                          Java',groups: undefined]
+                        </CodeComentSpan>
+                      </CodeLineWrapper>
+                      <CodeLineWrapper>
+                        console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                        <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
+                        <CodeComentSpan>
+                          {'//'} ={'>'} ['JavaScript', 'Java']
+                        </CodeComentSpan>
+                      </CodeLineWrapper>
+                    </CustomCodeBlockDiv>
+                  </CaptureCodeBlockWrapper>
+                </>
+              )}
+              {slideState.slideNum === 3 && (
+                <CaptureCodeBlockWrapper>
+                  <CodeBlockDiv>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>'This water(100ml) is 100yen'</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <ComentLineWrapper>{'//'} 金額の数字にマッチする正規表現</ComentLineWrapper>
+                    <ComentLineWrapper>
+                      {'//'} 3桁の数字の後ろにyenという文字列があるような3桁の数字にマッチします。
+                    </ComentLineWrapper>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> regex <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>/\d{3}(?=yen)/g</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <CodeLineWrapper>
+                      console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                      <CodeBlueSpan>match</CodeBlueSpan>(regex));{' '}
+                      <CodeComentSpan>
+                        {'//'} ={'>'} ['100']
+                      </CodeComentSpan>
+                    </CodeLineWrapper>
+                  </CodeBlockDiv>
+                </CaptureCodeBlockWrapper>
+              )}
+              {slideState.slideNum === 4 && (
+                <CodeBlockWrapper>
+                  <CodeBlockDiv>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>'This water(500ml) is 100yen'</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <ComentLineWrapper>{'//'} mlの数字にマッチする正規表現</ComentLineWrapper>
+                    <ComentLineWrapper>
+                      {'//'} 3桁の数字の後ろにyenという文字列がないような3桁の数字にマッチします。
+                    </ComentLineWrapper>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> regex1 <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>/\\d{3}(?!yen)/g</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <CodeLineWrapper>
+                      console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                      <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
+                      <CodeComentSpan>
+                        {'//'} ={'>'} ['500']
+                      </CodeComentSpan>
+                    </CodeLineWrapper>
+                  </CodeBlockDiv>
+                </CodeBlockWrapper>
+              )}
+              {slideState.slideNum === 5 && (
+                <CaptureCodeBlockWrapper>
+                  <CodeBlockDiv>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>'This is React This is JavaScript'</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> regex1 <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>/This is React|JavaScript/g</CodeYellowSpan>;{' '}
+                      <CodeComentSpan>{'//'} 選択のみを使用した正規表現</CodeComentSpan>
+                    </CodeLineWrapper>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> regex2 <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>/This is (React|JavaScript)/g</CodeYellowSpan>;{' '}
+                      <CodeComentSpan>
+                        {'//'} キャプチャグループと選択を使用した正規表現
+                      </CodeComentSpan>
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <CodeLineWrapper>
+                      console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                      <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
+                      <CodeComentSpan>
+                        {'//'} ={'>'} ['This is React', 'JavaScript']
+                      </CodeComentSpan>
+                    </CodeLineWrapper>
+                    <CodeLineWrapper>
+                      console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                      <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
+                      <CodeComentSpan>
+                        {'//'} ={'>'} ['This is React', 'This is JavaScript']
+                      </CodeComentSpan>
+                    </CodeLineWrapper>
+                  </CodeBlockDiv>
+                </CaptureCodeBlockWrapper>
+              )}
+              {slideState.slideNum === 6 && (
+                <CaptureCodeBlockWrapper>
+                  <CodeBlockDiv>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> target <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>'cat dog cat'</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> regex1 <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>/cat/g</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <ComentLineWrapper>
+                      {'//'}{' '}
+                      ^でターゲット文字列の行頭にマッチさせます。ターゲット文字列の行頭にマッチした後、
+                    </ComentLineWrapper>
+                    <ComentLineWrapper>
+                      {'//'} 残りの正規表現catが、ターゲット文字列にマッチするか調べます。
+                    </ComentLineWrapper>
+                    <ComentLineWrapper>
+                      {'//'} そのため、2番目のcatではなく、1番目のcatにのみマッチします。
+                    </ComentLineWrapper>
+                    <CodeLineWrapper>
+                      <CodeRedSpan>const</CodeRedSpan> regex2 <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                      <CodeYellowSpan>/^cat/g</CodeYellowSpan>;
+                    </CodeLineWrapper>
+                    <BlankLineWrapper />
+                    <CodeLineWrapper>
+                      console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                      <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
+                      <CodeComentSpan>
+                        {'//'} ={'>'} ['cat', 'cat']
+                      </CodeComentSpan>
+                    </CodeLineWrapper>
+                    <CodeLineWrapper>
+                      console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                      <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
+                      <CodeComentSpan>
+                        {'//'} ={'>'} ['cat']
+                      </CodeComentSpan>
+                    </CodeLineWrapper>
+                  </CodeBlockDiv>
+                </CaptureCodeBlockWrapper>
+              )}
+              {slideState.slideNum === 7 && (
+                <>
+                  <WarningSentenceWrapper>
+                    ※ UX向上の為、音が出ます。音量が気になる方は下げて頂くようお願いします。
+                  </WarningSentenceWrapper>
+                  <OuterButtonsWrapper>
+                    {clickDescriptionOpen ? (
+                      <FinallyGameRestartButton setGameState={setGameState} />
+                    ) : (
+                      <FinallyGameStartButton setGameState={setGameState} />
+                    )}
+                  </OuterButtonsWrapper>
+                </>
+              )}
+            </SlideContentWrapper>
+            {slideState.slideNum === 0 && (
+              <BalloonWrapper>
+                <BalloonContentWrapper>
+                  ▶︎をクリックして(または→キーで)
+                  <br />
+                  次のスライドを見ましょう
+                </BalloonContentWrapper>
+              </BalloonWrapper>
+            )}
+          </DynamicSlideContentWrapper>
+          <ButtonLineWrapper>
+            {slideState.slideNum !== 0 && (
+              <ButtonWrapper onClick={changeSlideToLeft}>
+                <Tooltip
+                  title={
+                    <div>
+                      戻る
+                      <br />( 左矢印キー ← )
+                    </div>
+                  }
+                  placement="top"
+                >
                   <IconButton
                     sx={{
                       fontSize: '4.0em',
-                      opacity: 1,
-                      cursor: 'pointer',
                     }}
+                  >
+                    <ArrowLeftIcon fontSize="inherit" sx={{ color: `${COLORS.BLACK}` }} />
+                  </IconButton>
+                </Tooltip>
+              </ButtonWrapper>
+            )}
+            <ButtonWrapper onClick={changeSlideToRight}>
+              {slideState.slideNum !== 0 ? (
+                <Tooltip
+                  title={
+                    <div>
+                      進む
+                      <br />( 右矢印キー → )
+                    </div>
+                  }
+                  placement="top"
+                  disableHoverListener={slideState.slideNum === 7}
+                  sx={{
+                    opacity: slideState.slideNum === 7 ? 0 : 1,
+                  }}
+                >
+                  <IconButton
+                    sx={{
+                      fontSize: '4.0em',
+                      opacity: slideState.slideNum === 7 ? 0.1 : 1,
+                      cursor: slideState.slideNum === 7 ? 'default' : 'pointer',
+                    }}
+                    disableRipple={slideState.slideNum === 7}
                   >
                     <ArrowRightIcon fontSize="inherit" sx={{ color: `${COLORS.BLACK}` }} />
                   </IconButton>
-                )}
-              </ButtonWrapper>
-            </ButtonLineWrapper>
-          </DialogContent>
-        </CustomDialogInnerWrapper>
-      </Dialog>
-    </>
+                </Tooltip>
+              ) : (
+                <IconButton
+                  sx={{
+                    fontSize: '4.0em',
+                    opacity: 1,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <ArrowRightIcon fontSize="inherit" sx={{ color: `${COLORS.BLACK}` }} />
+                </IconButton>
+              )}
+            </ButtonWrapper>
+          </ButtonLineWrapper>
+        </DialogContent>
+      </CustomDialogInnerWrapper>
+    </Dialog>
   );
 };

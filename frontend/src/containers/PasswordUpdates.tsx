@@ -185,70 +185,68 @@ export const PasswordUpdates = (): JSX.Element => {
   };
 
   return (
-    <>
-      <CustomWrapper>
-        <Header />
-        <MainWrapper>
-          <PasswordUpdatesBoxWrapper>
-            <TitleWrapper>パスワード再設定</TitleWrapper>
-            <CustomParagraphWrapper>新しいパスワードを入力してください。</CustomParagraphWrapper>
-            <PasswordUpdatesFormWrapper>
-              <CustomForm onSubmit={handleSubmit(onSubmit)}>
-                <Controller
-                  name="PasswordBox"
-                  control={control}
-                  defaultValue=""
-                  rules={registerOptions.password}
-                  render={({ field }) => (
-                    <CustomFormControl variant="filled">
-                      <InputLabel htmlFor="password-component-filled">パスワード</InputLabel>
-                      <CustomFilledPasswordInput
-                        {...field}
-                        type="password"
-                        id="password-component-filled"
-                        label="password"
-                        errors_box={errors.PasswordBox}
-                      />
-                    </CustomFormControl>
-                  )}
-                />
-                {errors.PasswordBox && (
-                  <InputErrorSentence>{errors.PasswordBox.message}</InputErrorSentence>
+    <CustomWrapper>
+      <Header />
+      <MainWrapper>
+        <PasswordUpdatesBoxWrapper>
+          <TitleWrapper>パスワード再設定</TitleWrapper>
+          <CustomParagraphWrapper>新しいパスワードを入力してください。</CustomParagraphWrapper>
+          <PasswordUpdatesFormWrapper>
+            <CustomForm onSubmit={handleSubmit(onSubmit)}>
+              <Controller
+                name="PasswordBox"
+                control={control}
+                defaultValue=""
+                rules={registerOptions.password}
+                render={({ field }) => (
+                  <CustomFormControl variant="filled">
+                    <InputLabel htmlFor="password-component-filled">パスワード</InputLabel>
+                    <CustomFilledPasswordInput
+                      {...field}
+                      type="password"
+                      id="password-component-filled"
+                      label="password"
+                      errors_box={errors.PasswordBox}
+                    />
+                  </CustomFormControl>
                 )}
-                <Controller
-                  name="PasswordConfirmationBox"
-                  control={control}
-                  defaultValue=""
-                  rules={registerOptions.passwordConfirmation}
-                  render={({ field }) => (
-                    <CustomFormControl variant="filled">
-                      <InputLabel htmlFor="password-confirmation-component-filled">
-                        パスワード(確認用)
-                      </InputLabel>
-                      <CustomFilledPasswordConfirmationInput
-                        {...field}
-                        type="password"
-                        id="password-confirmation-component-filled"
-                        label="password-confirmation"
-                        errors_box={errors.PasswordConfirmationBox}
-                      />
-                    </CustomFormControl>
-                  )}
-                />
-                {errors.PasswordConfirmationBox && (
-                  <InputErrorSentence>{errors.PasswordConfirmationBox.message}</InputErrorSentence>
+              />
+              {errors.PasswordBox && (
+                <InputErrorSentence>{errors.PasswordBox.message}</InputErrorSentence>
+              )}
+              <Controller
+                name="PasswordConfirmationBox"
+                control={control}
+                defaultValue=""
+                rules={registerOptions.passwordConfirmation}
+                render={({ field }) => (
+                  <CustomFormControl variant="filled">
+                    <InputLabel htmlFor="password-confirmation-component-filled">
+                      パスワード(確認用)
+                    </InputLabel>
+                    <CustomFilledPasswordConfirmationInput
+                      {...field}
+                      type="password"
+                      id="password-confirmation-component-filled"
+                      label="password-confirmation"
+                      errors_box={errors.PasswordConfirmationBox}
+                    />
+                  </CustomFormControl>
                 )}
-                <PasswordUpdatesButtonWrapper>
-                  <PasswordUpdatesButton disabled={!isValid} />
-                </PasswordUpdatesButtonWrapper>
-              </CustomForm>
-            </PasswordUpdatesFormWrapper>
-          </PasswordUpdatesBoxWrapper>
-        </MainWrapper>
-        <BottomWrapper>
-          <Footer />
-        </BottomWrapper>
-      </CustomWrapper>
-    </>
+              />
+              {errors.PasswordConfirmationBox && (
+                <InputErrorSentence>{errors.PasswordConfirmationBox.message}</InputErrorSentence>
+              )}
+              <PasswordUpdatesButtonWrapper>
+                <PasswordUpdatesButton disabled={!isValid} />
+              </PasswordUpdatesButtonWrapper>
+            </CustomForm>
+          </PasswordUpdatesFormWrapper>
+        </PasswordUpdatesBoxWrapper>
+      </MainWrapper>
+      <BottomWrapper>
+        <Footer />
+      </BottomWrapper>
+    </CustomWrapper>
   );
 };

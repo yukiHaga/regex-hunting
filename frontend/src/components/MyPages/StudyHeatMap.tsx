@@ -71,33 +71,31 @@ export const StudyHeatMap = memo(({ gameFrequenciesPerDay }: StudyHeatMapArg): J
   // startDateはその日を含まない
   // そのため、startDateには先月の月末を指定する
   return (
-    <>
-      <InnerStudyHeatMapWrapper>
-        <CalendarHeatmap
-          startDate={prevMonthEndDay}
-          endDate={thisMonthEndDay}
-          showMonthLabels={false}
-          showWeekdayLabels={true}
-          showOutOfRangeDays={false}
-          gutterSize={1}
-          horizontal={false}
-          values={monthObjArray}
-          tooltipDataAttrs={(value) => {
-            return {
-              'data-tooltip-id': TOOLTIP_ID,
-              'data-tooltip-content': `ゲーム回数: ${value?.count}, ${value?.date?.replace(
-                /-/g,
-                '/',
-              )}`,
-            } as TooltipDataAttrs;
-          }}
-          classForValue={(value) => getColorForHeatMap(value?.count)}
-          transformDayElement={(element) =>
-            cloneElement(element as ReactElement<SVGProps<SVGRectElement>>, { rx: 2, ry: 2 })
-          }
-        />
-        <Tooltip id={TOOLTIP_ID} float />
-      </InnerStudyHeatMapWrapper>
-    </>
+    <InnerStudyHeatMapWrapper>
+      <CalendarHeatmap
+        startDate={prevMonthEndDay}
+        endDate={thisMonthEndDay}
+        showMonthLabels={false}
+        showWeekdayLabels={true}
+        showOutOfRangeDays={false}
+        gutterSize={1}
+        horizontal={false}
+        values={monthObjArray}
+        tooltipDataAttrs={(value) => {
+          return {
+            'data-tooltip-id': TOOLTIP_ID,
+            'data-tooltip-content': `ゲーム回数: ${value?.count}, ${value?.date?.replace(
+              /-/g,
+              '/',
+            )}`,
+          } as TooltipDataAttrs;
+        }}
+        classForValue={(value) => getColorForHeatMap(value?.count)}
+        transformDayElement={(element) =>
+          cloneElement(element as ReactElement<SVGProps<SVGRectElement>>, { rx: 2, ry: 2 })
+        }
+      />
+      <Tooltip id={TOOLTIP_ID} float />
+    </InnerStudyHeatMapWrapper>
   );
 });

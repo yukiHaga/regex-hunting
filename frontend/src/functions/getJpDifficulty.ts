@@ -1,5 +1,5 @@
 export const getJpDifficulty = (difficulty: string | undefined): string | undefined => {
-  let jpDifficulty;
+  let jpDifficulty: string | undefined;
   switch (difficulty) {
     case 'elementary':
       jpDifficulty = '初級';

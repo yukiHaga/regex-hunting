@@ -56,7 +56,7 @@ import { getMonthOfTheMonth } from '../functions/getMonthOfTheMonth';
 import { WIDTH } from '../style_constants';
 
 // myPageStateの型
-import { MyPageState } from '../types/containers/myPages';
+import type { MyPageState } from '../types/containers/myPages';
 
 // メインのラッパー
 const MainWrapper = styled.div`
@@ -316,7 +316,7 @@ export const MyPages = (): JSX.Element => {
           }
         });
     }
-  }, [user, sessionState, thisMonth, myPageState.getPageInfo]);
+  }, [user, sessionState, myPageState.getPageInfo]);
 
   // ゲーム中のユーザーがトップページに戻ったときに
   // 音を消すuseEffect
@@ -383,8 +383,8 @@ export const MyPages = (): JSX.Element => {
             <ThirdWrapper>
               <TitleListSentenceWrapper>称号一覧</TitleListSentenceWrapper>
               <TitleListWrapper>
-                {myPageState.ownedTitles.map((obj, index) => (
-                  <Fragment key={index}>
+                {myPageState.ownedTitles.map((obj) => (
+                  <Fragment key={obj.name}>
                     <TitleCard
                       name={obj.name}
                       releaseDate={obj.release_date}

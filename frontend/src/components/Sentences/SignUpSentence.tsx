@@ -20,13 +20,11 @@ type SignUpSentenceArg = {
 
 export const SignUpSentence = ({ onClick }: SignUpSentenceArg): JSX.Element => {
   return (
-    <>
-      <SignUpSentenceWrapper>
-        アカウントをお持ちではないですか？&nbsp;&nbsp;
-        <BlueBaseLink to={'#'} onClick={onClick}>
-          新規登録
-        </BlueBaseLink>
-      </SignUpSentenceWrapper>
-    </>
+    <SignUpSentenceWrapper>
+      アカウントをお持ちではないですか？&nbsp;&nbsp;
+      <BlueBaseLink to={'#'} onClick={onClick}>
+        新規登録
+      </BlueBaseLink>
+    </SignUpSentenceWrapper>
   );
 };

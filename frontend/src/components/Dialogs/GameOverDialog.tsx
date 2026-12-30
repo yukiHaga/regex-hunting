@@ -26,7 +26,7 @@ import { DialogExperienceBox } from '../Games/DialogExperienceBox';
 import { getMonsterName } from '../../functions/getMonsterName';
 
 // GameOverDialogの引数の型
-import { GameOverDialogArg } from '../../types/components/dialogs';
+import type { GameOverDialogArg } from '../../types/components/dialogs';
 
 const CustomDialogInnerWrapper = styled.div`
   width: 40vw;

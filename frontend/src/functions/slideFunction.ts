@@ -4,7 +4,7 @@ import {
   RightSlideOutAnime,
   RightSlideInAnime,
 } from '../components/shared_style';
-import { Keyframes } from 'styled-components';
+import type { Keyframes } from 'styled-components';
 
 type SlideFunction = (
   slideIn: boolean,

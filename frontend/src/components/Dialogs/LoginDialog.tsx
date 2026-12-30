@@ -98,7 +98,7 @@ export const LoginDialog = ({ isOpen, onClose, onClick }: LoginDialogArg): JSX.E
   const { requestUserState, dispatch, requestUserActionTyps } = useContext(UserContext);
 
   // navigate
-  let navigate = useNavigate();
+  const navigate = useNavigate();
 
   // useForm
   const {

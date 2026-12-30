@@ -39,14 +39,12 @@ type OAuthLoginButtonArg = {
 
 export const OAuthLoginButton = ({ url, color, type }: OAuthLoginButtonArg): JSX.Element => {
   return (
-    <>
-      <OAuthLoginButtonWrapper href={url} color={color}>
-        <OAuthLoginButtonIconWrapper>
-          {type === 'Google' && <ColoredGoogleIcon fontSize="large" />}
-          {type === 'GitHub' && <ColoredGitHubIcon fontSize="large" />}
-        </OAuthLoginButtonIconWrapper>
-        {`${type}で続ける`}
-      </OAuthLoginButtonWrapper>
-    </>
+    <OAuthLoginButtonWrapper href={url} color={color}>
+      <OAuthLoginButtonIconWrapper>
+        {type === 'Google' && <ColoredGoogleIcon fontSize="large" />}
+        {type === 'GitHub' && <ColoredGitHubIcon fontSize="large" />}
+      </OAuthLoginButtonIconWrapper>
+      {`${type}で続ける`}
+    </OAuthLoginButtonWrapper>
   );
 };

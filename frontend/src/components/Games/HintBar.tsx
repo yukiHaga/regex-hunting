@@ -65,15 +65,13 @@ const MessageWrapper = styled.div`
 // ヒントを動的に出力するバー
 export const HintBar = ({ hint }: { hint: string }): JSX.Element => {
   return (
-    <>
-      <HintBarWrapper>
-        <InnerHintBarWrapper>
-          <TitleWrapper>Hint</TitleWrapper>
-          <OuterMessageWrapper>
-            <MessageWrapper>{hint}</MessageWrapper>
-          </OuterMessageWrapper>
-        </InnerHintBarWrapper>
-      </HintBarWrapper>
-    </>
+    <HintBarWrapper>
+      <InnerHintBarWrapper>
+        <TitleWrapper>Hint</TitleWrapper>
+        <OuterMessageWrapper>
+          <MessageWrapper>{hint}</MessageWrapper>
+        </OuterMessageWrapper>
+      </InnerHintBarWrapper>
+    </HintBarWrapper>
   );
 };

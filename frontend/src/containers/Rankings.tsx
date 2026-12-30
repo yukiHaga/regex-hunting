@@ -21,7 +21,7 @@ import { getRanking } from '../apis/ranking';
 import { HTTP_STATUS_CODE } from '../constants';
 
 // rankingStateの型
-import { RankingState } from '../types/containers/rankings';
+import type { RankingState } from '../types/containers/rankings';
 
 import { BottomWrapper, CustomWrapper } from '../components/shared_style';
 
@@ -103,7 +103,6 @@ export const Rankings = (): JSX.Element => {
   }, [
     dispatch,
     sessionState,
-    requestUserActionTyps.REQUEST,
     requestUserActionTyps.REQUEST_SUCCESS,
     requestUserActionTyps.REQUEST_FAILURE,
   ]);

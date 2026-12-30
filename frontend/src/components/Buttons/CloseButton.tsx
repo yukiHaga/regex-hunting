@@ -27,10 +27,8 @@ type CloseButtonArg = {
 
 export const CloseButton = ({ onClose, fontSize }: CloseButtonArg): JSX.Element => {
   return (
-    <>
-      <CloseIconWrapper>
-        <CustomCloseIcon onClick={onClose} fontSize={fontSize} />
-      </CloseIconWrapper>
-    </>
+    <CloseIconWrapper>
+      <CustomCloseIcon onClick={onClose} fontSize={fontSize} />
+    </CloseIconWrapper>
   );
 };

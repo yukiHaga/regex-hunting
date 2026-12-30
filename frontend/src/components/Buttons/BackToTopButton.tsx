@@ -31,10 +31,8 @@ const BackToTopButtonTextWrapper = styled.div`
 
 export const BackToTopButton = (): JSX.Element => {
   return (
-    <>
-      <BackToTopButtonWrapper to={'/'}>
-        <BackToTopButtonTextWrapper>トップへ戻る</BackToTopButtonTextWrapper>
-      </BackToTopButtonWrapper>
-    </>
+    <BackToTopButtonWrapper to={'/'}>
+      <BackToTopButtonTextWrapper>トップへ戻る</BackToTopButtonTextWrapper>
+    </BackToTopButtonWrapper>
   );
 };

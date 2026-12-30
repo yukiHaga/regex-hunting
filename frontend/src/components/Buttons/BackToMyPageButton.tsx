@@ -31,10 +31,8 @@ const BackToMyPageButtonTextWrapper = styled.div`
 
 export const BackToMyPageButton = (): JSX.Element => {
   return (
-    <>
-      <BackToMyPageButtonWrapper to={'/my-page'}>
-        <BackToMyPageButtonTextWrapper>選択画面へ戻る</BackToMyPageButtonTextWrapper>
-      </BackToMyPageButtonWrapper>
-    </>
+    <BackToMyPageButtonWrapper to={'/my-page'}>
+      <BackToMyPageButtonTextWrapper>選択画面へ戻る</BackToMyPageButtonTextWrapper>
+    </BackToMyPageButtonWrapper>
   );
 };

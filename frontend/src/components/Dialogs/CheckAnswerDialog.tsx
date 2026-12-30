@@ -18,7 +18,7 @@ import { handleTitleColorType } from '../../functions/handleTitleColorType';
 import { BackToModalButton } from '../Buttons/BackToModalButton';
 
 // correctQuestions, incorrectQuestions, setGameStateの型
-import { GameState, SetGameState } from '../../types/containers/games';
+import type { GameState, SetGameState } from '../../types/containers/games';
 
 const CustomDialogInnerWrapper = styled.div`
   padding-right: 3%;
@@ -215,7 +215,6 @@ type CheckAnswerDialogArg = {
 
 export const CheckAnswerDialog = ({
   isOpen,
-  difficulty,
   correctQuestions,
   incorrectQuestions,
   setGameState,
@@ -237,8 +236,8 @@ export const CheckAnswerDialog = ({
         <CustomDialogTitleWrapper title="Bad">Bad</CustomDialogTitleWrapper>
         <CustomDialogContent>
           {incorrectQuestions.length ? (
-            incorrectQuestions.map(({ question, sentenceNum }, index) => (
-              <Fragment key={index}>
+            incorrectQuestions.map(({ question, sentenceNum }) => (
+              <Fragment key={sentenceNum}>
                 <QuestionBlockWrapper>
                   <QuestionWrapper>
                     <QuestionUpperWrapper>
@@ -274,8 +273,8 @@ export const CheckAnswerDialog = ({
         <CustomDialogTitleWrapper title="Good">Good</CustomDialogTitleWrapper>
         <CustomDialogContent>
           {correctQuestions.length ? (
-            correctQuestions.map(({ question, sentenceNum, inputRegex }, index) => (
-              <Fragment key={index}>
+            correctQuestions.map(({ question, sentenceNum, inputRegex }) => (
+              <Fragment key={sentenceNum}>
                 <QuestionBlockWrapper>
                   <QuestionWrapper>
                     <QuestionUpperWrapper>

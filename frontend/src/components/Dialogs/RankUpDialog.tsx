@@ -20,7 +20,7 @@ import { ResultShareButton } from '../Buttons/ResultShareButton';
 import RankUpSound from '../../sounds/rank_up_50.mp3';
 
 // setGameStateの型
-import { SetGameState } from '../../types/containers/games';
+import type { SetGameState } from '../../types/containers/games';
 
 const CustomDialogInnerWrapper = styled.div`
   padding: 3%;

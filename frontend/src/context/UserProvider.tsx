@@ -3,10 +3,10 @@ import React, { createContext, useReducer, type ReactNode, type JSX } from 'reac
 // Reducer関連をインポート
 import {
   initialState,
-  InitialState,
+  type InitialState,
   requestUserActionTyps,
   requestUserReducer,
-  Action,
+  type Action,
 } from '../reducers/requestUser';
 
 // コンテキストのvalueの型

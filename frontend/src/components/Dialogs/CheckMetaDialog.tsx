@@ -60,7 +60,7 @@ import {
 import { WarningSentenceWrapper } from '../shared_style';
 
 // setGameStateの型
-import { SetGameState } from '../../types/containers/games';
+import type { SetGameState } from '../../types/containers/games';
 
 const CustomDialogInnerWrapper = styled.div`
   padding-right: 3%;
@@ -744,230 +744,217 @@ export const CheckMetaDialog = ({ isOpen, setGameState }: CheckMetaDialogArg): J
                             </>
                           )}
                           {row.example === 'ターゲット文字列内のwww以降にマッチさせたい場合' && (
-                            <>
-                              <CustomCodeBlockWrapper>
-                                <CustomCodeBlockDiv>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> target{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>
-                                      'https://www.regex-hunting.com/games'
-                                    </CodeYellowSpan>
-                                    ;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <ComentLineWrapper>
-                                    {'// '}www以降にマッチする正規表現
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}
-                                    後読みでhttps://という文字列にマッチした位置から、[-\/a-z]+がマッチするかを試行します。
-                                  </ComentLineWrapper>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> regex{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>
-                                      /(?{'<'}=https:\/\/)[-\/\.a-z]+/g
-                                    </CodeYellowSpan>
-                                    ;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <ComentLineWrapper>
-                                    {'// '}www以降を取得できます。
-                                  </ComentLineWrapper>
-                                  <CodeLineWrapper>
-                                    console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                                    <CodeBlueSpan>match</CodeBlueSpan>(regex));{' '}
-                                    <CodeComentSpan>
-                                      {'// => '}['www.regex-hunting.com/games']
-                                    </CodeComentSpan>
-                                  </CodeLineWrapper>
-                                </CustomCodeBlockDiv>
-                              </CustomCodeBlockWrapper>
-                            </>
+                            <CustomCodeBlockWrapper>
+                              <CustomCodeBlockDiv>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> target{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>
+                                    'https://www.regex-hunting.com/games'
+                                  </CodeYellowSpan>
+                                  ;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <ComentLineWrapper>
+                                  {'// '}www以降にマッチする正規表現
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}
+                                  後読みでhttps://という文字列にマッチした位置から、[-\/a-z]+がマッチするかを試行します。
+                                </ComentLineWrapper>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> regex{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>/(?{'<'}=https:\/\/)[-\/\.a-z]+/g</CodeYellowSpan>
+                                  ;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <ComentLineWrapper>
+                                  {'// '}www以降を取得できます。
+                                </ComentLineWrapper>
+                                <CodeLineWrapper>
+                                  console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                                  <CodeBlueSpan>match</CodeBlueSpan>(regex));{' '}
+                                  <CodeComentSpan>
+                                    {'// => '}['www.regex-hunting.com/games']
+                                  </CodeComentSpan>
+                                </CodeLineWrapper>
+                              </CustomCodeBlockDiv>
+                            </CustomCodeBlockWrapper>
                           )}
                           {row.example ===
                             'ターゲット文字列内の最新バージョンのReactにマッチさせたい場合' && (
-                            <>
-                              <CustomCodeBlockWrapper>
-                                <CustomCodeBlockDiv>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> target{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>'React17.0 React16.0 React15.6'</CodeYellowSpan>
-                                    ;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <ComentLineWrapper>
-                                    {'// '}最新バージョンのReactにマッチする正規表現
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}
-                                    否定の後読みによって、マッチした文字列の末尾が条件を満たすかチェックします。
-                                  </ComentLineWrapper>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> regex{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>
-                                      /React1[5-7].\d(?{'<'}!1[5-6].\d)/g
-                                    </CodeYellowSpan>
-                                    ;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <CodeLineWrapper>
-                                    console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                                    <CodeBlueSpan>match</CodeBlueSpan>(regex));{' '}
-                                    <CodeComentSpan>{'// => '}['React17.0']</CodeComentSpan>
-                                  </CodeLineWrapper>
-                                </CustomCodeBlockDiv>
-                              </CustomCodeBlockWrapper>
-                            </>
+                            <CustomCodeBlockWrapper>
+                              <CustomCodeBlockDiv>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> target{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>'React17.0 React16.0 React15.6'</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <ComentLineWrapper>
+                                  {'// '}最新バージョンのReactにマッチする正規表現
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}
+                                  否定の後読みによって、マッチした文字列の末尾が条件を満たすかチェックします。
+                                </ComentLineWrapper>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> regex{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>
+                                    /React1[5-7].\d(?{'<'}!1[5-6].\d)/g
+                                  </CodeYellowSpan>
+                                  ;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <CodeLineWrapper>
+                                  console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                                  <CodeBlueSpan>match</CodeBlueSpan>(regex));{' '}
+                                  <CodeComentSpan>{'// => '}['React17.0']</CodeComentSpan>
+                                </CodeLineWrapper>
+                              </CustomCodeBlockDiv>
+                            </CustomCodeBlockWrapper>
                           )}
                           {row.example === '先頭のcatという文字列にマッチさせたい場合' && (
-                            <>
-                              <CustomCodeBlockWrapper>
-                                <CustomCodeBlockDiv>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> target{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>'cat dog cat'</CodeYellowSpan>;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> regex1{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>/cat/g</CodeYellowSpan>;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <ComentLineWrapper>
-                                    {'// '}先頭のcatにマッチする正規表現
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}^でターゲット文字列の行頭にマッチした後、
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}ターゲット文字列がcatにマッチするかを調べます。
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}
-                                    そのため、ターゲット文字列内の2個目のcatにはマッチしません。
-                                  </ComentLineWrapper>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> regex2{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>/^cat/g</CodeYellowSpan>;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <CodeLineWrapper>
-                                    console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                                    <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
-                                    <CodeComentSpan>{'// => '}['cat', 'cat']</CodeComentSpan>
-                                  </CodeLineWrapper>
-                                  <CodeLineWrapper>
-                                    console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                                    <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
-                                    <CodeComentSpan>{'// => '}['cat']</CodeComentSpan>
-                                  </CodeLineWrapper>
-                                </CustomCodeBlockDiv>
-                              </CustomCodeBlockWrapper>
-                            </>
+                            <CustomCodeBlockWrapper>
+                              <CustomCodeBlockDiv>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> target{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>'cat dog cat'</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> regex1{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>/cat/g</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <ComentLineWrapper>
+                                  {'// '}先頭のcatにマッチする正規表現
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}^でターゲット文字列の行頭にマッチした後、
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}ターゲット文字列がcatにマッチするかを調べます。
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}
+                                  そのため、ターゲット文字列内の2個目のcatにはマッチしません。
+                                </ComentLineWrapper>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> regex2{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>/^cat/g</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <CodeLineWrapper>
+                                  console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                                  <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
+                                  <CodeComentSpan>{'// => '}['cat', 'cat']</CodeComentSpan>
+                                </CodeLineWrapper>
+                                <CodeLineWrapper>
+                                  console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                                  <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
+                                  <CodeComentSpan>{'// => '}['cat']</CodeComentSpan>
+                                </CodeLineWrapper>
+                              </CustomCodeBlockDiv>
+                            </CustomCodeBlockWrapper>
                           )}
                           {row.example === '末尾のcatという文字列にマッチさせたい場合' && (
-                            <>
-                              <CustomCodeBlockWrapper>
-                                <CustomCodeBlockDiv>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> target{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>'cat dog cat'</CodeYellowSpan>;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> regex1{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>/cat/g</CodeYellowSpan>;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <ComentLineWrapper>
-                                    {'// '}末尾のcatにマッチする正規表現
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}ターゲット文字列がcatにマッチした後、
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}$で、ターゲット文字列の末尾にマッチするかを調べます。
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}
-                                    そのため、ターゲット文字列内の1個目のcatにはマッチしません。
-                                  </ComentLineWrapper>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> regex2{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>/cat$/g</CodeYellowSpan>;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <CodeLineWrapper>
-                                    console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                                    <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
-                                    <CodeComentSpan>{'// => '}['cat', 'cat']</CodeComentSpan>
-                                  </CodeLineWrapper>
-                                  <CodeLineWrapper>
-                                    console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                                    <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
-                                    <CodeComentSpan>{'// => '}['cat']</CodeComentSpan>
-                                  </CodeLineWrapper>
-                                </CustomCodeBlockDiv>
-                              </CustomCodeBlockWrapper>
-                            </>
+                            <CustomCodeBlockWrapper>
+                              <CustomCodeBlockDiv>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> target{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>'cat dog cat'</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> regex1{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>/cat/g</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <ComentLineWrapper>
+                                  {'// '}末尾のcatにマッチする正規表現
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}ターゲット文字列がcatにマッチした後、
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}$で、ターゲット文字列の末尾にマッチするかを調べます。
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}
+                                  そのため、ターゲット文字列内の1個目のcatにはマッチしません。
+                                </ComentLineWrapper>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> regex2{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>/cat$/g</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <CodeLineWrapper>
+                                  console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                                  <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
+                                  <CodeComentSpan>{'// => '}['cat', 'cat']</CodeComentSpan>
+                                </CodeLineWrapper>
+                                <CodeLineWrapper>
+                                  console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                                  <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
+                                  <CodeComentSpan>{'// => '}['cat']</CodeComentSpan>
+                                </CodeLineWrapper>
+                              </CustomCodeBlockDiv>
+                            </CustomCodeBlockWrapper>
                           )}
                           {row.example === '単体のcatという文字列にマッチさせたい場合' && (
-                            <>
-                              <CustomCodeBlockWrapper>
-                                <CustomCodeBlockDiv>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> target{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>'cat dog cats indicate'</CodeYellowSpan>;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> regex1{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>/cat/g</CodeYellowSpan>;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <ComentLineWrapper>
-                                    {'// '}単体のcatにマッチする正規表現
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}\bで単語境界にマッチした後、catがマッチするかを調べます。
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}その後、\bで単語境界にマッチさせます。
-                                  </ComentLineWrapper>
-                                  <ComentLineWrapper>
-                                    {'// '}そのため、catsやindicate内のcatにはマッチしません。
-                                  </ComentLineWrapper>
-                                  <CodeLineWrapper>
-                                    <CodeRedSpan>const</CodeRedSpan> regex2{' '}
-                                    <CodeYellowSpan>=</CodeYellowSpan>{' '}
-                                    <CodeYellowSpan>/\bcat\b/g</CodeYellowSpan>;
-                                  </CodeLineWrapper>
-                                  <BlankLineWrapper />
-                                  <CodeLineWrapper>
-                                    console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                                    <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
-                                    <CodeComentSpan>{'// => '}['cat', 'cat', 'cat']</CodeComentSpan>
-                                  </CodeLineWrapper>
-                                  <CodeLineWrapper>
-                                    console.<CodeBlueSpan>log</CodeBlueSpan>(target.
-                                    <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
-                                    <CodeComentSpan>{'// => '}['cat']</CodeComentSpan>
-                                  </CodeLineWrapper>
-                                </CustomCodeBlockDiv>
-                              </CustomCodeBlockWrapper>
-                            </>
+                            <CustomCodeBlockWrapper>
+                              <CustomCodeBlockDiv>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> target{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>'cat dog cats indicate'</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> regex1{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>/cat/g</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <ComentLineWrapper>
+                                  {'// '}単体のcatにマッチする正規表現
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}\bで単語境界にマッチした後、catがマッチするかを調べます。
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}その後、\bで単語境界にマッチさせます。
+                                </ComentLineWrapper>
+                                <ComentLineWrapper>
+                                  {'// '}そのため、catsやindicate内のcatにはマッチしません。
+                                </ComentLineWrapper>
+                                <CodeLineWrapper>
+                                  <CodeRedSpan>const</CodeRedSpan> regex2{' '}
+                                  <CodeYellowSpan>=</CodeYellowSpan>{' '}
+                                  <CodeYellowSpan>/\bcat\b/g</CodeYellowSpan>;
+                                </CodeLineWrapper>
+                                <BlankLineWrapper />
+                                <CodeLineWrapper>
+                                  console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                                  <CodeBlueSpan>match</CodeBlueSpan>(regex1));{' '}
+                                  <CodeComentSpan>{'// => '}['cat', 'cat', 'cat']</CodeComentSpan>
+                                </CodeLineWrapper>
+                                <CodeLineWrapper>
+                                  console.<CodeBlueSpan>log</CodeBlueSpan>(target.
+                                  <CodeBlueSpan>match</CodeBlueSpan>(regex2));{' '}
+                                  <CodeComentSpan>{'// => '}['cat']</CodeComentSpan>
+                                </CodeLineWrapper>
+                              </CustomCodeBlockDiv>
+                            </CustomCodeBlockWrapper>
                           )}
                         </StyledTableDataCell>
                       </StyledTableRow>

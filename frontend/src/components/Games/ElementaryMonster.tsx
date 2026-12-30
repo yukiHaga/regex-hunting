@@ -13,7 +13,7 @@ import { handleColorType } from '../../functions/handleColorType';
 // アニメーション
 import { MonsterFlash, FadeInAnime, FadeOutAnime } from '../shared_style';
 
-import { MonsterArg } from '../../types/components/games';
+import type { MonsterArg } from '../../types/components/games';
 
 const ElementaryWrapper = styled.div<{ gameResult: '' | 'progress' | 'win' | 'lose' }>`
   animation-name: ${({ gameResult }) => gameResult === 'win' && FadeOutAnime};

@@ -24,7 +24,7 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 
 // setMobileStateの型
-import { SetMobileState } from '../../types/containers/landingPages';
+import type { SetMobileState } from '../../types/containers/landingPages';
 
 // Headerのタイプ
 type HeaderArg = {

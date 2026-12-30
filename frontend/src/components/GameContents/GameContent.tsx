@@ -10,7 +10,7 @@ import { COLORS } from '../../style_constants';
 import { WIDTH } from '../../style_constants';
 
 // setMobileStateの型
-import { SetMobileState } from '../../types/containers/landingPages';
+import type { SetMobileState } from '../../types/containers/landingPages';
 
 const GameContentWrapper = styled.div`
   padding-top: 2%;
@@ -116,7 +116,7 @@ type GameContentArg = {
 export const GameContent = memo(
   ({ difficulty, image, setMobileState }: GameContentArg): JSX.Element => {
     const difficultySentence = (difficulty: GameContentArg['difficulty']): string => {
-      let sentence;
+      let sentence: string;
       switch (difficulty) {
         case 'elementary':
           sentence = '文字クラスをマスターして、スクータムの群れを倒そう！';
@@ -144,22 +144,20 @@ export const GameContent = memo(
     };
 
     return (
-      <>
-        <GameContentWrapper>
-          <GameContentTitleWrapper>{difficultyTitle(difficulty)}</GameContentTitleWrapper>
-          <GameContentDescriptionWrapper>
-            <GameContentImageWrapper width="357" height="186" src={image} />
-            <GameContentMainWrapper>
-              <GameContentSentenceWrapper>
-                {difficultySentence(difficulty)}
-              </GameContentSentenceWrapper>
-              <GameContentStartWrapper>
-                <GameStartButton difficulty={difficulty} setMobileState={setMobileState} />
-              </GameContentStartWrapper>
-            </GameContentMainWrapper>
-          </GameContentDescriptionWrapper>
-        </GameContentWrapper>
-      </>
+      <GameContentWrapper>
+        <GameContentTitleWrapper>{difficultyTitle(difficulty)}</GameContentTitleWrapper>
+        <GameContentDescriptionWrapper>
+          <GameContentImageWrapper width="357" height="186" src={image} />
+          <GameContentMainWrapper>
+            <GameContentSentenceWrapper>
+              {difficultySentence(difficulty)}
+            </GameContentSentenceWrapper>
+            <GameContentStartWrapper>
+              <GameStartButton difficulty={difficulty} setMobileState={setMobileState} />
+            </GameContentStartWrapper>
+          </GameContentMainWrapper>
+        </GameContentDescriptionWrapper>
+      </GameContentWrapper>
     );
   },
 );

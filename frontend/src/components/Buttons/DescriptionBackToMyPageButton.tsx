@@ -34,12 +34,10 @@ const DescriptionBackToMyPageButtonTextWrapper = styled.div`
 
 export const DescriptionBackToMyPageButton = (): JSX.Element => {
   return (
-    <>
-      <DescriptionBackToMyPageButtonWrapper to={'/my-page'}>
-        <DescriptionBackToMyPageButtonTextWrapper>
-          マイページに戻る
-        </DescriptionBackToMyPageButtonTextWrapper>
-      </DescriptionBackToMyPageButtonWrapper>
-    </>
+    <DescriptionBackToMyPageButtonWrapper to={'/my-page'}>
+      <DescriptionBackToMyPageButtonTextWrapper>
+        マイページに戻る
+      </DescriptionBackToMyPageButtonTextWrapper>
+    </DescriptionBackToMyPageButtonWrapper>
   );
 };

@@ -69,25 +69,23 @@ export const StatusExperienceBox = memo(
     temporaryExperience,
   }: StatusExperienceBoxArg): JSX.Element => {
     return (
-      <>
-        <ExperienceBoxWrapper>
-          <ExperienceTextWrapper>現在の経験値： {totalExperience}</ExperienceTextWrapper>
-          <ExperienceGageWrapper>
-            {temporaryExperience / maximumExperiencePerRank !== 0 && (
-              <InnerExperienceGageWrapper
-                temporaryExperience={temporaryExperience}
-                maximumExperiencePerRank={maximumExperiencePerRank}
-              />
-            )}
-          </ExperienceGageWrapper>
-          <ExperienceTextWrapper>
-            レベルアップに必要な経験値：{' '}
-            {temporaryExperience >= maximumExperiencePerRank
-              ? 0
-              : maximumExperiencePerRank - temporaryExperience}
-          </ExperienceTextWrapper>
-        </ExperienceBoxWrapper>
-      </>
+      <ExperienceBoxWrapper>
+        <ExperienceTextWrapper>現在の経験値： {totalExperience}</ExperienceTextWrapper>
+        <ExperienceGageWrapper>
+          {temporaryExperience / maximumExperiencePerRank !== 0 && (
+            <InnerExperienceGageWrapper
+              temporaryExperience={temporaryExperience}
+              maximumExperiencePerRank={maximumExperiencePerRank}
+            />
+          )}
+        </ExperienceGageWrapper>
+        <ExperienceTextWrapper>
+          レベルアップに必要な経験値：{' '}
+          {temporaryExperience >= maximumExperiencePerRank
+            ? 0
+            : maximumExperiencePerRank - temporaryExperience}
+        </ExperienceTextWrapper>
+      </ExperienceBoxWrapper>
     );
   },
 );

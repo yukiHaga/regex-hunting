@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { BlueRoundButton } from '../shared_style';
 
 // LoginButtonの引数の型をインポートしてくる
-import { Disabled } from '../../types/components/buttons';
+import type { Disabled } from '../../types/components/buttons';
 
 const LoginButtonWrapper = styled(BlueRoundButton)`
   border-style: none;
@@ -25,10 +25,8 @@ const LoginButtonTextWrapper = styled.div`
 
 export const LoginButton = ({ disabled }: Disabled): JSX.Element => {
   return (
-    <>
-      <LoginButtonWrapper type="submit" disabled={disabled}>
-        <LoginButtonTextWrapper>ログイン</LoginButtonTextWrapper>
-      </LoginButtonWrapper>
-    </>
+    <LoginButtonWrapper type="submit" disabled={disabled}>
+      <LoginButtonTextWrapper>ログイン</LoginButtonTextWrapper>
+    </LoginButtonWrapper>
   );
 };

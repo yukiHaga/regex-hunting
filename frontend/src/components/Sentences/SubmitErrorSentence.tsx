@@ -27,10 +27,8 @@ export const SubmitErrorSentence = ({
   errors_title,
 }: SubmitErrorSentenceArg): JSX.Element => {
   return (
-    <>
-      <DangerTextWrapper>
-        <DangerText errors_title={errors_title}>{children}</DangerText>
-      </DangerTextWrapper>
-    </>
+    <DangerTextWrapper>
+      <DangerText errors_title={errors_title}>{children}</DangerText>
+    </DangerTextWrapper>
   );
 };

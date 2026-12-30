@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { COLORS } from '../../style_constants';
 
 // gameStateの型
-import { SetGameState } from '../../types/containers/games';
+import type { SetGameState } from '../../types/containers/games';
 
 const NowGameStartButtonWrapper = styled.div`
   margin-top: 2%;
@@ -49,10 +49,8 @@ export const NowGameStartButton = ({ setGameState }: NowGameStartButtonArg): JSX
   };
 
   return (
-    <>
-      <NowGameStartButtonWrapper onClick={() => handleFinallyStart(setGameState)}>
-        <NowGameStartButtonTextWrapper>スライドを見ずに始める</NowGameStartButtonTextWrapper>
-      </NowGameStartButtonWrapper>
-    </>
+    <NowGameStartButtonWrapper onClick={() => handleFinallyStart(setGameState)}>
+      <NowGameStartButtonTextWrapper>スライドを見ずに始める</NowGameStartButtonTextWrapper>
+    </NowGameStartButtonWrapper>
   );
 };

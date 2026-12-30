@@ -76,18 +76,16 @@ type HpGageArg = {
 
 export const HpGage = ({ userHp, userMaxHp }: HpGageArg): JSX.Element => {
   return (
-    <>
-      <HpGageWrapper>
-        <TypeWrapper>
-          <Fuchiue>HP</Fuchiue>
-          HP
-        </TypeWrapper>
-        <FixWrapper>
-          <GageOuterWrapper>
-            {userHp / userMaxHp !== 0 && <GageWrapper userHp={userHp} userMaxHp={userMaxHp} />}
-          </GageOuterWrapper>
-        </FixWrapper>
-      </HpGageWrapper>
-    </>
+    <HpGageWrapper>
+      <TypeWrapper>
+        <Fuchiue>HP</Fuchiue>
+        HP
+      </TypeWrapper>
+      <FixWrapper>
+        <GageOuterWrapper>
+          {userHp / userMaxHp !== 0 && <GageWrapper userHp={userHp} userMaxHp={userMaxHp} />}
+        </GageOuterWrapper>
+      </FixWrapper>
+    </HpGageWrapper>
   );
 };

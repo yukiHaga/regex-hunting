@@ -14,10 +14,10 @@ import { UserContext } from '../../context/UserProvider';
 import { getMonsterName } from '../../functions/getMonsterName';
 
 // gameStateとsetGameStateの型
-import { GameState, SetGameState } from '../../types/containers/games';
+import type { GameState, SetGameState } from '../../types/containers/games';
 
 // getGameStartの型
-import { GetGameStart } from '../../apis/gameManagement';
+import type { GetGameStart } from '../../apis/gameManagement';
 
 const RestartGameButtonWrapper = styled.div`
   border-style: none;
@@ -75,7 +75,7 @@ export const RestartGameButton = ({
     dispatch({
       type: requestUserActionTyps.REQUEST_SUCCESS,
       payload: {
-        session: sessionState ? true : false,
+        session: !!sessionState,
         play: { play: true },
       },
     });
@@ -96,7 +96,7 @@ export const RestartGameButton = ({
           sampleAnswer: data.questions['0'].sample_answer,
           nextHint: data.questions['0'].hint,
           gameStartTime: performance.now(),
-          hasUser: sessionState ? true : false,
+          hasUser: !!sessionState,
           rank: sessionState ? data.user.rank : initialState.rank,
           totalExperience: sessionState ? data.user.total_experience : initialState.totalExperience,
           maximumExperiencePerRank: sessionState
@@ -124,12 +124,10 @@ export const RestartGameButton = ({
   };
 
   return (
-    <>
-      <RestartGameButtonWrapper
-        onClick={() => handleRestart(difficulty, setGameState, getGameStart, initialState)}
-      >
-        <RestartGameButtonTextWrapper>もう一度始める</RestartGameButtonTextWrapper>
-      </RestartGameButtonWrapper>
-    </>
+    <RestartGameButtonWrapper
+      onClick={() => handleRestart(difficulty, setGameState, getGameStart, initialState)}
+    >
+      <RestartGameButtonTextWrapper>もう一度始める</RestartGameButtonTextWrapper>
+    </RestartGameButtonWrapper>
   );
 };

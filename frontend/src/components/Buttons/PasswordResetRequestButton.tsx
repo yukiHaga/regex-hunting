@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { BlueRoundButton } from '../shared_style';
 
 // PasswordResetRequestButtonの引数の型をインポートしてくる
-import { Disabled } from '../../types/components/buttons';
+import type { Disabled } from '../../types/components/buttons';
 
 const PasswordResetRequestButtonWrapper = styled(BlueRoundButton)`
   border-style: none;
@@ -24,10 +24,8 @@ const PasswordResetRequestButtonTextWrapper = styled.div`
 
 export const PasswordResetRequestButton = ({ disabled }: Disabled): JSX.Element => {
   return (
-    <>
-      <PasswordResetRequestButtonWrapper type="submit" disabled={disabled}>
-        <PasswordResetRequestButtonTextWrapper>送信</PasswordResetRequestButtonTextWrapper>
-      </PasswordResetRequestButtonWrapper>
-    </>
+    <PasswordResetRequestButtonWrapper type="submit" disabled={disabled}>
+      <PasswordResetRequestButtonTextWrapper>送信</PasswordResetRequestButtonTextWrapper>
+    </PasswordResetRequestButtonWrapper>
   );
 };

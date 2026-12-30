@@ -15,7 +15,7 @@ import { getJpDifficulty } from '../../functions/getJpDifficulty';
 import { UserContext } from '../../context/UserProvider';
 
 // InitialStateの型
-import { InitialState } from '../../reducers/requestUser';
+import type { InitialState } from '../../reducers/requestUser';
 
 const ResultShareButtonWrapper = styled.a`
   width: 90%;
@@ -70,11 +70,11 @@ type GetTextFn = (
 const getText: GetTextFn = (difficulty, gameResult, rankUp, hasUser, rank, clearTime, user) => {
   if (hasUser) {
     if (gameResult === 'win' && !rankUp) {
-      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に成功しました！%0aクリアタイムは${clearTime}です。%0a%0aハンター: ${user!.name}%0aレベル: ${rank}%0a称号: ${user!.active_title}%0a%0a`;
+      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に成功しました！%0aクリアタイムは${clearTime}です。%0a%0aハンター: ${user?.name}%0aレベル: ${rank}%0a称号: ${user?.active_title}%0a%0a`;
     } else if (gameResult === 'lose' && !rankUp) {
-      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に失敗しました...%0a%0aハンター: ${user!.name}%0aレベル: ${rank}%0a称号: ${user!.active_title}%0a%0a`;
+      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に失敗しました...%0a%0aハンター: ${user?.name}%0aレベル: ${rank}%0a称号: ${user?.active_title}%0a%0a`;
     } else if (gameResult === 'win' && rankUp) {
-      return `【${getJpDifficulty(difficulty)}編】%0aレベルアップしました！現在のレベルは${rank}です。%0a%0aハンター: ${user!.name}%0aレベル: ${rank}%0a称号: ${user!.active_title}%0a%0a`;
+      return `【${getJpDifficulty(difficulty)}編】%0aレベルアップしました！現在のレベルは${rank}です。%0a%0aハンター: ${user?.name}%0aレベル: ${rank}%0a称号: ${user?.active_title}%0a%0a`;
     }
   } else {
     if (gameResult === 'win' && !rankUp) {
@@ -103,17 +103,15 @@ export const ResultShareButton = ({
   const text = getText(difficulty, gameResult, rankUp, hasUser, rank, clearTime, user);
 
   return (
-    <>
-      <ResultShareButtonWrapper
-        href={`https://twitter.com/share?text=${text}&hashtags=RegexHunting,正規表現,ゲーム&url=https://www.regex-hunting.com`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <ResultShareButtonTextWrapper>
-          <ColoredTwitterIcon fontSize="medium" />
-          シェアする
-        </ResultShareButtonTextWrapper>
-      </ResultShareButtonWrapper>
-    </>
+    <ResultShareButtonWrapper
+      href={`https://twitter.com/share?text=${text}&hashtags=RegexHunting,正規表現,ゲーム&url=https://www.regex-hunting.com`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <ResultShareButtonTextWrapper>
+        <ColoredTwitterIcon fontSize="medium" />
+        シェアする
+      </ResultShareButtonTextWrapper>
+    </ResultShareButtonWrapper>
   );
 };

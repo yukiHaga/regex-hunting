@@ -35,7 +35,7 @@ export const ExternalAuth = (): JSX.Element => {
             });
           }
         })
-        .catch((e) => {
+        .catch(() => {
           navigate('/', {
             state: { display: true, success: 'ログインに失敗しました。' },
           });

@@ -37,10 +37,8 @@ const CustomImage = styled.img`
 
 export const ClawImage = (): JSX.Element => {
   return (
-    <>
-      <Mask>
-        <CustomImage src={ClawFlashImage} />
-      </Mask>
-    </>
+    <Mask>
+      <CustomImage src={ClawFlashImage} />
+    </Mask>
   );
 };

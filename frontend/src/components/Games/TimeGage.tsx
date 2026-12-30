@@ -10,7 +10,7 @@ import TackleSound from '../../sounds/tackle_60.mp3';
 // calculateDamage
 import { calculateDamage } from '../../functions/calculateDamage';
 
-import { GameState, SetGameState } from '../../types/containers/games';
+import type { GameState, SetGameState } from '../../types/containers/games';
 
 // ここのheightは固定しないとダメ
 // vhにすると、画面の高さによってデカくなる。
@@ -137,23 +137,21 @@ export const TimeGage = ({
   };
 
   return (
-    <>
-      <TimeGageWrapper>
-        <TypeWrapper>
-          <Fuchiue>TIME</Fuchiue>
-          TIME
-        </TypeWrapper>
-        <FixWrapper>
-          <GageOuterWrapper>
-            <GageWrapper
-              onAnimationEnd={timeOut}
-              timeActive={timeActive}
-              clickDescriptionOpen={clickDescriptionOpen}
-              clickMetaOpen={clickMetaOpen}
-            />
-          </GageOuterWrapper>
-        </FixWrapper>
-      </TimeGageWrapper>
-    </>
+    <TimeGageWrapper>
+      <TypeWrapper>
+        <Fuchiue>TIME</Fuchiue>
+        TIME
+      </TypeWrapper>
+      <FixWrapper>
+        <GageOuterWrapper>
+          <GageWrapper
+            onAnimationEnd={timeOut}
+            timeActive={timeActive}
+            clickDescriptionOpen={clickDescriptionOpen}
+            clickMetaOpen={clickMetaOpen}
+          />
+        </GageOuterWrapper>
+      </FixWrapper>
+    </TimeGageWrapper>
   );
 };

@@ -11,7 +11,7 @@ export const getClearTime: GetClearTime = (gameStartTime, gameEndTime) => {
   const sec = Math.floor(milli_sec / 1000) % 60;
   const min = Math.floor(milli_sec / 1000 / 60) % 60;
 
-  const mm = ('0' + min).slice(-2);
-  const ss = ('0' + sec).slice(-2);
+  const mm = `0${min}`.slice(-2);
+  const ss = `0${sec}`.slice(-2);
   return `${mm}:${ss}`;
 };

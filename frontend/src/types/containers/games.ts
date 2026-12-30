@@ -73,7 +73,7 @@ export type GameState = {
   flashDisplay: boolean;
   flashTitle: '' | 'Good' | 'Bad';
   inputRegex: string | undefined;
-  inputRegexObject: RegExp | {};
+  inputRegexObject: RegExp | Record<string, never>;
   keyAvailable: boolean;
   gameResult: '' | 'win' | 'lose' | 'progress';
   firstAppearance: boolean;

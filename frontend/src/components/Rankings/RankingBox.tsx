@@ -32,7 +32,7 @@ import { WIDTH } from '../../style_constants';
 // スライドアニメーション関係の関数
 import { slideFunction } from '../../functions/slideFunction';
 
-import { RankingState, SetRankingState } from '../../types/containers/rankings';
+import type { RankingState, SetRankingState } from '../../types/containers/rankings';
 
 const TitleLineWrapper = styled.div`
   display: flex;
@@ -428,6 +428,7 @@ export const RankingBox = memo(
                 <tbody>
                   {currentTopTenArray.map(
                     ({ min_result_time, user: { name, rank, active_title, image } }, index) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: 順位がそのまま識別子になるため
                       <Fragment key={index}>
                         <tr>
                           <RankingDataTd>{index + 1}</RankingDataTd>

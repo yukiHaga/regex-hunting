@@ -21,9 +21,5 @@ const SubTextWrapper = styled.div`
 `;
 
 export const SubText = memo(({ children }: { children: ReactNode }): JSX.Element => {
-  return (
-    <>
-      <SubTextWrapper>{children}</SubTextWrapper>
-    </>
-  );
+  return <SubTextWrapper>{children}</SubTextWrapper>;
 });

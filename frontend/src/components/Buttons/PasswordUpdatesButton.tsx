@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { BlueRoundButton } from '../shared_style';
 
 // PasswordUpdatesButtonの引数の型をインポートしてくる
-import { Disabled } from '../../types/components/buttons';
+import type { Disabled } from '../../types/components/buttons';
 
 const PasswordUpdatesButtonWrapper = styled(BlueRoundButton)`
   border-style: none;
@@ -24,10 +24,8 @@ const PasswordUpdatesButtonTextWrapper = styled.div`
 
 export const PasswordUpdatesButton = ({ disabled }: Disabled): JSX.Element => {
   return (
-    <>
-      <PasswordUpdatesButtonWrapper type="submit" disabled={disabled}>
-        <PasswordUpdatesButtonTextWrapper>パスワード再設定</PasswordUpdatesButtonTextWrapper>
-      </PasswordUpdatesButtonWrapper>
-    </>
+    <PasswordUpdatesButtonWrapper type="submit" disabled={disabled}>
+      <PasswordUpdatesButtonTextWrapper>パスワード再設定</PasswordUpdatesButtonTextWrapper>
+    </PasswordUpdatesButtonWrapper>
   );
 };

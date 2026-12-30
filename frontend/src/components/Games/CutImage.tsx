@@ -37,10 +37,8 @@ const CustomImage = styled.img`
 
 export const CutImage = (): JSX.Element => {
   return (
-    <>
-      <Mask>
-        <CustomImage src={CutFlashImage} />
-      </Mask>
-    </>
+    <Mask>
+      <CustomImage src={CutFlashImage} />
+    </Mask>
   );
 };

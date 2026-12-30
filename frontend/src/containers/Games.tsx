@@ -59,7 +59,7 @@ import GameOverSound from '../sounds/game_over_70.mp3';
 import { REQUEST_STATE } from '../constants';
 
 // gameStateの型
-import { GameState } from '../types/containers/games';
+import type { GameState } from '../types/containers/games';
 
 import { BottomWrapper } from '../components/shared_style';
 
@@ -268,7 +268,7 @@ export const Games = (): JSX.Element => {
       dispatch({
         type: requestUserActionTyps.REQUEST_SUCCESS,
         payload: {
-          session: sessionState ? true : false,
+          session: !!sessionState,
           play: { play: true },
         },
       });
@@ -289,7 +289,7 @@ export const Games = (): JSX.Element => {
             sampleAnswer: data.questions['0'].sample_answer,
             nextHint: data.questions['0'].hint,
             gameDescriptionOpen: true,
-            hasUser: sessionState ? true : false,
+            hasUser: !!sessionState,
             rank: sessionState ? data.user.rank : prev.rank,
             totalExperience: sessionState ? data.user.total_experience : prev.totalExperience,
             maximumExperiencePerRank: sessionState
@@ -328,7 +328,7 @@ export const Games = (): JSX.Element => {
   // 戦闘bgm
   useEffect(() => {
     if (gameState.gameResult !== '') {
-      battleAudioState.audio.loop = gameState.gameResult === 'progress' ? true : false;
+      battleAudioState.audio.loop = gameState.gameResult === 'progress';
       if (
         gameState.gameResult === 'progress' &&
         !gameState.gameDescriptionOpen &&
@@ -418,7 +418,7 @@ export const Games = (): JSX.Element => {
               ...prev,
               sendGameData: data.send_game_data,
               dialogGageUp: false,
-              hasUser: sessionState ? true : false,
+              hasUser: !!sessionState,
               rank: sessionState ? data.user.rank : prev.rank,
               totalExperience: sessionState ? data.user.total_experience : prev.totalExperience,
               maximumExperiencePerRank: sessionState
@@ -462,7 +462,6 @@ export const Games = (): JSX.Element => {
     gameState.sendGameData,
     gameState.activeTitle,
     sessionState,
-    requestUserActionTyps.REQUEST_FAILURE,
     requestUserActionTyps.REQUEST_SUCCESS,
     dispatch,
   ]);
@@ -535,28 +534,24 @@ export const Games = (): JSX.Element => {
                       </>
                     )}
                     {difficulty === 'intermediate' && (
-                      <>
-                        <IntermediateMonster
-                          monsterHp={gameState.monsterHp}
-                          monsterMaxHp={gameState.monsterMaxHp}
-                          questionJudgement={gameState.questionJudgement}
-                          firstAppearance={gameState.firstAppearance}
-                          gameResult={gameState.gameResult}
-                          gameDescriptionOpen={gameState.gameDescriptionOpen}
-                        />
-                      </>
+                      <IntermediateMonster
+                        monsterHp={gameState.monsterHp}
+                        monsterMaxHp={gameState.monsterMaxHp}
+                        questionJudgement={gameState.questionJudgement}
+                        firstAppearance={gameState.firstAppearance}
+                        gameResult={gameState.gameResult}
+                        gameDescriptionOpen={gameState.gameDescriptionOpen}
+                      />
                     )}
                     {difficulty === 'advanced' && (
-                      <>
-                        <AdvancedMonster
-                          monsterHp={gameState.monsterHp}
-                          monsterMaxHp={gameState.monsterMaxHp}
-                          questionJudgement={gameState.questionJudgement}
-                          firstAppearance={gameState.firstAppearance}
-                          gameResult={gameState.gameResult}
-                          gameDescriptionOpen={gameState.gameDescriptionOpen}
-                        />
-                      </>
+                      <AdvancedMonster
+                        monsterHp={gameState.monsterHp}
+                        monsterMaxHp={gameState.monsterMaxHp}
+                        questionJudgement={gameState.questionJudgement}
+                        firstAppearance={gameState.firstAppearance}
+                        gameResult={gameState.gameResult}
+                        gameDescriptionOpen={gameState.gameDescriptionOpen}
+                      />
                     )}
                   </MonsterBlockWrapper>
                   <QuestionBlockWrapper>

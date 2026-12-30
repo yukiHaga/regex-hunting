@@ -136,49 +136,47 @@ export const PasswordResets = (): JSX.Element => {
   };
 
   return (
-    <>
-      <CustomWrapper>
-        <Header />
-        <MainWrapper>
-          <PasswordResetsBoxWrapper>
-            <TitleWrapper>パスワードを忘れた場合</TitleWrapper>
-            <CustomParagraphWrapper>
-              ご登録いただいたメールアドレスを入力してください。メールアドレス宛に、パスワード変更ページのURLが記載されたメールを送信します。
-            </CustomParagraphWrapper>
-            <PasswordResetsFormWrapper>
-              <CustomForm onSubmit={handleSubmit(onSubmit)}>
-                <Controller
-                  name="EmailBox"
-                  control={control}
-                  defaultValue=""
-                  rules={registerOptions.email}
-                  render={({ field }) => (
-                    <CustomFormControl variant="filled">
-                      <InputLabel htmlFor="email-component-filled">メールアドレス</InputLabel>
-                      <CustomFilledEmailInput
-                        {...field}
-                        type="email"
-                        id="email-component-filled"
-                        label="email"
-                        errors_box={errors.EmailBox}
-                      />
-                    </CustomFormControl>
-                  )}
-                />
-                {errors.EmailBox && (
-                  <InputErrorSentence>{errors.EmailBox.message}</InputErrorSentence>
+    <CustomWrapper>
+      <Header />
+      <MainWrapper>
+        <PasswordResetsBoxWrapper>
+          <TitleWrapper>パスワードを忘れた場合</TitleWrapper>
+          <CustomParagraphWrapper>
+            ご登録いただいたメールアドレスを入力してください。メールアドレス宛に、パスワード変更ページのURLが記載されたメールを送信します。
+          </CustomParagraphWrapper>
+          <PasswordResetsFormWrapper>
+            <CustomForm onSubmit={handleSubmit(onSubmit)}>
+              <Controller
+                name="EmailBox"
+                control={control}
+                defaultValue=""
+                rules={registerOptions.email}
+                render={({ field }) => (
+                  <CustomFormControl variant="filled">
+                    <InputLabel htmlFor="email-component-filled">メールアドレス</InputLabel>
+                    <CustomFilledEmailInput
+                      {...field}
+                      type="email"
+                      id="email-component-filled"
+                      label="email"
+                      errors_box={errors.EmailBox}
+                    />
+                  </CustomFormControl>
                 )}
-                <PasswordResetsButtonWrapper>
-                  <PasswordResetRequestButton disabled={!isValid} />
-                </PasswordResetsButtonWrapper>
-              </CustomForm>
-            </PasswordResetsFormWrapper>
-          </PasswordResetsBoxWrapper>
-        </MainWrapper>
-        <BottomWrapper>
-          <Footer />
-        </BottomWrapper>
-      </CustomWrapper>
-    </>
+              />
+              {errors.EmailBox && (
+                <InputErrorSentence>{errors.EmailBox.message}</InputErrorSentence>
+              )}
+              <PasswordResetsButtonWrapper>
+                <PasswordResetRequestButton disabled={!isValid} />
+              </PasswordResetsButtonWrapper>
+            </CustomForm>
+          </PasswordResetsFormWrapper>
+        </PasswordResetsBoxWrapper>
+      </MainWrapper>
+      <BottomWrapper>
+        <Footer />
+      </BottomWrapper>
+    </CustomWrapper>
   );
 };

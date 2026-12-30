@@ -16,7 +16,7 @@ import DOMPurify from 'dompurify';
 import { getJpDifficulty } from '../../functions/getJpDifficulty';
 
 // gameStateの型
-import { GameState, SetGameState } from '../../types/containers/games';
+import type { GameState, SetGameState } from '../../types/containers/games';
 
 // ここをpx指定しないと崩れる
 const QuestionBlockWrapper = styled.div`
@@ -87,7 +87,7 @@ type QuestionBlockArg = {
   questionJudgement: 'progress' | 'correct' | 'incorrect';
   setGameState: SetGameState;
   inputRegex: string | undefined;
-  inputRegexObject: {} | RegExp;
+  inputRegexObject: Record<string, never> | RegExp;
   correctQuestions: GameState['correctQuestions'];
   incorrectQuestions: GameState['incorrectQuestions'];
   gameDescriptionOpen: boolean;
@@ -98,6 +98,46 @@ type QuestionBlockArg = {
   maximumExperiencePerRank: number;
   temporaryExperience: number;
   clickMetaOpen: boolean;
+};
+
+// 難易度毎のモンスターからダメージを喰らう時のセンテンス
+const getDamageSentence = (difficulty: string | undefined) => {
+  let damageSentence: string;
+  switch (difficulty) {
+    case 'elementary':
+      damageSentence = 'ハンターに20ダメージ';
+      break;
+    case 'intermediate':
+      damageSentence = 'ハンターに20ダメージ';
+      break;
+    case 'advanced':
+      damageSentence = 'ハンターに25ダメージ';
+      break;
+    default:
+      damageSentence = '';
+      break;
+  }
+  return damageSentence;
+};
+
+// 各難易度における不正解の上限数を出力する関数
+// この関数の値を使用することで、難易度毎のゲームの終了タイミングをコントロールできる
+const getIncorrectCount = (difficulty: string | undefined) => {
+  let incorrectCount: number | undefined;
+  switch (difficulty) {
+    case 'elementary':
+      incorrectCount = 5;
+      break;
+    case 'intermediate':
+      incorrectCount = 5;
+      break;
+    case 'advanced':
+      incorrectCount = 4;
+      break;
+    default:
+      console.log('エラーが起きました');
+  }
+  return incorrectCount;
 };
 
 export const QuestionBlock = ({
@@ -111,7 +151,6 @@ export const QuestionBlock = ({
   nextHint,
   questionJudgement,
   setGameState,
-  inputRegex,
   inputRegexObject,
   correctQuestions,
   incorrectQuestions,
@@ -124,48 +163,8 @@ export const QuestionBlock = ({
   temporaryExperience,
   clickMetaOpen,
 }: QuestionBlockArg): JSX.Element => {
-  // 難易度毎のモンスターからダメージを喰らう時のセンテンス
-  const getDamageSentence = (difficulty: string | undefined) => {
-    let damageSentence;
-    switch (difficulty) {
-      case 'elementary':
-        damageSentence = 'ハンターに20ダメージ';
-        break;
-      case 'intermediate':
-        damageSentence = 'ハンターに20ダメージ';
-        break;
-      case 'advanced':
-        damageSentence = 'ハンターに25ダメージ';
-        break;
-      default:
-        damageSentence = '';
-        break;
-    }
-    return damageSentence;
-  };
-
   // 難易度毎のモンスターからダメージを喰らう時のセンテンスは、1回計算すれば十分な為、メモ化する
   const memoDamageSentence = useMemo(() => getDamageSentence(difficulty), [difficulty]);
-
-  // 各難易度における不正解の上限数を出力する関数
-  // この関数の値を使用することで、難易度毎のゲームの終了タイミングをコントロールできる
-  const getIncorrectCount = (difficulty: string | undefined) => {
-    let incorrectCount;
-    switch (difficulty) {
-      case 'elementary':
-        incorrectCount = 5;
-        break;
-      case 'intermediate':
-        incorrectCount = 5;
-        break;
-      case 'advanced':
-        incorrectCount = 4;
-        break;
-      default:
-        console.log('エラーが起きました');
-    }
-    return incorrectCount;
-  };
 
   // 各難易度における不正解の上限数は、1回計算すれば十分な為、メモ化する
   const memoIncorrectCount = useMemo(() => getIncorrectCount(difficulty), [difficulty]);
@@ -173,6 +172,7 @@ export const QuestionBlock = ({
   // 最初のメッセージからsetTimeOutを制御するif文
   // このuseEffectがあるおかげで、最初のモンスターセンテンスが
   // 問題1のセンテンスに自動で切り替わる
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 依存を減らすとタイマーを張り直す条件が変わるため
   useEffect(() => {
     if (
       !gameDescriptionOpen &&
@@ -214,6 +214,7 @@ export const QuestionBlock = ({
   // questionJudgementがcorrectの時に実行されるuseEffect
   // ダメージセンテンスがQuestionBlockに表示される
   // その後、次の問題のセンテンスが表示される
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 依存を減らすとタイマーを張り直す条件が変わるため
   useEffect(() => {
     if (gameResult === 'progress' && questionJudgement === 'correct') {
       setGameState((prev) => ({
@@ -295,6 +296,7 @@ export const QuestionBlock = ({
   ]);
 
   // questionJudgementがincorrectの時に実行されるuseEffect
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 依存を減らすとタイマーを張り直す条件が変わるため
   useEffect(() => {
     if (gameResult === 'progress' && questionJudgement === 'incorrect') {
       setGameState((prev) => ({
@@ -381,26 +383,25 @@ export const QuestionBlock = ({
   };
 
   return (
-    <>
-      <QuestionBlockWrapper>
-        <QuestionWrapper>
-          <DifficultyWrapper>
-            {sentenceNum ? `Q${sentenceNum}` : getJpDifficulty(difficulty)}
-          </DifficultyWrapper>
-          <SentenceWrapper>{sentence}</SentenceWrapper>
-          <TargetSentenceWrapper>
-            {inputRegexObject instanceof RegExp ? (
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: DOMPurify.sanitize(stringReplace(targetSentence, inputRegexObject)),
-                }}
-              />
-            ) : (
-              targetSentence
-            )}
-          </TargetSentenceWrapper>
-        </QuestionWrapper>
-      </QuestionBlockWrapper>
-    </>
+    <QuestionBlockWrapper>
+      <QuestionWrapper>
+        <DifficultyWrapper>
+          {sentenceNum ? `Q${sentenceNum}` : getJpDifficulty(difficulty)}
+        </DifficultyWrapper>
+        <SentenceWrapper>{sentence}</SentenceWrapper>
+        <TargetSentenceWrapper>
+          {inputRegexObject instanceof RegExp ? (
+            <div
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: DOMPurifyでサニタイズしている
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(stringReplace(targetSentence, inputRegexObject)),
+              }}
+            />
+          ) : (
+            targetSentence
+          )}
+        </TargetSentenceWrapper>
+      </QuestionWrapper>
+    </QuestionBlockWrapper>
   );
 };

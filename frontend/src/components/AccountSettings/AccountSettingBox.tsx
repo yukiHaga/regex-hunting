@@ -41,7 +41,7 @@ import { patchAccountSetting } from '../../apis/accountSetting';
 import { HTTP_STATUS_CODE } from '../../constants';
 
 // InitialStateの型
-import { InitialState } from '../../reducers/requestUser';
+import type { InitialState } from '../../reducers/requestUser';
 
 const AccountSettingBoxWrapper = styled.div`
   width: 40%;
@@ -260,84 +260,82 @@ export const AccountSettingBox = ({
   };
 
   return (
-    <>
-      <AccountSettingBoxWrapper>
-        <AccountSettingBoxImageWrapper>
-          <Avatar alt="Hunter" src={uploadState.imageUrl} sx={{ width: 200, height: 200 }} />
-          <CustomLabel htmlFor="icon-button-file">
-            <Input
-              id="icon-button-file"
-              type="file"
-              accept=".png, .jpg, .jpeg"
-              onChange={(e) => handleUpload(e)}
-            />
-            <IconButton color="primary" aria-label="upload picture" component="span">
-              <PhotoCamera />
-            </IconButton>
-          </CustomLabel>
-        </AccountSettingBoxImageWrapper>
-        <AccountSettingBoxFormWrapper>
-          <CustomForm onSubmit={handleSubmit(onSubmit)}>
-            <Controller
-              name="NameBox"
-              control={control}
-              defaultValue={user.name}
-              rules={registerOptions.name}
-              render={({ field }) => (
-                <CustomFormControl variant="filled">
-                  <InputLabel htmlFor="name-component-filled">名前</InputLabel>
-                  <CustomFilledNameInput
-                    {...field}
-                    type="text"
-                    id="name-component-filled"
-                    label="name"
-                    errors_box={errors.NameBox}
-                  />
-                </CustomFormControl>
-              )}
-            />
-            {errors.NameBox && <InputErrorSentence>{errors.NameBox.message}</InputErrorSentence>}
-            <Controller
-              name="EmailBox"
-              control={control}
-              defaultValue={user.email}
-              rules={registerOptions.email}
-              render={({ field }) => (
-                <CustomFormControl variant="filled">
-                  <InputLabel htmlFor="email-component-filled">メールアドレス</InputLabel>
-                  <CustomFilledEmailInput
-                    {...field}
-                    type="email"
-                    id="email-component-filled"
-                    label="email"
-                    errors_box={errors.EmailBox}
-                  />
-                </CustomFormControl>
-              )}
-            />
-            {errors.EmailBox && <InputErrorSentence>{errors.EmailBox.message}</InputErrorSentence>}
-            <Controller
-              name="OpenRankBox"
-              control={control}
-              defaultValue={user.open_rank}
-              render={({ field }) => (
-                <FormControlLabel
+    <AccountSettingBoxWrapper>
+      <AccountSettingBoxImageWrapper>
+        <Avatar alt="Hunter" src={uploadState.imageUrl} sx={{ width: 200, height: 200 }} />
+        <CustomLabel htmlFor="icon-button-file">
+          <Input
+            id="icon-button-file"
+            type="file"
+            accept=".png, .jpg, .jpeg"
+            onChange={(e) => handleUpload(e)}
+          />
+          <IconButton color="primary" aria-label="upload picture" component="span">
+            <PhotoCamera />
+          </IconButton>
+        </CustomLabel>
+      </AccountSettingBoxImageWrapper>
+      <AccountSettingBoxFormWrapper>
+        <CustomForm onSubmit={handleSubmit(onSubmit)}>
+          <Controller
+            name="NameBox"
+            control={control}
+            defaultValue={user.name}
+            rules={registerOptions.name}
+            render={({ field }) => (
+              <CustomFormControl variant="filled">
+                <InputLabel htmlFor="name-component-filled">名前</InputLabel>
+                <CustomFilledNameInput
                   {...field}
-                  key={1}
-                  label="ランキングを公開する"
-                  control={<Checkbox {...field} defaultChecked={user.open_rank} />}
+                  type="text"
+                  id="name-component-filled"
+                  label="name"
+                  errors_box={errors.NameBox}
                 />
-              )}
-            />
-            <AccoutSettingButtonWrapper>
-              <AccountSettingButton disabled={!isValid} />
-            </AccoutSettingButtonWrapper>
-            {requestUserState?.errors?.title === 'Bad Request' && (
-              <SubmitErrorSentence>{requestUserState.errors.detail}</SubmitErrorSentence>
+              </CustomFormControl>
             )}
-          </CustomForm>
-        </AccountSettingBoxFormWrapper>
-      </AccountSettingBoxWrapper>
-    </>
+          />
+          {errors.NameBox && <InputErrorSentence>{errors.NameBox.message}</InputErrorSentence>}
+          <Controller
+            name="EmailBox"
+            control={control}
+            defaultValue={user.email}
+            rules={registerOptions.email}
+            render={({ field }) => (
+              <CustomFormControl variant="filled">
+                <InputLabel htmlFor="email-component-filled">メールアドレス</InputLabel>
+                <CustomFilledEmailInput
+                  {...field}
+                  type="email"
+                  id="email-component-filled"
+                  label="email"
+                  errors_box={errors.EmailBox}
+                />
+              </CustomFormControl>
+            )}
+          />
+          {errors.EmailBox && <InputErrorSentence>{errors.EmailBox.message}</InputErrorSentence>}
+          <Controller
+            name="OpenRankBox"
+            control={control}
+            defaultValue={user.open_rank}
+            render={({ field }) => (
+              <FormControlLabel
+                {...field}
+                key={1}
+                label="ランキングを公開する"
+                control={<Checkbox {...field} defaultChecked={user.open_rank} />}
+              />
+            )}
+          />
+          <AccoutSettingButtonWrapper>
+            <AccountSettingButton disabled={!isValid} />
+          </AccoutSettingButtonWrapper>
+          {requestUserState?.errors?.title === 'Bad Request' && (
+            <SubmitErrorSentence>{requestUserState.errors.detail}</SubmitErrorSentence>
+          )}
+        </CustomForm>
+      </AccountSettingBoxFormWrapper>
+    </AccountSettingBoxWrapper>
   );
 };

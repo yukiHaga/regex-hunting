@@ -14,7 +14,7 @@ import CutMonsterSound from '../../sounds/cut_50.mp3';
 // calculateDamage
 import { calculateDamage } from '../../functions/calculateDamage';
 
-import { GameState, SetGameState } from '../../types/containers/games';
+import type { GameState, SetGameState } from '../../types/containers/games';
 const CodeBlockWrapper = styled.div`
   background-color: ${COLORS.LIGHT_BLACK};
   border-radius: 3px;
@@ -97,6 +97,54 @@ type SampleMatchArray = {
   index: number | undefined;
 }[];
 
+// regexObjectを生成する関数
+// テンプレートリテラルの括弧(を無くすと、キャプチャしたものが配列に含まれなくなる。
+// そのため、マッチした文字列がQuestionBlockに正確に反映されない時がある。
+const getRegexObject = (inputRegex: string | undefined) => {
+  return new RegExp(`(${inputRegex})`, 'g');
+};
+
+// パターンに一致した文字列を配列として返す関数
+// matchAllはIteratorを返す
+// indexは、string[1]のように使用するために必要
+const getMatchArray = (targetSentence: string, inputRegex: string | undefined) => {
+  const regexObject = new RegExp(`${inputRegex}`, 'g');
+  const matchesIterator = targetSentence.matchAll(regexObject);
+  const matchArray = [];
+  for (const match of matchesIterator) {
+    matchArray.push({
+      match: match[0],
+      index: match.index,
+    });
+  }
+  return matchArray;
+};
+
+// マッチした配列と答えのマッチした配列が一致しているかを返す関数
+// V2では位置も考慮に入れている
+const getQuestionJudgementV2 = (
+  inputMatchArray: InputMatchArray,
+  sampleMatchArray: SampleMatchArray,
+) => {
+  if (inputMatchArray.length > 0) {
+    if (
+      !inputMatchArray.filter((value, index) => {
+        return !(
+          sampleMatchArray[index]?.match === value.match &&
+          sampleMatchArray[index]?.index === value.index
+        );
+      }).length &&
+      inputMatchArray.length === sampleMatchArray.length
+    ) {
+      return 'correct';
+    } else {
+      return 'progress';
+    }
+  } else {
+    return 'progress';
+  }
+};
+
 // 日本語にmaxlengh属性は聞かない
 export const CodeBlock = ({
   correctQuestions,
@@ -115,60 +163,6 @@ export const CodeBlock = ({
 }: CodeBlockArg): JSX.Element => {
   const [inputState, setCodeState] = useState('');
   const inputRefObject = useRef<HTMLDivElement>(null);
-
-  // regexObjectを生成する関数
-  // テンプレートリテラルの括弧(を無くすと、キャプチャしたものが配列に含まれなくなる。
-  // そのため、マッチした文字列がQuestionBlockに正確に反映されない時がある。
-  const getRegexObject = (inputRegex: string | undefined) => {
-    return new RegExp(`(${inputRegex})`, 'g');
-  };
-
-  // パターンに一致した文字列を配列として返す関数
-  // matchAllはIteratorを返す
-  // indexは、string[1]のように使用するために必要
-  const getMatchArray = (targetSentence: string, inputRegex: string | undefined) => {
-    try {
-      const regexObject = new RegExp(`${inputRegex}`, 'g');
-      const matchesIterator = targetSentence.matchAll(regexObject);
-      const matchArray = [];
-      for (const match of matchesIterator) {
-        matchArray.push({
-          match: match[0],
-          index: match.index,
-        });
-      }
-      return matchArray;
-    } catch (e) {
-      throw e;
-    }
-  };
-
-  // マッチした配列と答えのマッチした配列が一致しているかを返す関数
-  // V2では位置も考慮に入れている
-  const getQuestionJudgementV2 = (
-    inputMatchArray: InputMatchArray,
-    sampleMatchArray: SampleMatchArray,
-  ) => {
-    if (inputMatchArray.length > 0) {
-      if (
-        Boolean(
-          !inputMatchArray.filter((value, index) => {
-            return !(
-              sampleMatchArray[index]?.match === value.match &&
-              sampleMatchArray[index]?.index === value.index
-            );
-          }).length,
-        ) &&
-        inputMatchArray.length === sampleMatchArray.length
-      ) {
-        return 'correct';
-      } else {
-        return 'progress';
-      }
-    } else {
-      return 'progress';
-    }
-  };
 
   const handlekeyPress = useCallback(
     (e: KeyboardEvent) => {
@@ -197,6 +191,7 @@ export const CodeBlock = ({
     (e: KeyboardEvent) => {
       try {
         if (e.key === 'Enter' && questionJudgement === 'progress' && keyAvailable === true) {
+          // biome-ignore lint/performance/useDomNodeTextContent: textContentに変えると連続する空白の扱いが変わるため
           const inputRegex = inputRefObject?.current?.innerText;
           const inputRegexObject = getRegexObject(inputRegex);
           const inputMatchArray = getMatchArray(targetSentence, inputRegex);
@@ -243,7 +238,7 @@ export const CodeBlock = ({
             }));
           }
         }
-      } catch (e) {
+      } catch {
         const audio = new Audio(ErrorSound);
         audio.play();
       }
@@ -299,12 +294,10 @@ export const CodeBlock = ({
   }, [questionJudgement]);
 
   return (
-    <>
-      <CodeBlockWrapper>
-        <AnchorWrapper>/</AnchorWrapper>
-        <CodeBlockDiv ref={inputRefObject}>{inputState}</CodeBlockDiv>
-        <AnchorWrapper>/g</AnchorWrapper>
-      </CodeBlockWrapper>
-    </>
+    <CodeBlockWrapper>
+      <AnchorWrapper>/</AnchorWrapper>
+      <CodeBlockDiv ref={inputRefObject}>{inputState}</CodeBlockDiv>
+      <AnchorWrapper>/g</AnchorWrapper>
+    </CodeBlockWrapper>
   );
 };
