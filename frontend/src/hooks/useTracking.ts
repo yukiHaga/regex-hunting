@@ -12,7 +12,7 @@ declare global {
 }
 
 export const useTracking = (
-  trackingId: string | undefined = process.env.REACT_APP_G_TRACKING_ID
+  trackingId: string | undefined = import.meta.env.VITE_G_TRACKING_ID
 ) => {
   let location = useLocation();
 
