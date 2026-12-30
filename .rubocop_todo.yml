@@ -36,7 +36,7 @@ Metrics/ClassLength:
 # Offense count: 1
 # Configuration parameters: IgnoredMethods.
 Metrics/CyclomaticComplexity:
-  Max: 9
+  Max: 10
 
 # Offense count: 15
 # Configuration parameters: CountComments, CountAsOne, ExcludedMethods, IgnoredMethods.
@@ -79,8 +79,6 @@ Style/ClassAndModuleChildren:
     - 'app/controllers/api/v1/user_sessions_controller.rb'
     - 'app/controllers/api/v1/users_controller.rb'
     - 'app/controllers/concerns/api/exception_handler.rb'
-    - 'test/channels/application_cable/connection_test.rb'
-    - 'test/test_helper.rb'
 
 # Offense count: 25
 # Configuration parameters: AllowedConstants.
@@ -157,3 +155,27 @@ Style/StringConcatenation:
 # URISchemes: http, https
 Layout/LineLength:
   Max: 198
+  Exclude:
+    - 'spec/factories/questions.rb'
+
+# RuboCop 1.93 / rubocop-rails 2.38 への更新で新たに検出された、既存コードの違反
+Naming/PredicatePrefix:
+  Exclude:
+    - 'app/controllers/api/v1/title_settings_controller.rb'
+
+Rails/PluralizationGrammar:
+  Exclude:
+    - 'app/models/user.rb'
+
+Style/RedundantCondition:
+  Exclude:
+    - 'app/controllers/api/v1/game_managements_controller.rb'
+
+Style/RedundantParentheses:
+  Exclude:
+    - 'app/controllers/api/v1/game_managements_controller.rb'
+    - 'app/controllers/api/v1/my_pages_controller.rb'
+
+Style/SafeNavigation:
+  Exclude:
+    - 'app/controllers/api/v1/game_managements_controller.rb'

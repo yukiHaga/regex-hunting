@@ -3,8 +3,8 @@ class GameManagement < ApplicationRecord
   has_many :solved_questions, dependent: :destroy
   has_many :questions_per_game, through: :solved_questions, source: :question
 
-  enum difficulty: { elementary: 0, intermediate: 1, advanced: 2 }
-  enum game_result: { progress: 0, win: 1, lose: 2 }
+  enum :difficulty, { elementary: 0, intermediate: 1, advanced: 2 }
+  enum :game_result, { progress: 0, win: 1, lose: 2 }
   validates :difficulty, :game_result, :result_time, :play_date, :user_id, presence: true
   validates :user, presence: true, if: -> { user_id.present? }
 

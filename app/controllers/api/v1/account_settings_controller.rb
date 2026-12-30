@@ -1,7 +1,7 @@
 class Api::V1::AccountSettingsController < ApplicationController
   after_action :set_csrf_token_header, only: :update
 
-  # ActiveStorage::Blob.create_after_upload!は、サービスにioがアップロード
+  # ActiveStorage::Blob.create_and_upload!は、サービスにioがアップロード
   # された後、保存されたblobインスタンスを返します
   # 最初にblobが構築され、次にioがアップロードされる。その後、blobが保存される
   # attachは、アタッチメントをレコードに紐づけるメソッド
@@ -15,8 +15,7 @@ class Api::V1::AccountSettingsController < ApplicationController
   # 元々画像を設定していて、画像設定ボタンを押さないで更新ボタンを押すと、
   # params[:image].has_key?(:data)がfalseになる
   def update
-    set_blob(params[:image], current_user)
-    if current_user.update(user_params)
+    if set_blob(params[:image], current_user) && current_user.update(user_params)
       render json: {
         session: true,
         user: User.handle_profile_user_serializer(current_user, current_user.avatar.attached? ? url_for(current_user.avatar) : nil)
@@ -35,11 +34,13 @@ class Api::V1::AccountSettingsController < ApplicationController
   # しかし、rubocopで引っかかるため、インデント入れた
   private
 
+    # attachは保存に成功したときだけtruthyを返す。画像のバリデーションに失敗すると画像は
+    # purgeされ、後続のupdateでは検知できないため、戻り値で失敗を伝える
     def set_blob(image, user)
-      return unless image.has_key?(:data)
+      return true unless image.has_key?(:data)
 
       user.avatar.purge
-      blob = ActiveStorage::Blob.create_after_upload!(
+      blob = ActiveStorage::Blob.create_and_upload!(
         io: StringIO.new(decode(image[:data]) + "\n"),
         filename: image[:name]
       )
