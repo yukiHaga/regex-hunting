@@ -95,22 +95,36 @@ Regex Hunting は、モンスターを倒しながら正規表現が学ベる学
 
 ### フロントエンド
 
-- React 17.0.2
-- TypeScript 4.6.2
+- React 19.3.1
+- TypeScript 7.1.2
+- Vite 8.4.6
+- Biome 2.6.12
+- Vitest 5.1.2
+- pnpm 12.31.0
+- Node.js 24.24.0
 
 #### その他の主要なライブラリ
 
-- @mui/material 5.3.1
-- @mui/icons-material 5.2.1
-- axios 0.24.0
+- @mui/material 9.6.0
+- @mui/icons-material 9.6.0
+- axios 1.23.0
 - react-animations 1.0.0
-- react-calendar-heatmap 1.8.1
-- react-circular-progressbar 2.0.4
-- react-hook-form 7.21.0
-- react-router-dom 6.0.2
-- react-scroll 1.8.4
-- react-tooltip 4.2.21
-- styled-components 5.3.3
+- react-calendar-heatmap 1.10.0
+- react-circular-progressbar 2.2.0
+- react-hook-form 7.94.0
+- react-router-dom 7.18.8
+- react-scroll 1.9.3
+- react-tooltip 6.0.16
+- styled-components 6.7.0
+
+#### フロントエンドの起動
+
+```sh
+cd frontend
+pnpm install
+cp .env.example .env   # 値を設定する
+pnpm dev               # http://localhost:3001
+```
 
 ### バックエンド
 
