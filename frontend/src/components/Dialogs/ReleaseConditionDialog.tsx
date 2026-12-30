@@ -28,10 +28,10 @@ import DarkHeroBackground from '../../images/dark_hero_background.jpg';
 
 import { SetMyPageState } from '../../types/containers/myPages';
 
-const CustomDialogInnerWrapper = styled.div<{name: string}>`
+const CustomDialogInnerWrapper = styled.div<{ name: string }>`
   border-radius: 3px;
   text-align: center;
-  background-image: url(${({name}) => getImage(name)});
+  background-image: url(${({ name }) => getImage(name)});
   background-size: cover;
   background-color: ${COLORS.BLACK};
   position: relative;
@@ -108,7 +108,7 @@ const getImage = (name: string): string | null => {
 // ReleaseConditionDialogの引数の型
 type ReleaseConditionDialogArg = {
   isOpen: true;
-  onClose: () => void,
+  onClose: () => void;
   name: string;
   releaseDate: string;
   releaseCondition: string;
@@ -122,47 +122,25 @@ export const ReleaseConditionDialog = ({
   name,
   releaseDate,
   releaseCondition,
-  setMyPageState
+  setMyPageState,
 }: ReleaseConditionDialogArg): JSX.Element => {
-
-  return(
-    <Dialog
-      open={isOpen}
-      fullWidth={true}
-      maxWidth="xs"
-    >
-      <CustomDialogInnerWrapper
-        name={name}
-      >
+  return (
+    <Dialog open={isOpen} fullWidth={true} maxWidth="xs">
+      <CustomDialogInnerWrapper name={name}>
         <BackToModalButtonWrapper>
-          <BackToModalButton
-            onClick={onClose}
-          />
+          <BackToModalButton onClick={onClose} />
         </BackToModalButtonWrapper>
-        <CustomDialogTitleWrapper title="Bad">
-          解放条件
-        </CustomDialogTitleWrapper>
+        <CustomDialogTitleWrapper title="Bad">解放条件</CustomDialogTitleWrapper>
         <CustomDialogContent>
-          <CustomDialogContentSentence>
-            {releaseCondition}
-          </CustomDialogContentSentence>
+          <CustomDialogContentSentence>{releaseCondition}</CustomDialogContentSentence>
         </CustomDialogContent>
         <CustomDialogContentReleaseSentenceWrapper>
           <CustomDialogContentReleaseSentence>
-            {
-              releaseDate ?
-                `解放日: ${releaseDate.replace(/-/g, '/')}`
-              :
-                '未解放'
-            }
+            {releaseDate ? `解放日: ${releaseDate.replace(/-/g, '/')}` : '未解放'}
           </CustomDialogContentReleaseSentence>
         </CustomDialogContentReleaseSentenceWrapper>
         <ButtonsWrapper>
-          <TitleSettingButton
-            name={name}
-            setMyPageState={setMyPageState}
-            disabled={!releaseDate}
-          />
+          <TitleSettingButton name={name} setMyPageState={setMyPageState} disabled={!releaseDate} />
         </ButtonsWrapper>
       </CustomDialogInnerWrapper>
     </Dialog>

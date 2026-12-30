@@ -18,7 +18,7 @@ type HaveAccountSentenceArg = {
   onClick: () => void;
 };
 
-export const HaveAccountSentence = ({onClick}: HaveAccountSentenceArg): JSX.Element => {
+export const HaveAccountSentence = ({ onClick }: HaveAccountSentenceArg): JSX.Element => {
   return (
     <>
       <HaveAccountSentenceWrapper>

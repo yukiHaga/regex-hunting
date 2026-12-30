@@ -113,61 +113,53 @@ type GameContentArg = {
 
 // LPページの場合、onClickLinkはモーダル管理のstateを更新する関数
 // ログインしている場合、onClickLinkは何もない。
-export const GameContent = memo(({
-  difficulty,
-  image,
-  setMobileState
-}: GameContentArg): JSX.Element => {
-
-  const difficultySentence = (difficulty: GameContentArg['difficulty']): string => {
-    let sentence;
-    switch (difficulty){
-      case 'elementary':
-        sentence = '文字クラスをマスターして、スクータムの群れを倒そう！';
-        break;
-      case 'intermediate':
-        sentence = '最大量指定子, キャプチャグループをマスターして、カスアリウスを倒そう！';
-        break;
-      case 'advanced':
-        sentence = '選択, 先読み, アンカーをマスターして、オルファ・ラパクスを倒そう！';
-        break;
-      default:
-        sentence = 'エラーが発生しています。';
-        break;
+export const GameContent = memo(
+  ({ difficulty, image, setMobileState }: GameContentArg): JSX.Element => {
+    const difficultySentence = (difficulty: GameContentArg['difficulty']): string => {
+      let sentence;
+      switch (difficulty) {
+        case 'elementary':
+          sentence = '文字クラスをマスターして、スクータムの群れを倒そう！';
+          break;
+        case 'intermediate':
+          sentence = '最大量指定子, キャプチャグループをマスターして、カスアリウスを倒そう！';
+          break;
+        case 'advanced':
+          sentence = '選択, 先読み, アンカーをマスターして、オルファ・ラパクスを倒そう！';
+          break;
+        default:
+          sentence = 'エラーが発生しています。';
+          break;
+      }
+      return sentence;
     };
-    return sentence;
-  };
 
-  const difficultyTitle = (difficulty: GameContentArg['difficulty']): string => {
-    const difficulty_array = {
-      elementary: "初級編",
-      intermediate: "中級編",
-      advanced: "上級編"
+    const difficultyTitle = (difficulty: GameContentArg['difficulty']): string => {
+      const difficulty_array = {
+        elementary: '初級編',
+        intermediate: '中級編',
+        advanced: '上級編',
+      };
+      return difficulty_array[difficulty];
     };
-    return difficulty_array[difficulty];
-  };
 
-  return (
-    <>
-      <GameContentWrapper>
-        <GameContentTitleWrapper>
-          {difficultyTitle(difficulty)}
-        </GameContentTitleWrapper>
-        <GameContentDescriptionWrapper>
-          <GameContentImageWrapper width="357" height="186" src={image}/>
-          <GameContentMainWrapper>
-            <GameContentSentenceWrapper>
-              {(difficultySentence(difficulty))}
-            </GameContentSentenceWrapper>
-            <GameContentStartWrapper>
-              <GameStartButton
-                difficulty={difficulty}
-                setMobileState={setMobileState}
-              />
-            </GameContentStartWrapper>
-          </GameContentMainWrapper>
-        </GameContentDescriptionWrapper>
-      </GameContentWrapper>
-    </>
-  );
-});
+    return (
+      <>
+        <GameContentWrapper>
+          <GameContentTitleWrapper>{difficultyTitle(difficulty)}</GameContentTitleWrapper>
+          <GameContentDescriptionWrapper>
+            <GameContentImageWrapper width="357" height="186" src={image} />
+            <GameContentMainWrapper>
+              <GameContentSentenceWrapper>
+                {difficultySentence(difficulty)}
+              </GameContentSentenceWrapper>
+              <GameContentStartWrapper>
+                <GameStartButton difficulty={difficulty} setMobileState={setMobileState} />
+              </GameContentStartWrapper>
+            </GameContentMainWrapper>
+          </GameContentDescriptionWrapper>
+        </GameContentWrapper>
+      </>
+    );
+  },
+);

@@ -10,21 +10,20 @@ type SessionFlashMessagArg = {
     state: {
       display: boolean;
       success: string;
-    }
-  }
+    };
+  };
 };
 
 const collorFunc = (state: SessionFlashMessagArg['location']['state']) => {
-  if(state?.success === 'ログインに失敗しました。') {
+  if (state?.success === 'ログインに失敗しました。') {
     return 'warning';
   }
   return 'success';
-}
+};
 
 export const SessionFlashMessage = ({
-  location: { state }
+  location: { state },
 }: SessionFlashMessagArg): JSX.Element => {
-
   // displayが存在するか、user=moblieが存在するときにtrueになる
   // use=mobileからtrueにさせるのは、useEffect実行時である
   const [open, setOpen] = useState(Boolean(state?.display));
@@ -40,16 +39,14 @@ export const SessionFlashMessage = ({
         autoHideDuration={3000}
         anchorOrigin={{
           vertical: 'top',
-          horizontal: 'right'
+          horizontal: 'right',
         }}
         sx={{
           position: 'fixed',
           zIndex: 1100,
-          top: { xs: '10%', md: '12%' }
+          top: { xs: '10%', md: '12%' },
         }}
-        onClose={
-          handleClose
-        }
+        onClose={handleClose}
       >
         <Alert variant="filled" severity={collorFunc(state)}>
           {state?.success}

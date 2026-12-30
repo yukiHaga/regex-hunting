@@ -1,10 +1,7 @@
 import { useState, useEffect, memo, type JSX } from 'react';
 import styled from 'styled-components';
 
-import {
-  CircularProgressbarWithChildren,
-  buildStyles,
-} from 'react-circular-progressbar';
+import { CircularProgressbarWithChildren, buildStyles } from 'react-circular-progressbar';
 
 import 'react-circular-progressbar/dist/styles.css';
 
@@ -45,10 +42,7 @@ const CustomSpan = styled.span`
  }
 `;
 
-export const GameClearCountBox = memo(({
-  count
-}: {count: number}): JSX.Element => {
-
+export const GameClearCountBox = memo(({ count }: { count: number }): JSX.Element => {
   const [countState, setCountState] = useState(0);
 
   useEffect(() => {
@@ -56,9 +50,7 @@ export const GameClearCountBox = memo(({
       setCountState(count);
     }, 400);
     return () => clearTimeout(timer);
-  }, [
-    count
-  ])
+  }, [count]);
 
   return (
     <>
@@ -87,14 +79,10 @@ export const GameClearCountBox = memo(({
           })}
           maxValue={1}
         >
-          <ContentTitleWrapper>
-            クリア回数
-          </ContentTitleWrapper>
+          <ContentTitleWrapper>クリア回数</ContentTitleWrapper>
           <ContentCountWrapper>
-            {count ? count : "0"}
-            <CustomSpan>
-              回
-            </CustomSpan>
+            {count ? count : '0'}
+            <CustomSpan>回</CustomSpan>
           </ContentCountWrapper>
         </CircularProgressbarWithChildren>
       </GameClearCountBoxWrapper>

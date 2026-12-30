@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 
 // Contextオブジェクト
-import { UserContext } from "../../context/UserProvider";
+import { UserContext } from '../../context/UserProvider';
 
 // MUI
 import Avatar from '@mui/material/Avatar';
@@ -20,7 +20,7 @@ import { COLORS } from '../../style_constants';
 import DefaultAvatarImage from '../../images/default_avatar.png';
 
 // React Hook Form
-import { useForm, Controller, type FieldError } from "react-hook-form";
+import { useForm, Controller, type FieldError } from 'react-hook-form';
 
 // フォーム関係のコンポーネント
 import FormControl from '@mui/material/FormControl';
@@ -72,16 +72,18 @@ const CustomFormControl = styled(FormControl)`
   width: 100%;
 `;
 
-const CustomFilledNameInput = styled(FilledInput)<{label: string, errors_box: FieldError | undefined}>`
-  margin-bottom: ${({
-    errors_box
-  }) => typeof errors_box === 'undefined' && '4%' };
+const CustomFilledNameInput = styled(FilledInput)<{
+  label: string;
+  errors_box: FieldError | undefined;
+}>`
+  margin-bottom: ${({ errors_box }) => typeof errors_box === 'undefined' && '4%'};
 `;
 
-const CustomFilledEmailInput = styled(FilledInput)<{label: string, errors_box: FieldError | undefined}>`
-  margin-bottom: ${({
-    errors_box
-  }) => typeof errors_box === 'undefined' && '4%' };
+const CustomFilledEmailInput = styled(FilledInput)<{
+  label: string;
+  errors_box: FieldError | undefined;
+}>`
+  margin-bottom: ${({ errors_box }) => typeof errors_box === 'undefined' && '4%'};
 `;
 
 const AccoutSettingButtonWrapper = styled.div`
@@ -116,22 +118,18 @@ type UploadState = {
 
 export const AccountSettingBox = ({
   requestUserState,
-  user
+  user,
 }: AccountSettingBoxArg): JSX.Element => {
-
   // useContext
   // requestUserStateには、requestState, userState, errorsが格納されている
   // userStateにはsessionとuserが格納されている
-  const {
-    dispatch,
-    requestUserActionTyps
-  } = useContext(UserContext);
+  const { dispatch, requestUserActionTyps } = useContext(UserContext);
 
   const initialState: UploadState = {
     upload: false,
     imageUrl: user.image || DefaultAvatarImage,
-    image: {}
-  }
+    image: {},
+  };
 
   // プレビュー機能を実装するためのstate
   const [uploadState, setUploadState] = useState(initialState);
@@ -157,11 +155,9 @@ export const AccountSettingBox = ({
   // このプロパティは、読み込み操作が完了した後にのみ有効
   // 文字列データしかやりとりできない為、音声データや画像データをbase64で
   // 文字列にしているだけ
-  const handleUpload = ({
-    target: { files }
-  }: {target: {files: FileList | null}}) => {
+  const handleUpload = ({ target: { files } }: { target: { files: FileList | null } }) => {
     const reader = new FileReader();
-    if(files) {
+    if (files) {
       reader.onload = () => {
         setUploadState((prev) => ({
           ...prev,
@@ -169,11 +165,11 @@ export const AccountSettingBox = ({
           imageUrl: URL.createObjectURL(files[0]),
           image: {
             name: files[0] ? files[0].name : 'unknown_file',
-            data: reader.result
-          }
-        }))
-      }
-      reader.readAsDataURL(files[0])
+            data: reader.result,
+          },
+        }));
+      };
+      reader.readAsDataURL(files[0]);
     }
   };
 
@@ -181,32 +177,32 @@ export const AccountSettingBox = ({
   const {
     control,
     handleSubmit,
-    formState: { errors, isValid }
-  } = useForm<{NameBox: string, EmailBox: string, OpenRankBox: boolean}>({
+    formState: { errors, isValid },
+  } = useForm<{ NameBox: string; EmailBox: string; OpenRankBox: boolean }>({
     mode: 'all',
-    shouldUnregister: false
+    shouldUnregister: false,
   });
 
   // Formのバリデーション
   const registerOptions = {
     name: {
-      required: "名前を入力してください。",
+      required: '名前を入力してください。',
       minLength: {
         value: 2,
-        message: "2文字以上の名前を入力してください。"
+        message: '2文字以上の名前を入力してください。',
       },
       maxLength: {
         value: 25,
-        message: "25文字以下の名前を入力してください。"
+        message: '25文字以下の名前を入力してください。',
       },
     },
     email: {
-      required: "メールアドレスを入力してください。",
+      required: 'メールアドレスを入力してください。',
       pattern: {
         value: /^[A-Za-z0-9][A-Za-z0-9_.-]*(\+[A-Za-z0-9_.-]+?)??@[A-Za-z0-9_.-]+\.[A-Za-z0-9]+$/,
-        message: "英数字, @, ドメインを含めて入力してください。"
-      }
-    }
+        message: '英数字, @, ドメインを含めて入力してください。',
+      },
+    },
   };
 
   // navigation
@@ -217,7 +213,15 @@ export const AccountSettingBox = ({
   // patchAccountSettingに対して、catchをチェーンしている
   // patchAccoutSetting内で例外が発生した場合、そのエラーを持つRejectedなPromiseを返される為、
   // catchで受け取ることができる
-  const onSubmit = ({NameBox, EmailBox, OpenRankBox}: {NameBox: string, EmailBox: string, OpenRankBox: boolean}) => {
+  const onSubmit = ({
+    NameBox,
+    EmailBox,
+    OpenRankBox,
+  }: {
+    NameBox: string;
+    EmailBox: string;
+    OpenRankBox: boolean;
+  }) => {
     patchAccountSetting({
       user: {
         id: user.id as number,
@@ -225,42 +229,41 @@ export const AccountSettingBox = ({
         email: EmailBox,
         open_rank: OpenRankBox,
       },
-      image: uploadState.image
-    }).then((data) => {
-      dispatch({
-        type: requestUserActionTyps.REQUEST_SUCCESS,
-        payload: {
-          session: data.session,
-          user: data.user,
+      image: uploadState.image,
+    })
+      .then((data) => {
+        dispatch({
+          type: requestUserActionTyps.REQUEST_SUCCESS,
+          payload: {
+            session: data.session,
+            user: data.user,
+          },
+        });
+      })
+      .then(() =>
+        navigate('/my-page', {
+          state: { display: true, success: 'アカウントを更新しました。' },
+        }),
+      )
+      .catch((e) => {
+        if (e.response.status === HTTP_STATUS_CODE.BAD_REQUEST) {
+          dispatch({
+            type: requestUserActionTyps.REQUEST_FAILURE,
+            payload: {
+              errors: e.response.data.errors,
+            },
+          });
+        } else {
+          throw e;
         }
       });
-    }).then(() =>
-      navigate('/my-page', {
-        state: { display: true, success: "アカウントを更新しました。"}
-      })
-    ).catch((e) => {
-      if(e.response.status === HTTP_STATUS_CODE.BAD_REQUEST){
-        dispatch({
-          type: requestUserActionTyps.REQUEST_FAILURE,
-          payload: {
-            errors: e.response.data.errors
-          }
-        });
-      } else {
-        throw e;
-      }
-    })
   };
 
   return (
     <>
       <AccountSettingBoxWrapper>
         <AccountSettingBoxImageWrapper>
-          <Avatar
-            alt="Hunter"
-            src={uploadState.imageUrl}
-            sx={{ width: 200, height: 200 }}
-          />
+          <Avatar alt="Hunter" src={uploadState.imageUrl} sx={{ width: 200, height: 200 }} />
           <CustomLabel htmlFor="icon-button-file">
             <Input
               id="icon-button-file"
@@ -268,11 +271,7 @@ export const AccountSettingBox = ({
               accept=".png, .jpg, .jpeg"
               onChange={(e) => handleUpload(e)}
             />
-            <IconButton
-              color="primary"
-              aria-label="upload picture"
-              component="span"
-            >
+            <IconButton color="primary" aria-label="upload picture" component="span">
               <PhotoCamera />
             </IconButton>
           </CustomLabel>
@@ -297,9 +296,7 @@ export const AccountSettingBox = ({
                 </CustomFormControl>
               )}
             />
-            {errors.NameBox && <InputErrorSentence>
-                                  {errors.NameBox.message}
-                                </InputErrorSentence>}
+            {errors.NameBox && <InputErrorSentence>{errors.NameBox.message}</InputErrorSentence>}
             <Controller
               name="EmailBox"
               control={control}
@@ -318,38 +315,26 @@ export const AccountSettingBox = ({
                 </CustomFormControl>
               )}
             />
-            {errors.EmailBox && <InputErrorSentence>
-                                  {errors.EmailBox.message}
-                                </InputErrorSentence>}
+            {errors.EmailBox && <InputErrorSentence>{errors.EmailBox.message}</InputErrorSentence>}
             <Controller
               name="OpenRankBox"
               control={control}
               defaultValue={user.open_rank}
               render={({ field }) => (
-                    <FormControlLabel
-                      {...field}
-                      key={1}
-                      label='ランキングを公開する'
-                      control={
-                        <Checkbox
-                          {...field}
-                          defaultChecked={user.open_rank}
-                        />
-                      }
-                    />
+                <FormControlLabel
+                  {...field}
+                  key={1}
+                  label="ランキングを公開する"
+                  control={<Checkbox {...field} defaultChecked={user.open_rank} />}
+                />
               )}
             />
             <AccoutSettingButtonWrapper>
-              <AccountSettingButton
-                disabled={!isValid}
-              />
+              <AccountSettingButton disabled={!isValid} />
             </AccoutSettingButtonWrapper>
-            {
-              requestUserState?.errors?.title === 'Bad Request' &&
-                <SubmitErrorSentence>
-                  {requestUserState.errors.detail}
-                </SubmitErrorSentence>
-            }
+            {requestUserState?.errors?.title === 'Bad Request' && (
+              <SubmitErrorSentence>{requestUserState.errors.detail}</SubmitErrorSentence>
+            )}
           </CustomForm>
         </AccountSettingBoxFormWrapper>
       </AccountSettingBoxWrapper>

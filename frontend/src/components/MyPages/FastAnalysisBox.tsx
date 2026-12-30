@@ -1,10 +1,7 @@
 import { memo, useMemo, type JSX } from 'react';
 import styled from 'styled-components';
 
-import {
-  CircularProgressbarWithChildren,
-  buildStyles,
-} from 'react-circular-progressbar';
+import { CircularProgressbarWithChildren, buildStyles } from 'react-circular-progressbar';
 
 import 'react-circular-progressbar/dist/styles.css';
 
@@ -42,13 +39,10 @@ const ContentPercentWrapper = styled.div`
   }
 `;
 
-export const FastAnalysisBox = memo(({
-  minutes
-}: {minutes: number}): JSX.Element => {
-
+export const FastAnalysisBox = memo(({ minutes }: { minutes: number }): JSX.Element => {
   // 今月の最速タイムを出力する処理
   // minutesに任意の難易度の最速タイムが入っている
-  const formatFastestTime =  useMemo(() => getClearTime(0, minutes), [minutes]);
+  const formatFastestTime = useMemo(() => getClearTime(0, minutes), [minutes]);
 
   return (
     <>
@@ -77,12 +71,8 @@ export const FastAnalysisBox = memo(({
           })}
           maxValue={60}
         >
-          <ContentTitleWrapper>
-            最速タイム
-          </ContentTitleWrapper>
-          <ContentPercentWrapper>
-            {minutes ? formatFastestTime : "なし"}
-          </ContentPercentWrapper>
+          <ContentTitleWrapper>最速タイム</ContentTitleWrapper>
+          <ContentPercentWrapper>{minutes ? formatFastestTime : 'なし'}</ContentPercentWrapper>
         </CircularProgressbarWithChildren>
       </FastAnalysisBoxWrapper>
     </>

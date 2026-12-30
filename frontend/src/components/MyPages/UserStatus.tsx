@@ -1,19 +1,19 @@
 import { memo, type JSX } from 'react';
-import styled from "styled-components";
+import styled from 'styled-components';
 
 // MUI
-import Avatar from "@mui/material/Avatar";
+import Avatar from '@mui/material/Avatar';
 
 // Presentational Components
-import { StatusExperienceBox } from "./StatusExperienceBox";
+import { StatusExperienceBox } from './StatusExperienceBox';
 
 // Colors
-import { COLORS } from "../../style_constants";
+import { COLORS } from '../../style_constants';
 
 // デフォルトのアバター画像
-import DefaultAvatarImage from "../../images/default_avatar.png";
+import DefaultAvatarImage from '../../images/default_avatar.png';
 
-import { WIDTH } from "../../style_constants";
+import { WIDTH } from '../../style_constants';
 
 // ステータスのラッパー
 const StatusWrapper = styled.div`
@@ -109,8 +109,8 @@ export const UserStatus = memo(
             sx={{
               width: { xs: 140, sm: 160, md: 180, lg: 213 },
               height: { xs: 140, sm: 160, md: 180, lg: 213 },
-              ml: "0.4%",
-              mr: "3.6%",
+              ml: '0.4%',
+              mr: '3.6%',
             }}
           />
           <CustomTable>
@@ -140,5 +140,5 @@ export const UserStatus = memo(
         </StatusWrapper>
       </>
     );
-  }
+  },
 );

@@ -6,29 +6,29 @@ import BattleSound from '../sounds/battle_25.mp3';
 // reducerのinitialStateの型
 // userとerrorsはオプション?を使った方が良い
 export type InitialState = {
-  requestState: string,
-  sessionState: boolean,
+  requestState: string;
+  sessionState: boolean;
   userState: {
     user: {
-      rank: number,
-      total_experience: number,
-      maximum_experience_per_rank: number,
-      temporary_experience: number,
-      active_title: string,
-      prev_temporary_experience?: number, // ゲームで使用
-      id?: number, // マイページで使用
-      name?: string, // マイページで使用
-      open_rank?: boolean, // マイページで使用
-      email?: string, // マイページで使用
-      image?: string | null // マイページで使用
-    }
-  },
-  errors: {title: string, detail: string} | undefined,
+      rank: number;
+      total_experience: number;
+      maximum_experience_per_rank: number;
+      temporary_experience: number;
+      active_title: string;
+      prev_temporary_experience?: number; // ゲームで使用
+      id?: number; // マイページで使用
+      name?: string; // マイページで使用
+      open_rank?: boolean; // マイページで使用
+      email?: string; // マイページで使用
+      image?: string | null; // マイページで使用
+    };
+  };
+  errors: { title: string; detail: string } | undefined;
   battleAudioState: {
-    audio: HTMLAudioElement,
-    play: boolean
-  }
-}
+    audio: HTMLAudioElement;
+    play: boolean;
+  };
+};
 
 // useReducerで使用するinitialStateを定義
 // REQUEST_STATE.INITIALはrequestStateの初期値である
@@ -46,16 +46,16 @@ export const initialState: InitialState = {
       temporary_experience: 0,
       active_title: '',
       prev_temporary_experience: 0,
-    }
+    },
   },
   errors: {
-    title: "",
-    detail: ""
+    title: '',
+    detail: '',
   },
   battleAudioState: {
     audio: new Audio(BattleSound),
-    play: false
-  }
+    play: false,
+  },
 };
 
 // useReducerで使用するActonTypsを定義
@@ -64,31 +64,31 @@ export const initialState: InitialState = {
 export const requestUserActionTyps = {
   REQUEST: 'REQUEST',
   REQUEST_SUCCESS: 'REQUEST_SUCCESS',
-  REQUEST_FAILURE: 'REQUEST_FAILURE'
-}
+  REQUEST_FAILURE: 'REQUEST_FAILURE',
+};
 
 // Actionの型
 // actionの値は、dispatchの実引数の値である
 export type Action = {
-  type: string,
+  type: string;
   payload?: {
-    session?: boolean,
+    session?: boolean;
     user?: {
-      rank: number,
-      total_experience: number,
-      maximum_experience_per_rank: number,
-      temporary_experience: number,
-      active_title: string,
-      prev_temporary_experience?: number, // ゲームで使用
-      id?: number, // マイページで使用
-      name?: string, // マイページで使用
-      open_rank?: boolean, // マイページで使用
-      email?: string, // マイページで使用
-      image?: string | null // マイページで使用
-    },
-    play?: {play: boolean},
-    errors?: {title: string, detail: string},
-  }
+      rank: number;
+      total_experience: number;
+      maximum_experience_per_rank: number;
+      temporary_experience: number;
+      active_title: string;
+      prev_temporary_experience?: number; // ゲームで使用
+      id?: number; // マイページで使用
+      name?: string; // マイページで使用
+      open_rank?: boolean; // マイページで使用
+      email?: string; // マイページで使用
+      image?: string | null; // マイページで使用
+    };
+    play?: { play: boolean };
+    errors?: { title: string; detail: string };
+  };
 };
 
 // requestUserReducerの型
@@ -112,13 +112,13 @@ export const requestUserReducer: RequestUserReducer = (state, action) => {
         userState: {
           user: {
             ...state.userState.user,
-            ...action?.payload?.user
-          }
+            ...action?.payload?.user,
+          },
         },
         battleAudioState: {
           ...state.battleAudioState,
-          ...action?.payload?.play
-        }
+          ...action?.payload?.play,
+        },
       };
     case requestUserActionTyps.REQUEST_FAILURE:
       return {
@@ -128,11 +128,11 @@ export const requestUserReducer: RequestUserReducer = (state, action) => {
         userState: {
           user: {
             ...state.userState.user,
-          }
+          },
         },
-        errors: action?.payload?.errors
+        errors: action?.payload?.errors,
       };
     default:
       throw new Error();
   }
-}
+};

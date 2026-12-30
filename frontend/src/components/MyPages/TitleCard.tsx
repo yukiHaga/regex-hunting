@@ -1,21 +1,21 @@
 import { memo, type JSX } from 'react';
-import styled from "styled-components";
+import styled from 'styled-components';
 
 // DescriptionWrapper
-import { DescriptionWrapper } from "../shared_style";
+import { DescriptionWrapper } from '../shared_style';
 
 // Colors
-import { COLORS } from "../../style_constants";
+import { COLORS } from '../../style_constants';
 
 // 背景画像
-import ProfessionalBackGround from "../../images/professional_background.jpg";
-import AntiquityBackGround from "../../images/antiquity_background.jpg";
-import LegendBackground from "../../images/legend_background.jpg";
-import GeniusBackground from "../../images/genius_background.jpg";
-import ApprenticeBackground from "../../images/apprentice_background.jpg";
-import ManhoodBackground from "../../images/manhood_background.jpg";
-import SelfEffacementBackground from "../../images/self_effacement_background.jpg";
-import HeroBackground from "../../images/hero_background.jpg";
+import ProfessionalBackGround from '../../images/professional_background.jpg';
+import AntiquityBackGround from '../../images/antiquity_background.jpg';
+import LegendBackground from '../../images/legend_background.jpg';
+import GeniusBackground from '../../images/genius_background.jpg';
+import ApprenticeBackground from '../../images/apprentice_background.jpg';
+import ManhoodBackground from '../../images/manhood_background.jpg';
+import SelfEffacementBackground from '../../images/self_effacement_background.jpg';
+import HeroBackground from '../../images/hero_background.jpg';
 
 // heigthはpx指定しないとダメ
 // heightをvhにしてみる
@@ -58,21 +58,21 @@ const TitleCardSentenceWrapper = styled(DescriptionWrapper)`
 
 const getImage = (name: string): string | null => {
   switch (name) {
-    case "見習いハンター":
+    case '見習いハンター':
       return ApprenticeBackground;
-    case "一人前ハンター":
+    case '一人前ハンター':
       return ManhoodBackground;
-    case "玄人ハンター":
+    case '玄人ハンター':
       return ProfessionalBackGround;
-    case "いにしえのハンター":
+    case 'いにしえのハンター':
       return AntiquityBackGround;
-    case "天才と呼ばれしハンター":
+    case '天才と呼ばれしハンター':
       return GeniusBackground;
-    case "伝説のハンター":
+    case '伝説のハンター':
       return LegendBackground;
-    case "無我の境地":
+    case '無我の境地':
       return SelfEffacementBackground;
-    case "語り継がれし英雄":
+    case '語り継がれし英雄':
       return HeroBackground;
     default:
       return null;
@@ -85,19 +85,17 @@ type TitleCardArg = {
   onClick: () => void;
 };
 
-export const TitleCard = memo(
-  ({ name, releaseDate, onClick }: TitleCardArg): JSX.Element => {
-    return (
-      <>
-        <InnerTitleCardWrapper onClick={onClick} name={name}>
-          {!releaseDate && (
-            <>
-              <MaskTitleCardWrapper />
-            </>
-          )}
-          <TitleCardSentenceWrapper>{name}</TitleCardSentenceWrapper>
-        </InnerTitleCardWrapper>
-      </>
-    );
-  }
-);
+export const TitleCard = memo(({ name, releaseDate, onClick }: TitleCardArg): JSX.Element => {
+  return (
+    <>
+      <InnerTitleCardWrapper onClick={onClick} name={name}>
+        {!releaseDate && (
+          <>
+            <MaskTitleCardWrapper />
+          </>
+        )}
+        <TitleCardSentenceWrapper>{name}</TitleCardSentenceWrapper>
+      </InnerTitleCardWrapper>
+    </>
+  );
+});

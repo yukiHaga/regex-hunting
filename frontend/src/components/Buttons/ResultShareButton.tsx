@@ -12,7 +12,7 @@ import { getMonsterName } from '../../functions/getMonsterName';
 import { getJpDifficulty } from '../../functions/getJpDifficulty';
 
 // Contextオブジェクト
-import { UserContext } from "../../context/UserProvider";
+import { UserContext } from '../../context/UserProvider';
 
 // InitialStateの型
 import { InitialState } from '../../reducers/requestUser';
@@ -63,24 +63,24 @@ type GetTextFn = (
   hasUser: boolean,
   rank?: number,
   clearTime?: string,
-  user?: InitialState['userState']['user']
-) =>  string | undefined;
+  user?: InitialState['userState']['user'],
+) => string | undefined;
 
 // Twitterカードのセンテンスを取得する関数
 const getText: GetTextFn = (difficulty, gameResult, rankUp, hasUser, rank, clearTime, user) => {
-  if(hasUser){
-    if(gameResult === 'win' && !rankUp) {
-      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に成功しました！%0aクリアタイムは${clearTime}です。%0a%0aハンター: ${user!.name}%0aレベル: ${rank}%0a称号: ${user!.active_title}%0a%0a`
+  if (hasUser) {
+    if (gameResult === 'win' && !rankUp) {
+      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に成功しました！%0aクリアタイムは${clearTime}です。%0a%0aハンター: ${user!.name}%0aレベル: ${rank}%0a称号: ${user!.active_title}%0a%0a`;
     } else if (gameResult === 'lose' && !rankUp) {
-      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に失敗しました...%0a%0aハンター: ${user!.name}%0aレベル: ${rank}%0a称号: ${user!.active_title}%0a%0a`
+      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に失敗しました...%0a%0aハンター: ${user!.name}%0aレベル: ${rank}%0a称号: ${user!.active_title}%0a%0a`;
     } else if (gameResult === 'win' && rankUp) {
-      return `【${getJpDifficulty(difficulty)}編】%0aレベルアップしました！現在のレベルは${rank}です。%0a%0aハンター: ${user!.name}%0aレベル: ${rank}%0a称号: ${user!.active_title}%0a%0a`
+      return `【${getJpDifficulty(difficulty)}編】%0aレベルアップしました！現在のレベルは${rank}です。%0a%0aハンター: ${user!.name}%0aレベル: ${rank}%0a称号: ${user!.active_title}%0a%0a`;
     }
   } else {
-    if(gameResult === 'win' && !rankUp) {
-      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に成功しました！%0aクリアタイムは${clearTime}です。%0a%0a`
+    if (gameResult === 'win' && !rankUp) {
+      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に成功しました！%0aクリアタイムは${clearTime}です。%0a%0a`;
     } else if (gameResult === 'lose' && !rankUp) {
-      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に失敗しました...%0a%0a`
+      return `【${getJpDifficulty(difficulty)}編】%0a${getMonsterName(difficulty)}の討伐に失敗しました...%0a%0a`;
     }
   }
 };
@@ -91,26 +91,24 @@ export const ResultShareButton = ({
   rankUp,
   rank,
   clearTime,
-  hasUser
+  hasUser,
 }: ResultShareButtonArg): JSX.Element => {
-
   const {
     requestUserState: {
-      userState: { user }
+      userState: { user },
     },
   } = useContext(UserContext);
-
 
   // 取得したセンテンスを変数textに代入
   const text = getText(difficulty, gameResult, rankUp, hasUser, rank, clearTime, user);
 
   return (
     <>
-    <ResultShareButtonWrapper
-      href={`https://twitter.com/share?text=${text}&hashtags=RegexHunting,正規表現,ゲーム&url=https://www.regex-hunting.com`}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+      <ResultShareButtonWrapper
+        href={`https://twitter.com/share?text=${text}&hashtags=RegexHunting,正規表現,ゲーム&url=https://www.regex-hunting.com`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <ResultShareButtonTextWrapper>
           <ColoredTwitterIcon fontSize="medium" />
           シェアする

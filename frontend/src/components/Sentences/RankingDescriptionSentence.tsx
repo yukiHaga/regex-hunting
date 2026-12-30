@@ -22,13 +22,11 @@ const RankingDescriptionSentenceWrapper = styled(DescriptionWrapper)`
   }
 `;
 
-export const RankingDescriptionSentence = ({children}: {children: ReactNode}): JSX.Element => {
+export const RankingDescriptionSentence = ({ children }: { children: ReactNode }): JSX.Element => {
   return (
     <>
       <RankingDescriptionWrapper>
-        <RankingDescriptionSentenceWrapper>
-          {children}
-        </RankingDescriptionSentenceWrapper>
+        <RankingDescriptionSentenceWrapper>{children}</RankingDescriptionSentenceWrapper>
       </RankingDescriptionWrapper>
     </>
   );

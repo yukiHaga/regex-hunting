@@ -37,19 +37,12 @@ type BackToModalButtonArg = {
   onClick: () => void;
 };
 
-export const BackToModalButton = ({
-  onClick
-}: BackToModalButtonArg): JSX.Element => {
-
+export const BackToModalButton = ({ onClick }: BackToModalButtonArg): JSX.Element => {
   return (
     <>
       <BackToModalButtonWrapper onClick={onClick}>
-        <ArrowBackIcon
-          fontSize='medium'
-        />
-        <BackToModalButtonTextWrapper>
-          Back
-        </BackToModalButtonTextWrapper>
+        <ArrowBackIcon fontSize="medium" />
+        <BackToModalButtonTextWrapper>Back</BackToModalButtonTextWrapper>
       </BackToModalButtonWrapper>
     </>
   );

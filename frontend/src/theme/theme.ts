@@ -14,7 +14,7 @@ const fontFamily = [
   'メイリオ',
   'Meiryo',
   '"ＭＳ Ｐゴシック"',
-  '"MS PGothic"'
+  '"MS PGothic"',
 ].join(',');
 
 const theme = createTheme({

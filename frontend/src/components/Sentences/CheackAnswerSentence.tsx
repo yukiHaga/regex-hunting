@@ -23,14 +23,11 @@ type CheackAnswerSentenceArg = {
   setGameState: SetGameState;
 };
 
-export const CheackAnswerSentence = ({
-  setGameState
-}: CheackAnswerSentenceArg): JSX.Element => {
-
+export const CheackAnswerSentence = ({ setGameState }: CheackAnswerSentenceArg): JSX.Element => {
   const handleAnswer = () => {
     setGameState((prev) => ({
       ...prev,
-      checkAnswer: true
+      checkAnswer: true,
     }));
   };
 

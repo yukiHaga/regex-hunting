@@ -8,8 +8,8 @@ import { Disabled } from '../../types/components/buttons';
 
 const AccountSettingButtonWrapper = styled(BlueRoundButton)`
   border-style: none;
-  opacity: ${({ disabled }) => disabled ? 0.3 : 1};
-  pointer-events: ${({ disabled }) => disabled ? 'none' : 'auto'};
+  opacity: ${({ disabled }) => (disabled ? 0.3 : 1)};
+  pointer-events: ${({ disabled }) => (disabled ? 'none' : 'auto')};
   width: 100%;
   display: flex;
   justify-content: center;
@@ -24,13 +24,11 @@ const AccountSettingButtonTextWrapper = styled.div`
   font-size: 1.3em;
 `;
 
-export const AccountSettingButton = ({disabled}: Disabled): JSX.Element => {
+export const AccountSettingButton = ({ disabled }: Disabled): JSX.Element => {
   return (
     <>
       <AccountSettingButtonWrapper type="submit" disabled={disabled}>
-        <AccountSettingButtonTextWrapper>
-          更新
-        </AccountSettingButtonTextWrapper>
+        <AccountSettingButtonTextWrapper>更新</AccountSettingButtonTextWrapper>
       </AccountSettingButtonWrapper>
     </>
   );

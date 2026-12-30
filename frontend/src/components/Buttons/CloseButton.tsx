@@ -22,10 +22,10 @@ const CustomCloseIcon = styled(CloseIcon)`
 
 type CloseButtonArg = {
   onClose: () => void;
-  fontSize: "small" | "inherit" | "large" | "medium" | undefined;
+  fontSize: 'small' | 'inherit' | 'large' | 'medium' | undefined;
 };
 
-export const CloseButton = ({onClose, fontSize}: CloseButtonArg): JSX.Element => {
+export const CloseButton = ({ onClose, fontSize }: CloseButtonArg): JSX.Element => {
   return (
     <>
       <CloseIconWrapper>

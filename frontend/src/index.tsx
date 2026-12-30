@@ -23,5 +23,5 @@ createRoot(document.getElementById('root') as HTMLElement).render(
         </StyleSheetManager>
       </StyledEngineProvider>
     </ThemeProvider>
-  </StrictMode>
+  </StrictMode>,
 );

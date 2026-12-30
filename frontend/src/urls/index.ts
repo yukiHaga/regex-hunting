@@ -32,8 +32,7 @@ export const rankings = `${DEFAULT_API_URL}/ranking`;
 type DynamicURL = (userIdOrId: number | string) => string;
 
 // ユーザー関係
-export const myPages: DynamicURL = (userId) =>
-  `${DEFAULT_API_URL}/users/${userId}/my-page`;
+export const myPages: DynamicURL = (userId) => `${DEFAULT_API_URL}/users/${userId}/my-page`;
 export const accountSettings: DynamicURL = (userId) =>
   `${DEFAULT_API_URL}/users/${userId}/account-settings`;
 export const titleSettings: DynamicURL = (userId) =>
@@ -41,5 +40,4 @@ export const titleSettings: DynamicURL = (userId) =>
 
 // パスワードリセット関係
 export const passwordResetsCreate = `${DEFAULT_API_URL}/password_resets`;
-export const passwordResetsUpdate: DynamicURL = (id) =>
-  `${DEFAULT_API_URL}/password_resets/${id}`;
+export const passwordResetsUpdate: DynamicURL = (id) => `${DEFAULT_API_URL}/password_resets/${id}`;

@@ -35,28 +35,25 @@ type GameFooterArg = {
   setGameState: SetGameState;
 };
 
-export const GameFooter = ({
-  setGameState,
-}: GameFooterArg): JSX.Element => {
-
+export const GameFooter = ({ setGameState }: GameFooterArg): JSX.Element => {
   // gameDescriptionOpenがtrue, clickDescriptionOpenがtrueの時、
   // スライドを見る用の説明モーダルが開く
   const handleGameDescriptionDialog = () => {
     setGameState((prev) => ({
       ...prev,
       gameDescriptionOpen: true,
-      clickDescriptionOpen: true
+      clickDescriptionOpen: true,
     }));
-  }
+  };
 
   // clickMetaOpenがtrueの時、
   // メタ文字一覧のモーダルが開く
   const handleMetaDialog = () => {
     setGameState((prev) => ({
       ...prev,
-      clickMetaOpen: true
+      clickMetaOpen: true,
     }));
-  }
+  };
 
   return (
     <>
@@ -65,18 +62,12 @@ export const GameFooter = ({
           <Toolbar disableGutters>
             <Box sx={{ flexDirection: { xs: 'column', md: 'row' }, display: 'flex' }}>
               <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
-                <ModalLinkBlock
-                  onClick={handleGameDescriptionDialog}
-                >
+                <ModalLinkBlock onClick={handleGameDescriptionDialog}>
                   スライドを見る
                 </ModalLinkBlock>
               </Box>
               <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
-                <ModalLinkBlock
-                  onClick={handleMetaDialog}
-                >
-                  特殊文字一覧
-                </ModalLinkBlock>
+                <ModalLinkBlock onClick={handleMetaDialog}>特殊文字一覧</ModalLinkBlock>
               </Box>
             </Box>
           </Toolbar>

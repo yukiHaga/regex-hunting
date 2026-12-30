@@ -14,7 +14,7 @@ import CutMonsterSound from '../../sounds/cut_50.mp3';
 // calculateDamage
 import { calculateDamage } from '../../functions/calculateDamage';
 
-import { GameState, SetGameState} from '../../types/containers/games';
+import { GameState, SetGameState } from '../../types/containers/games';
 const CodeBlockWrapper = styled.div`
   background-color: ${COLORS.LIGHT_BLACK};
   border-radius: 3px;
@@ -111,28 +111,22 @@ export const CodeBlock = ({
   userAttack,
   sentenceNum,
   gameDescriptionOpen,
-  clickMetaOpen
+  clickMetaOpen,
 }: CodeBlockArg): JSX.Element => {
-
-  const [inputState, setCodeState] = useState("");
+  const [inputState, setCodeState] = useState('');
   const inputRefObject = useRef<HTMLDivElement>(null);
 
   // regexObjectを生成する関数
   // テンプレートリテラルの括弧(を無くすと、キャプチャしたものが配列に含まれなくなる。
   // そのため、マッチした文字列がQuestionBlockに正確に反映されない時がある。
-  const getRegexObject = (
-    inputRegex: string | undefined
-  ) => {
+  const getRegexObject = (inputRegex: string | undefined) => {
     return new RegExp(`(${inputRegex})`, 'g');
-  }
+  };
 
   // パターンに一致した文字列を配列として返す関数
   // matchAllはIteratorを返す
   // indexは、string[1]のように使用するために必要
-  const getMatchArray = (
-    targetSentence: string,
-    inputRegex: string | undefined
-  ) => {
+  const getMatchArray = (targetSentence: string, inputRegex: string | undefined) => {
     try {
       const regexObject = new RegExp(`${inputRegex}`, 'g');
       const matchesIterator = targetSentence.matchAll(regexObject);
@@ -140,180 +134,176 @@ export const CodeBlock = ({
       for (const match of matchesIterator) {
         matchArray.push({
           match: match[0],
-          index: match.index
-        })
+          index: match.index,
+        });
       }
       return matchArray;
-    } catch(e) {
+    } catch (e) {
       throw e;
     }
-  }
+  };
 
   // マッチした配列と答えのマッチした配列が一致しているかを返す関数
   // V2では位置も考慮に入れている
   const getQuestionJudgementV2 = (
     inputMatchArray: InputMatchArray,
-    sampleMatchArray: SampleMatchArray
+    sampleMatchArray: SampleMatchArray,
   ) => {
-    if(inputMatchArray.length > 0) {
-      if(
+    if (inputMatchArray.length > 0) {
+      if (
         Boolean(
           !inputMatchArray.filter((value, index) => {
-            return !(sampleMatchArray[index]?.match === value.match && sampleMatchArray[index]?.index === value.index);
-          }).length
-      ) && inputMatchArray.length === sampleMatchArray.length) {
-        return "correct";
+            return !(
+              sampleMatchArray[index]?.match === value.match &&
+              sampleMatchArray[index]?.index === value.index
+            );
+          }).length,
+        ) &&
+        inputMatchArray.length === sampleMatchArray.length
+      ) {
+        return 'correct';
       } else {
-        return "progress";
+        return 'progress';
       }
     } else {
-      return "progress";
+      return 'progress';
     }
   };
 
-  const handlekeyPress = useCallback((e: KeyboardEvent) => {
-    if(e.key !== 'Enter' && keyAvailable === true) {
-      const audio = new Audio(TypeSound);
-      audio.play();
-      setCodeState((prev) => prev + e.key);
-    }
-  }, [
-    keyAvailable
-  ]);
+  const handlekeyPress = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' && keyAvailable === true) {
+        const audio = new Audio(TypeSound);
+        audio.play();
+        setCodeState((prev) => prev + e.key);
+      }
+    },
+    [keyAvailable],
+  );
 
-  const handleBackSpace = useCallback((e: KeyboardEvent) => {
-    if(e.key === 'Backspace' && keyAvailable === true) {
-      const audio = new Audio(BackSound);
-      audio.play();
-      setCodeState((prev) => prev.slice(0, -1));
-    }
-  }, [
-    keyAvailable
-  ]);
+  const handleBackSpace = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key === 'Backspace' && keyAvailable === true) {
+        const audio = new Audio(BackSound);
+        audio.play();
+        setCodeState((prev) => prev.slice(0, -1));
+      }
+    },
+    [keyAvailable],
+  );
 
   // questionJudgementがprogressならEnterを押せるようにする
-  const handleEnter = useCallback((e: KeyboardEvent) => {
-    try {
-      if(e.key === 'Enter' && questionJudgement === 'progress' && keyAvailable === true) {
-        const inputRegex = inputRefObject?.current?.innerText;
-        const inputRegexObject = getRegexObject(inputRegex);
-        const inputMatchArray = getMatchArray(targetSentence, inputRegex);
-        const sampleMatchArray = getMatchArray(targetSentence, sampleAnswer);
-        const currentQuestionJudgement = getQuestionJudgementV2(
-          inputMatchArray,
-          sampleMatchArray
-        );
-        const audio = new Audio(DecisionSound);
-        audio.play();
-        if(currentQuestionJudgement === "correct") {
-          correctQuestions.push({
-            question: questions[0],
-            sentenceNum: sentenceNum,
-            inputRegex: inputRegex
-          });
-          questions.shift();
-          const currentHp = monsterHp - calculateDamage(userAttack, monsterDefence);
-          const audio = new Audio(CutMonsterSound);
-
-          // エンター押して正解した時に実行されるsetGameState
-          setGameState((prev) => ({
-            ...prev,
-            inputRegex: inputRegex,
-            inputRegexObject: inputRegexObject,
-            matchArray: inputMatchArray,
-            questionJudgement: currentQuestionJudgement,
-            correctQuestions: prev.correctQuestions,
-            questions: prev.questions,
-            monsterHp: currentHp,
-            flashDisplay: true,
-            flashTitle: "Good",
-            keyAvailable: false,
-          }));
+  const handleEnter = useCallback(
+    (e: KeyboardEvent) => {
+      try {
+        if (e.key === 'Enter' && questionJudgement === 'progress' && keyAvailable === true) {
+          const inputRegex = inputRefObject?.current?.innerText;
+          const inputRegexObject = getRegexObject(inputRegex);
+          const inputMatchArray = getMatchArray(targetSentence, inputRegex);
+          const sampleMatchArray = getMatchArray(targetSentence, sampleAnswer);
+          const currentQuestionJudgement = getQuestionJudgementV2(
+            inputMatchArray,
+            sampleMatchArray,
+          );
+          const audio = new Audio(DecisionSound);
           audio.play();
-          setCodeState("");
-        } else {
-          // エンター押して不正解の時に実行されるsetGameState
-          setGameState((prev) => ({
-            ...prev,
-            inputRegex: inputRegex,
-            inputRegexObject: inputRegexObject,
-            matchArray: inputMatchArray,
-          }));
+          if (currentQuestionJudgement === 'correct') {
+            correctQuestions.push({
+              question: questions[0],
+              sentenceNum: sentenceNum,
+              inputRegex: inputRegex,
+            });
+            questions.shift();
+            const currentHp = monsterHp - calculateDamage(userAttack, monsterDefence);
+            const audio = new Audio(CutMonsterSound);
+
+            // エンター押して正解した時に実行されるsetGameState
+            setGameState((prev) => ({
+              ...prev,
+              inputRegex: inputRegex,
+              inputRegexObject: inputRegexObject,
+              matchArray: inputMatchArray,
+              questionJudgement: currentQuestionJudgement,
+              correctQuestions: prev.correctQuestions,
+              questions: prev.questions,
+              monsterHp: currentHp,
+              flashDisplay: true,
+              flashTitle: 'Good',
+              keyAvailable: false,
+            }));
+            audio.play();
+            setCodeState('');
+          } else {
+            // エンター押して不正解の時に実行されるsetGameState
+            setGameState((prev) => ({
+              ...prev,
+              inputRegex: inputRegex,
+              inputRegexObject: inputRegexObject,
+              matchArray: inputMatchArray,
+            }));
+          }
         }
+      } catch (e) {
+        const audio = new Audio(ErrorSound);
+        audio.play();
       }
-    } catch(e) {
-      const audio = new Audio(ErrorSound);
-      audio.play();
-    }
-  }, [
-    correctQuestions,
-    keyAvailable,
-    monsterDefence,
-    monsterHp,
-    questionJudgement,
-    questions,
-    sampleAnswer,
-    sentenceNum,
-    setGameState,
-    targetSentence,
-    userAttack,
-  ]);
+    },
+    [
+      correctQuestions,
+      keyAvailable,
+      monsterDefence,
+      monsterHp,
+      questionJudgement,
+      questions,
+      sampleAnswer,
+      sentenceNum,
+      setGameState,
+      targetSentence,
+      userAttack,
+    ],
+  );
 
   // イベントリスナー
   useEffect(() => {
     // gameDescriptionOpenがfalseかつclickMetaOpenがfalseの時に実行される
     // つまり、スライド一覧とメタ文字一覧のダイアログが開いていないとき、if文の条件式がtrueになる
-    if(!gameDescriptionOpen && !clickMetaOpen) {
+    if (!gameDescriptionOpen && !clickMetaOpen) {
       // 入力をコントロールするイベントリスナー
-      document.addEventListener("keypress", handlekeyPress);
+      document.addEventListener('keypress', handlekeyPress);
 
       // バックスペースをコントロールするイベントリスナー
-      document.addEventListener("keydown", handleBackSpace);
+      document.addEventListener('keydown', handleBackSpace);
 
       // エンターキーをコントロールするイベントリスナー
-      document.addEventListener("keydown", handleEnter);
+      document.addEventListener('keydown', handleEnter);
 
       // アンマウント時の処理をここに書く
       // イベントを消すクリーンアップ関数を返す
       return () => {
-        document.removeEventListener("keypress", handlekeyPress);
+        document.removeEventListener('keypress', handlekeyPress);
 
-        document.removeEventListener("keydown", handleBackSpace);
+        document.removeEventListener('keydown', handleBackSpace);
 
-        document.removeEventListener("keydown", handleEnter);
-      }
+        document.removeEventListener('keydown', handleEnter);
+      };
     }
-  }, [
-    handlekeyPress,
-    handleBackSpace,
-    handleEnter,
-    gameDescriptionOpen,
-    clickMetaOpen
-  ]);
+  }, [handlekeyPress, handleBackSpace, handleEnter, gameDescriptionOpen, clickMetaOpen]);
 
   // questionJudgementがfalseの時に実行される処理
   // この処理のおかげで、時間内に解けなかった時、
   // コードブロックを初期化してくれる
   useEffect(() => {
-    if(questionJudgement === 'incorrect') {
-      setCodeState("");
+    if (questionJudgement === 'incorrect') {
+      setCodeState('');
     }
-  },[
-    questionJudgement
-  ]);
+  }, [questionJudgement]);
 
   return (
     <>
       <CodeBlockWrapper>
-        <AnchorWrapper>
-          /
-        </AnchorWrapper>
-        <CodeBlockDiv ref={inputRefObject}>
-          {inputState}
-        </CodeBlockDiv>
-        <AnchorWrapper>
-          /g
-        </AnchorWrapper>
+        <AnchorWrapper>/</AnchorWrapper>
+        <CodeBlockDiv ref={inputRefObject}>{inputState}</CodeBlockDiv>
+        <AnchorWrapper>/g</AnchorWrapper>
       </CodeBlockWrapper>
     </>
   );

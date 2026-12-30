@@ -34,8 +34,8 @@ export const CreateAccountSentence = (): JSX.Element => {
             プライバシーポリシー
           </BlueBaseLink>
           に同意するものとします。
-          <br />ユーザー名はランキングに表示されます。
-          (アカウント設定で編集や非表示が可能です)
+          <br />
+          ユーザー名はランキングに表示されます。 (アカウント設定で編集や非表示が可能です)
         </CreateAccountAgreeSentenceWrapper>
       </CreateAccountSentenceWrapper>
     </>

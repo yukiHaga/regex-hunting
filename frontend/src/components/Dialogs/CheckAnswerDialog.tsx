@@ -12,14 +12,13 @@ import { DescriptionWrapper } from '../shared_style';
 
 // handleTitleColorType
 // タイトルカラーを取り扱う関数
-import { handleTitleColorType } from '../../functions/handleTitleColorType'
+import { handleTitleColorType } from '../../functions/handleTitleColorType';
 
 // 戻るボタン
 import { BackToModalButton } from '../Buttons/BackToModalButton';
 
 // correctQuestions, incorrectQuestions, setGameStateの型
 import { GameState, SetGameState } from '../../types/containers/games';
-
 
 const CustomDialogInnerWrapper = styled.div`
   padding-right: 3%;
@@ -30,9 +29,9 @@ const CustomDialogInnerWrapper = styled.div`
   width: 40vw;
 `;
 
-const CustomDialogTitleWrapper = styled.div<{title: 'Good' | 'Bad'}>`
+const CustomDialogTitleWrapper = styled.div<{ title: 'Good' | 'Bad' }>`
   font-size: 2em;
-  padding-top: ${({ title }) => title === "Bad" && "10%"};
+  padding-top: ${({ title }) => title === 'Bad' && '10%'};
   font-family: Raleway;
   font-style: italic;
   font-weight: bold;
@@ -221,164 +220,101 @@ export const CheckAnswerDialog = ({
   incorrectQuestions,
   setGameState,
 }: CheckAnswerDialogArg): JSX.Element => {
-
-  return(
-    <Dialog
-      open={isOpen}
-      maxWidth='lg'
-    >
+  return (
+    <Dialog open={isOpen} maxWidth="lg">
       <CustomDialogInnerWrapper>
         <BackToModalButtonWrapper>
           <BackToModalButton
-            onClick={
-              () => setGameState((prev) => ({
+            onClick={() =>
+              setGameState((prev) => ({
                 ...prev,
                 checkAnswer: false,
-                dialogGageUp: false
+                dialogGageUp: false,
               }))
             }
           />
         </BackToModalButtonWrapper>
-        <CustomDialogTitleWrapper title="Bad">
-          Bad
-        </CustomDialogTitleWrapper>
+        <CustomDialogTitleWrapper title="Bad">Bad</CustomDialogTitleWrapper>
         <CustomDialogContent>
-          {
-            incorrectQuestions.length ? incorrectQuestions.map(({
-              question,
-              sentenceNum
-            }, index) => (
+          {incorrectQuestions.length ? (
+            incorrectQuestions.map(({ question, sentenceNum }, index) => (
               <Fragment key={index}>
                 <QuestionBlockWrapper>
                   <QuestionWrapper>
                     <QuestionUpperWrapper>
-                      <QuestionNumWrapper>
-                        {`Q${sentenceNum}`}
-                      </QuestionNumWrapper>
+                      <QuestionNumWrapper>{`Q${sentenceNum}`}</QuestionNumWrapper>
                       <QuestionNumFakeWrapper />
                       <QuestionSentenceWrapper>
                         <QuestionSentenceFlexWrapper>
-                          <CustomSentence>
-                            {question.sentence}
-                          </CustomSentence>
+                          <CustomSentence>{question.sentence}</CustomSentence>
                         </QuestionSentenceFlexWrapper>
                       </QuestionSentenceWrapper>
                     </QuestionUpperWrapper>
-                    <TargetSentenceWrapper>
-                      {question.target_sentence}
-                    </TargetSentenceWrapper>
+                    <TargetSentenceWrapper>{question.target_sentence}</TargetSentenceWrapper>
                   </QuestionWrapper>
                   <OuterCodeBlockWrapper>
-                    <CodeBlockTitleWrapper>
-                      解答
-                    </CodeBlockTitleWrapper>
+                    <CodeBlockTitleWrapper>解答</CodeBlockTitleWrapper>
                     <CodeBlockWrapper>
-                      <AnchorWrapper>
-                        /
-                      </AnchorWrapper>
-                      <CodeBlockDiv>
-                        {question.sample_answer}
-                      </CodeBlockDiv>
-                      <AnchorWrapper>
-                        /g
-                      </AnchorWrapper>
+                      <AnchorWrapper>/</AnchorWrapper>
+                      <CodeBlockDiv>{question.sample_answer}</CodeBlockDiv>
+                      <AnchorWrapper>/g</AnchorWrapper>
                     </CodeBlockWrapper>
                   </OuterCodeBlockWrapper>
                   <CommentaryBlockWrapper>
-                    <CommentaryTitleWrapper>
-                      解説
-                    </CommentaryTitleWrapper>
-                    <CommentaryWrapper>
-                      {question.commentary}
-                    </CommentaryWrapper>
+                    <CommentaryTitleWrapper>解説</CommentaryTitleWrapper>
+                    <CommentaryWrapper>{question.commentary}</CommentaryWrapper>
                   </CommentaryBlockWrapper>
                 </QuestionBlockWrapper>
               </Fragment>
             ))
-            :
-              <DescriptionWrapper>
-                なし
-              </DescriptionWrapper>
-          }
+          ) : (
+            <DescriptionWrapper>なし</DescriptionWrapper>
+          )}
         </CustomDialogContent>
-        <CustomDialogTitleWrapper title="Good">
-          Good
-        </CustomDialogTitleWrapper>
+        <CustomDialogTitleWrapper title="Good">Good</CustomDialogTitleWrapper>
         <CustomDialogContent>
-          {
-            correctQuestions.length ? correctQuestions.map(({
-              question,
-              sentenceNum,
-              inputRegex
-            }, index) => (
+          {correctQuestions.length ? (
+            correctQuestions.map(({ question, sentenceNum, inputRegex }, index) => (
               <Fragment key={index}>
                 <QuestionBlockWrapper>
                   <QuestionWrapper>
                     <QuestionUpperWrapper>
-                      <QuestionNumWrapper>
-                        {`Q${sentenceNum}`}
-                      </QuestionNumWrapper>
+                      <QuestionNumWrapper>{`Q${sentenceNum}`}</QuestionNumWrapper>
                       <QuestionNumFakeWrapper />
                       <QuestionSentenceWrapper>
                         <QuestionSentenceFlexWrapper>
-                          <CustomSentence>
-                            {question.sentence}
-                          </CustomSentence>
+                          <CustomSentence>{question.sentence}</CustomSentence>
                         </QuestionSentenceFlexWrapper>
                       </QuestionSentenceWrapper>
                     </QuestionUpperWrapper>
-                    <TargetSentenceWrapper>
-                      {question.target_sentence}
-                    </TargetSentenceWrapper>
+                    <TargetSentenceWrapper>{question.target_sentence}</TargetSentenceWrapper>
                   </QuestionWrapper>
                   <OuterCodeBlockWrapper>
-                    <CodeBlockTitleWrapper>
-                      あなたの解答
-                    </CodeBlockTitleWrapper>
+                    <CodeBlockTitleWrapper>あなたの解答</CodeBlockTitleWrapper>
                     <CodeBlockWrapper>
-                      <AnchorWrapper>
-                        /
-                      </AnchorWrapper>
-                      <CodeBlockDiv>
-                        {inputRegex}
-                      </CodeBlockDiv>
-                      <AnchorWrapper>
-                        /g
-                      </AnchorWrapper>
+                      <AnchorWrapper>/</AnchorWrapper>
+                      <CodeBlockDiv>{inputRegex}</CodeBlockDiv>
+                      <AnchorWrapper>/g</AnchorWrapper>
                     </CodeBlockWrapper>
                   </OuterCodeBlockWrapper>
                   <OuterCodeBlockWrapper>
-                    <CodeBlockTitleWrapper>
-                      解答
-                    </CodeBlockTitleWrapper>
+                    <CodeBlockTitleWrapper>解答</CodeBlockTitleWrapper>
                     <CodeBlockWrapper>
-                      <AnchorWrapper>
-                        /
-                      </AnchorWrapper>
-                      <CodeBlockDiv>
-                        {question.sample_answer}
-                      </CodeBlockDiv>
-                      <AnchorWrapper>
-                        /g
-                      </AnchorWrapper>
+                      <AnchorWrapper>/</AnchorWrapper>
+                      <CodeBlockDiv>{question.sample_answer}</CodeBlockDiv>
+                      <AnchorWrapper>/g</AnchorWrapper>
                     </CodeBlockWrapper>
                   </OuterCodeBlockWrapper>
                   <CommentaryBlockWrapper>
-                    <CommentaryTitleWrapper>
-                      解説
-                    </CommentaryTitleWrapper>
-                    <CommentaryWrapper>
-                      {question.commentary}
-                    </CommentaryWrapper>
+                    <CommentaryTitleWrapper>解説</CommentaryTitleWrapper>
+                    <CommentaryWrapper>{question.commentary}</CommentaryWrapper>
                   </CommentaryBlockWrapper>
                 </QuestionBlockWrapper>
               </Fragment>
             ))
-            :
-              <DescriptionWrapper>
-                なし
-              </DescriptionWrapper>
-          }
+          ) : (
+            <DescriptionWrapper>なし</DescriptionWrapper>
+          )}
         </CustomDialogContent>
       </CustomDialogInnerWrapper>
     </Dialog>

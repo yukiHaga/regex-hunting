@@ -1,10 +1,7 @@
 import { useState, useEffect, memo, useMemo, type JSX } from 'react';
 import styled from 'styled-components';
 
-import {
-  CircularProgressbarWithChildren,
-  buildStyles,
-} from 'react-circular-progressbar';
+import { CircularProgressbarWithChildren, buildStyles } from 'react-circular-progressbar';
 
 import 'react-circular-progressbar/dist/styles.css';
 
@@ -49,10 +46,7 @@ const CustomSpan = styled.span`
 `;
 
 // 単位は分で固定する
-export const TimeAnalysisBox = memo(({
-  time
-}: {time: number}): JSX.Element => {
-
+export const TimeAnalysisBox = memo(({ time }: { time: number }): JSX.Element => {
   // ゲージと分の関数
   const formatMin = useMemo(() => getMinute(time), [time]);
 
@@ -63,9 +57,7 @@ export const TimeAnalysisBox = memo(({
       setTimeState(formatMin);
     }, 400);
     return () => clearTimeout(timer);
-  }, [
-    formatMin
-  ])
+  }, [formatMin]);
 
   return (
     <>
@@ -94,14 +86,10 @@ export const TimeAnalysisBox = memo(({
           })}
           maxValue={60}
         >
-          <ContentTitleWrapper>
-            プレイ時間
-          </ContentTitleWrapper>
+          <ContentTitleWrapper>プレイ時間</ContentTitleWrapper>
           <ContentTimeWrapper>
             {timeState ? timeState : 0}
-            <CustomSpan>
-              分
-            </CustomSpan>
+            <CustomSpan>分</CustomSpan>
           </ContentTimeWrapper>
         </CircularProgressbarWithChildren>
       </TimeAnalysisBoxWrapper>

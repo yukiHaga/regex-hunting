@@ -132,14 +132,10 @@ export const GameOverDialog = ({
   prevTemporaryExperience,
   dialogGageUp,
   gameResult,
-  rankUp
+  rankUp,
 }: GameOverDialogArg): JSX.Element => {
-
-  return(
-    <Dialog
-      open={isOpen}
-      maxWidth='lg'
-    >
+  return (
+    <Dialog open={isOpen} maxWidth="lg">
       <CustomDialogInnerWrapper>
         <CustomDialogTitleWrapper>
           <CustomSpan>GAME OVER</CustomSpan>
@@ -153,40 +149,35 @@ export const GameOverDialog = ({
             <tbody>
               <tr>
                 <MetaTd>正解数</MetaTd>
-                <CustomTd>{ `${correctQuestions.length}問` }</CustomTd>
+                <CustomTd>{`${correctQuestions.length}問`}</CustomTd>
               </tr>
               <tr>
                 <MetaTd>不正解数</MetaTd>
-                <CustomTd>{ `${incorrectQuestions.length || "0"}問` }</CustomTd>
+                <CustomTd>{`${incorrectQuestions.length || '0'}問`}</CustomTd>
               </tr>
-              {
-                hasUser &&
-                  <>
-                    <tr>
-                      <ExperienceMetaTd>獲得経験値</ExperienceMetaTd>
-                      <ExperienceTd>
-                        { temporaryExperience }
-                      </ExperienceTd>
-                    </tr>
-                    <tr>
-                      <ExperienceGageTd colSpan={2}>
-                        <DialogExperienceBox
-                          rank={rank}
-                          totalExperience={totalExperience}
-                          maximumExperiencePerRank={maximumExperiencePerRank}
-                          temporaryExperience={temporaryExperience}
-                          prevTemporaryExperience={prevTemporaryExperience}
-                          dialogGageUp={dialogGageUp}
-                        />
-                      </ExperienceGageTd>
-                    </tr>
-                  </>
-              }
+              {hasUser && (
+                <>
+                  <tr>
+                    <ExperienceMetaTd>獲得経験値</ExperienceMetaTd>
+                    <ExperienceTd>{temporaryExperience}</ExperienceTd>
+                  </tr>
+                  <tr>
+                    <ExperienceGageTd colSpan={2}>
+                      <DialogExperienceBox
+                        rank={rank}
+                        totalExperience={totalExperience}
+                        maximumExperiencePerRank={maximumExperiencePerRank}
+                        temporaryExperience={temporaryExperience}
+                        prevTemporaryExperience={prevTemporaryExperience}
+                        dialogGageUp={dialogGageUp}
+                      />
+                    </ExperienceGageTd>
+                  </tr>
+                </>
+              )}
             </tbody>
           </CustomTable>
-          <CheackAnswerSentence
-            setGameState={setGameState}
-          />
+          <CheackAnswerSentence setGameState={setGameState} />
           <ButtonsWrapper>
             <RestartGameButton
               difficulty={difficulty}
@@ -201,12 +192,7 @@ export const GameOverDialog = ({
               hasUser={hasUser}
               rank={rank}
             />
-            {
-              hasUser ?
-                <BackToMyPageButton />
-              :
-                <BackToTopButton />
-            }
+            {hasUser ? <BackToMyPageButton /> : <BackToTopButton />}
           </ButtonsWrapper>
         </CustomDialogContent>
       </CustomDialogInnerWrapper>

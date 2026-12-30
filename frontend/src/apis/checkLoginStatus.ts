@@ -10,10 +10,7 @@ import { userSessionsExist } from '../urls/index';
 // そのエラーはcatchで処理することができる。その為、Async functionに対して、catchをチェーンしている場合、
 // Async function内にtry catchを書く必要はない
 export const checkLoginStatus = async (): Promise<any> => {
-  const response = await axios.get(
-    userSessionsExist,
-    { withCredentials: true }
-  );
+  const response = await axios.get(userSessionsExist, { withCredentials: true });
   axios.defaults.headers.common['X-CSRF-Token'] = response.headers['x-csrf-token'];
   return response.data;
 };

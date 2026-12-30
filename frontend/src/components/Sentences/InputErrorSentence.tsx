@@ -11,12 +11,10 @@ const DangerText = styled.p`
   font-size: 0.9em;
 `;
 
-export const InputErrorSentence = ({children}: {children: ReactNode}): JSX.Element => {
+export const InputErrorSentence = ({ children }: { children: ReactNode }): JSX.Element => {
   return (
     <>
-      <DangerText>
-        {children}
-      </DangerText>
+      <DangerText>{children}</DangerText>
     </>
   );
 };

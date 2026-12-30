@@ -7,18 +7,19 @@ import Snackbar from '@mui/material/Snackbar';
 type MobileFlashMessageArg = {
   display: boolean;
   message: string;
-  setMobileState: React.Dispatch<React.SetStateAction<{
-    display: boolean;
-    message: string;
-  }>>;
+  setMobileState: React.Dispatch<
+    React.SetStateAction<{
+      display: boolean;
+      message: string;
+    }>
+  >;
 };
 
 export const MobileFlashMessage = ({
   display,
   message,
-  setMobileState
+  setMobileState,
 }: MobileFlashMessageArg): JSX.Element => {
-
   const [open, setOpen] = useState<undefined | boolean>(undefined);
 
   const handleClose = () => {
@@ -26,17 +27,15 @@ export const MobileFlashMessage = ({
     setMobileState((prev) => ({
       ...prev,
       display: false,
-      message: ""
-    }))
+      message: '',
+    }));
   };
 
   useEffect(() => {
-    if(display) {
+    if (display) {
       setOpen(display);
     }
-  },[
-    display
-  ])
+  }, [display]);
 
   return (
     <>
@@ -45,12 +44,12 @@ export const MobileFlashMessage = ({
         autoHideDuration={3000}
         anchorOrigin={{
           vertical: 'top',
-          horizontal: 'right'
+          horizontal: 'right',
         }}
         sx={{
           position: 'fixed',
           zIndex: 1100,
-          top: { xs: '10%', md: '11%' }
+          top: { xs: '10%', md: '11%' },
         }}
         onClose={handleClose}
       >

@@ -23,68 +23,48 @@ const TOOLTIP_ID = 'study-heat-map-tooltip';
 type StudyHeatMapArg = {
   gameFrequenciesPerDay: {
     [key: string]: number;
-  }
+  };
 };
 
-export const StudyHeatMap = memo(({
-  gameFrequenciesPerDay,
-}: StudyHeatMapArg): JSX.Element => {
-
+export const StudyHeatMap = memo(({ gameFrequenciesPerDay }: StudyHeatMapArg): JSX.Element => {
   // 今月の月初
-  const thisMonthFirstDay = useMemo(() => new Date(
-    new Date(
-      new Date().getFullYear(),
-      new Date().getMonth(),
-      1
-    )
-  ), [
-  ]);
+  const thisMonthFirstDay = useMemo(
+    () => new Date(new Date(new Date().getFullYear(), new Date().getMonth(), 1)),
+    [],
+  );
 
   // 前月の月末
-  const prevMonthEndDay = useMemo(() => new Date(
-    new Date().setDate(0),
-  ), [
-  ]);
+  const prevMonthEndDay = useMemo(() => new Date(new Date().setDate(0)), []);
 
   // 今月の月末
-  const thisMonthEndDay = useMemo(() => new Date(
-    new Date(
-      new Date().getFullYear(),
-      new Date().getMonth() + 1,
-      0
-    )
-  ), [
-  ]);
+  const thisMonthEndDay = useMemo(
+    () => new Date(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0)),
+    [],
+  );
 
   // 今月の日付とカウントをプロパティに持つオブジェクトを生成
   // レンダリング毎に行われる不要な計算をスキップするためにuseMemoを使用
   // useMemoで関数の結果を保持できる。
-  const monthObj = useMemo(() => makeThisMonthObj(
-    thisMonthFirstDay,
-    thisMonthEndDay
-  ),[
-    thisMonthFirstDay,
-    thisMonthEndDay
-  ]);
+  const monthObj = useMemo(
+    () => makeThisMonthObj(thisMonthFirstDay, thisMonthEndDay),
+    [thisMonthFirstDay, thisMonthEndDay],
+  );
 
   // 日付とカウントをキーに持つオブジェクトを要素とした配列を生成
-  const monthObjArray = useMemo(() => addCountToMonthArray(
-    gameFrequenciesPerDay,
-    monthObj
-  ),[
-    gameFrequenciesPerDay,
-    monthObj
-  ])
+  const monthObjArray = useMemo(
+    () => addCountToMonthArray(gameFrequenciesPerDay, monthObj),
+    [gameFrequenciesPerDay, monthObj],
+  );
 
   // ヒートマップの色を返す関数
   const getColorForHeatMap = (count: number): string => {
-    switch (true){
-      case count >= 1 && count <= 4 :
-        return `color-github-${count}`
+    switch (true) {
+      case count >= 1 && count <= 4:
+        return `color-github-${count}`;
       case count > 4:
-        return 'color-github-4'
+        return 'color-github-4';
       default:
-        return 'color-empty'
+        return 'color-empty';
     }
   };
 
@@ -105,8 +85,10 @@ export const StudyHeatMap = memo(({
           tooltipDataAttrs={(value) => {
             return {
               'data-tooltip-id': TOOLTIP_ID,
-              'data-tooltip-content': `ゲーム回数: ${value?.count}, ${
-                value?.date?.replace(/-/g, '/')}`
+              'data-tooltip-content': `ゲーム回数: ${value?.count}, ${value?.date?.replace(
+                /-/g,
+                '/',
+              )}`,
             } as TooltipDataAttrs;
           }}
           classForValue={(value) => getColorForHeatMap(value?.count)}

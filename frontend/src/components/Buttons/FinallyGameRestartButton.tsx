@@ -5,9 +5,9 @@ import styled from 'styled-components';
 import { COLORS } from '../../style_constants';
 
 // gameStateの型
-import { SetGameState } from '../../types/containers/games'
+import { SetGameState } from '../../types/containers/games';
 
-const FinallyGameRestartButtonWrapper = styled.div<{slideNum: number | undefined}>`
+const FinallyGameRestartButtonWrapper = styled.div<{ slideNum: number | undefined }>`
   margin-top: 2%;
   border-style: none;
   border-radius: 3px;
@@ -20,7 +20,7 @@ const FinallyGameRestartButtonWrapper = styled.div<{slideNum: number | undefined
   cursor: pointer;
   text-decoration: none;
   width: 25%;
-  margin-left: ${({slideNum}) => slideNum === 0 ? '2%' : '0%'};
+  margin-left: ${({ slideNum }) => (slideNum === 0 ? '2%' : '0%')};
 `;
 
 const FinallyGameRestartButtonTextWrapper = styled.div`
@@ -40,29 +40,24 @@ type FinallyGameRestartButtonArg = {
 
 export const FinallyGameRestartButton = ({
   setGameState,
-  slideNum
+  slideNum,
 }: FinallyGameRestartButtonArg): JSX.Element => {
-
   // スタートを制御する関数
-  const handleFinallyRestart = (
-    setGameState: SetGameState
-  ): void => {
+  const handleFinallyRestart = (setGameState: SetGameState): void => {
     setGameState((prev) => ({
       ...prev,
       gameDescriptionOpen: false,
-      clickDescriptionOpen: false
+      clickDescriptionOpen: false,
     }));
   };
 
   return (
     <>
-    <FinallyGameRestartButtonWrapper
-      onClick={() => handleFinallyRestart(setGameState)}
-      slideNum={slideNum}
-    >
-        <FinallyGameRestartButtonTextWrapper>
-          ゲームを再開する
-        </FinallyGameRestartButtonTextWrapper>
+      <FinallyGameRestartButtonWrapper
+        onClick={() => handleFinallyRestart(setGameState)}
+        slideNum={slideNum}
+      >
+        <FinallyGameRestartButtonTextWrapper>ゲームを再開する</FinallyGameRestartButtonTextWrapper>
       </FinallyGameRestartButtonWrapper>
     </>
   );

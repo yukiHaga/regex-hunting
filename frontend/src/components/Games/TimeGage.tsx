@@ -70,20 +70,20 @@ const GageOuterWrapper = styled.div`
 // 問題が表示された瞬間、QuestionBlock.jsxによってtimeActiveがtrueになる為、
 // アニメーションが動き出す
 // clickDescriptionOpenがtrueだと、アニメーションが一時停止する
-const GageWrapper = styled.div<{timeActive: boolean, clickDescriptionOpen: boolean, clickMetaOpen: boolean}>`
+const GageWrapper = styled.div<{
+  timeActive: boolean;
+  clickDescriptionOpen: boolean;
+  clickMetaOpen: boolean;
+}>`
   height: 100%;
   width: 100%;
   background-color: ${COLORS.YELLOW};
   box-sizing: border-box;
   border: none;
   outline: none;
-  animation: ${({
-    timeActive,
-  }) => timeActive && TimeGageAnime} 30s linear 1;
-  animation-play-state: ${({
-    clickDescriptionOpen,
-    clickMetaOpen
-  }) => (clickDescriptionOpen || clickMetaOpen) ? 'paused' : 'running' };
+  animation: ${({ timeActive }) => timeActive && TimeGageAnime} 30s linear 1;
+  animation-play-state: ${({ clickDescriptionOpen, clickMetaOpen }) =>
+    (clickDescriptionOpen || clickMetaOpen) ? 'paused' : 'running'};
   border-radius: 10px;
   background-image: -webkit-linear-gradient(transparent 0%,rgba(255,255,255,.3) 50%,transparent 50%,rgba(0,0,0,.1) 100%);
   background-image: linear-gradient(transparent 0%,rgba(255,255,255,.3) 50%,transparent 50%,rgba(0,0,0,.1) 100%);
@@ -112,14 +112,13 @@ export const TimeGage = ({
   userHp,
   sentenceNum,
   clickDescriptionOpen,
-  clickMetaOpen
+  clickMetaOpen,
 }: TimeGageArg): JSX.Element => {
-
   // タイムゲージが0になった時に実行される関数
   const timeOut = () => {
     gameState.incorrectQuestions.push({
       question: gameState.questions[0],
-      sentenceNum: sentenceNum
+      sentenceNum: sentenceNum,
     });
     gameState.questions.shift();
     const currentHp = userHp - calculateDamage(monsterAttack, userDefence);
@@ -127,13 +126,13 @@ export const TimeGage = ({
     audio.play();
     setGameState((prev) => ({
       ...prev,
-      questionJudgement: "incorrect",
+      questionJudgement: 'incorrect',
       incorrectQuestions: prev.incorrectQuestions,
       questions: prev.questions,
       flashDisplay: true,
-      flashTitle: "Bad",
+      flashTitle: 'Bad',
       keyAvailable: false,
-      userHp: currentHp
+      userHp: currentHp,
     }));
   };
 
@@ -141,9 +140,7 @@ export const TimeGage = ({
     <>
       <TimeGageWrapper>
         <TypeWrapper>
-          <Fuchiue>
-            TIME
-          </Fuchiue>
+          <Fuchiue>TIME</Fuchiue>
           TIME
         </TypeWrapper>
         <FixWrapper>

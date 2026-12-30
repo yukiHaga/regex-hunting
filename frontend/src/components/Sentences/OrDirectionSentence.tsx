@@ -28,9 +28,7 @@ const OrDirectionSentenceWrapper = styled.div`
 export const OrDirectionSentence = (): JSX.Element => {
   return (
     <>
-      <OrDirectionSentenceWrapper>
-        または
-      </OrDirectionSentenceWrapper>
+      <OrDirectionSentenceWrapper>または</OrDirectionSentenceWrapper>
     </>
   );
 };

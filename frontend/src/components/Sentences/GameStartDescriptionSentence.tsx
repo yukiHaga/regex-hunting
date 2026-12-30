@@ -22,13 +22,15 @@ const GameStartDescriptionSentenceWrapper = styled(DescriptionWrapper)`
   }
 `;
 
-export const GameStartDescriptionSentence = ({children}: {children: ReactNode}): JSX.Element => {
+export const GameStartDescriptionSentence = ({
+  children,
+}: {
+  children: ReactNode;
+}): JSX.Element => {
   return (
     <>
       <GameStartDescriptionWrapper>
-        <GameStartDescriptionSentenceWrapper>
-          {children}
-        </GameStartDescriptionSentenceWrapper>
+        <GameStartDescriptionSentenceWrapper>{children}</GameStartDescriptionSentenceWrapper>
       </GameStartDescriptionWrapper>
     </>
   );

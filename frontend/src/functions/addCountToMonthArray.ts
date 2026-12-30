@@ -2,21 +2,18 @@
 // 型エイリアスを使用して、AddCountToMonthArrayという別名をつけた
 type AddCountToMonthArray = {
   (
-    gameFrequenciesPerDay: {[key: string]: number},
-    monthObj: {[key: string]: number}
-  ): {count: number, date: string}[];
+    gameFrequenciesPerDay: { [key: string]: number },
+    monthObj: { [key: string]: number },
+  ): { count: number; date: string }[];
 };
 
 // 今月のゲームクリア日にだけ、propsのcountを追加する関数
 // ヒートマップで使用する
-export const addCountToMonthArray: AddCountToMonthArray = (
-  gameFrequenciesPerDay,
-  monthObj
-) => {
+export const addCountToMonthArray: AddCountToMonthArray = (gameFrequenciesPerDay, monthObj) => {
   const monthObjArray = Object.entries(monthObj).map(([date, count]) => {
     return {
       date: date,
-      count: gameFrequenciesPerDay[date] ? gameFrequenciesPerDay[date] : count
+      count: gameFrequenciesPerDay[date] ? gameFrequenciesPerDay[date] : count,
     };
   });
   return monthObjArray;

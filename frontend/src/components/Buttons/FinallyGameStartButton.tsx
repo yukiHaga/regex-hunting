@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { COLORS } from '../../style_constants';
 
 // gameStateの型
-import { SetGameState } from '../../types/containers/games'
+import { SetGameState } from '../../types/containers/games';
 
 const FinallyGameStartButtonWrapper = styled.div`
   margin-top: 2%;
@@ -39,12 +39,9 @@ type FinallyGameStartButtonArg = {
 export const FinallyGameStartButton = ({
   setGameState,
 }: FinallyGameStartButtonArg): JSX.Element => {
-
   // スタートを制御する関数
   // このボタンを押したと同時にタイムを測る
-  const handleFinallyStart = (
-    setGameState: SetGameState
-  ): void => {
+  const handleFinallyStart = (setGameState: SetGameState): void => {
     setGameState((prev) => ({
       ...prev,
       gameDescriptionOpen: false,
@@ -54,12 +51,8 @@ export const FinallyGameStartButton = ({
 
   return (
     <>
-    <FinallyGameStartButtonWrapper
-      onClick={() => handleFinallyStart(setGameState)}
-    >
-        <FinallyGameStartButtonTextWrapper>
-          ゲームを始める
-        </FinallyGameStartButtonTextWrapper>
+      <FinallyGameStartButtonWrapper onClick={() => handleFinallyStart(setGameState)}>
+        <FinallyGameStartButtonTextWrapper>ゲームを始める</FinallyGameStartButtonTextWrapper>
       </FinallyGameStartButtonWrapper>
     </>
   );

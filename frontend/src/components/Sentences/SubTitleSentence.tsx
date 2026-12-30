@@ -20,12 +20,12 @@ const SubTitleSentenceWrapper = styled.div`
   letter-spacing: 0.04em;
 `;
 
-export const SubTitleSentence = memo(({color, children}: { color: string, children: ReactNode}): JSX.Element => {
-  return (
-    <>
-      <SubTitleSentenceWrapper color={color}>
-        {children}
-      </SubTitleSentenceWrapper>
-    </>
-  );
-});
+export const SubTitleSentence = memo(
+  ({ color, children }: { color: string; children: ReactNode }): JSX.Element => {
+    return (
+      <>
+        <SubTitleSentenceWrapper color={color}>{children}</SubTitleSentenceWrapper>
+      </>
+    );
+  },
+);

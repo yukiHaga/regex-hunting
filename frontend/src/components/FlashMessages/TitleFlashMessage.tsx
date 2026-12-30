@@ -15,9 +15,8 @@ type TitleFlashMessageArg = {
 export const TitleFlashMessage = ({
   display,
   message,
-  setMyPageState
+  setMyPageState,
 }: TitleFlashMessageArg): JSX.Element => {
-
   const [open, setOpen] = useState<undefined | boolean>(undefined);
 
   const handleClose = () => {
@@ -25,17 +24,15 @@ export const TitleFlashMessage = ({
     setMyPageState((prev) => ({
       ...prev,
       display: false,
-      message: ""
-    }))
+      message: '',
+    }));
   };
 
   useEffect(() => {
-    if(display) {
+    if (display) {
       setOpen(display);
     }
-  },[
-    display
-  ])
+  }, [display]);
 
   return (
     <>
@@ -44,18 +41,19 @@ export const TitleFlashMessage = ({
         autoHideDuration={3000}
         anchorOrigin={{
           vertical: 'top',
-          horizontal: 'right'
+          horizontal: 'right',
         }}
         sx={{
           position: 'fixed',
           zIndex: 1100,
-          top: { xs: '10%', md: '12%' }
+          top: { xs: '10%', md: '12%' },
         }}
         onClose={handleClose}
       >
         <Alert
           variant="filled"
-          severity={ message === "称号の変更に失敗しました。" ? "error" : "success" }>
+          severity={message === '称号の変更に失敗しました。' ? 'error' : 'success'}
+        >
           {message}
         </Alert>
       </Snackbar>

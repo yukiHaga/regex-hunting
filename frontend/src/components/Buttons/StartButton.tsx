@@ -49,9 +49,7 @@ export const StartButton = (): JSX.Element => {
   return (
     <>
       <StartButtonWrapper type="button">
-        <StartButtonTextWrapper>
-          start
-        </StartButtonTextWrapper>
+        <StartButtonTextWrapper>start</StartButtonTextWrapper>
       </StartButtonWrapper>
     </>
   );

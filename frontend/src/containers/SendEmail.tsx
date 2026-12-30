@@ -56,7 +56,6 @@ const CustomUl = styled.ul`
 `;
 
 export const SendEmail = (): JSX.Element => {
-
   // location
   const location = useLocation();
 
@@ -65,13 +64,9 @@ export const SendEmail = (): JSX.Element => {
       <CustomWrapper>
         <Header />
         <MainWrapper>
-          <SessionFlashMessage
-            location={location}
-          />
+          <SessionFlashMessage location={location} />
           <SendEmailBoxWrapper>
-            <TitleWrapper>
-              メール送信完了
-            </TitleWrapper>
+            <TitleWrapper>メール送信完了</TitleWrapper>
             <CustomParagraphWrapper>
               パスワード再設定用のURLをご入力のメールアドレスに送信しました。記載された内容に従って、パスワードの再設定を行ってください。
             </CustomParagraphWrapper>

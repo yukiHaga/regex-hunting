@@ -4,17 +4,16 @@ import { accountSettings } from '../urls/index';
 // patchAccountSettingの型
 type AccountArg = {
   user: {
-    id: number,
-    name: string,
-    email: string,
-    open_rank: boolean
-  },
+    id: number;
+    name: string;
+    email: string;
+    open_rank: boolean;
+  };
   image: {
     name?: string | null | undefined;
     data?: string | ArrayBuffer | null | undefined;
-  }
+  };
 };
-
 
 // アカウントを更新した情報を取得するAPIコール関数
 // postの第3引数にwithCredentials: trueを指定することで、
@@ -25,13 +24,8 @@ type AccountArg = {
 // そのエラーはcatchで処理することができる。そのため、Async functionに対して、catchをチェーンしている場合、
 // Async function内にtry catchを書く必要はない
 export const patchAccountSetting = async ({
-  user: {
-    id,
-    name,
-    email,
-    open_rank,
-  },
-  image
+  user: { id, name, email, open_rank },
+  image,
 }: AccountArg): Promise<any> => {
   const response = await axios.patch(
     accountSettings(id),
@@ -41,9 +35,9 @@ export const patchAccountSetting = async ({
         email: email,
         open_rank: open_rank,
       },
-      image: image
+      image: image,
     },
-    { withCredentials: true }
+    { withCredentials: true },
   );
   axios.defaults.headers.common['X-CSRF-Token'] = response.headers['x-csrf-token'];
   return response.data;

@@ -33,9 +33,7 @@ export const BoundDescriptionSentence = (): JSX.Element => {
   return (
     <>
       <BouncyDiv>
-        <BoundDescriptionSentenceWrapper>
-          ⬇︎ What's Regex Hunting？⬇︎
-        </BoundDescriptionSentenceWrapper>
+        <BoundDescriptionSentenceWrapper>⬇︎ What's Regex Hunting？⬇︎</BoundDescriptionSentenceWrapper>
       </BouncyDiv>
     </>
   );

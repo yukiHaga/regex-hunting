@@ -18,7 +18,7 @@ type SignUpSentenceArg = {
   onClick: () => void;
 };
 
-export const SignUpSentence = ({onClick}: SignUpSentenceArg): JSX.Element => {
+export const SignUpSentence = ({ onClick }: SignUpSentenceArg): JSX.Element => {
   return (
     <>
       <SignUpSentenceWrapper>

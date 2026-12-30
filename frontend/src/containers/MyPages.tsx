@@ -1,54 +1,62 @@
-import { Fragment, useContext, useEffect, useLayoutEffect, useState, useMemo, type JSX } from 'react';
-import { useLocation, useNavigate } from "react-router-dom";
-import styled from "styled-components";
+import {
+  Fragment,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useMemo,
+  type JSX,
+} from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
 
 // Presentational Components
-import { Header } from "../components/Headers/Header";
-import { SessionFlashMessage } from "../components/FlashMessages/SessionFlashMessage";
-import { UserStatus } from "../components/MyPages/UserStatus";
-import { StudyHeatMap } from "../components/MyPages/StudyHeatMap";
-import { DescriptionWrapper } from "../components/shared_style";
-import { GameContent } from "../components/GameContents/GameContent";
-import { TitleCard } from "../components/MyPages/TitleCard";
-import { Footer } from "../components/Footers/Footer";
-import { ReleaseConditionDialog } from "../components/Dialogs/ReleaseConditionDialog";
-import { CircularMask } from "../components/loads/CircularMask";
-import { GameClearCountBox } from "../components/MyPages/GameClearCountBox";
-import { TimeAnalysisBox } from "../components/MyPages/TimeAnalysisBox";
-import { FastAnalysisBox } from "../components/MyPages/FastAnalysisBox";
-import { SecondSelectBox } from "../components/MyPages/SecondSelectBox";
-import { TitleFlashMessage } from "../components/FlashMessages/TitleFlashMessage";
+import { Header } from '../components/Headers/Header';
+import { SessionFlashMessage } from '../components/FlashMessages/SessionFlashMessage';
+import { UserStatus } from '../components/MyPages/UserStatus';
+import { StudyHeatMap } from '../components/MyPages/StudyHeatMap';
+import { DescriptionWrapper } from '../components/shared_style';
+import { GameContent } from '../components/GameContents/GameContent';
+import { TitleCard } from '../components/MyPages/TitleCard';
+import { Footer } from '../components/Footers/Footer';
+import { ReleaseConditionDialog } from '../components/Dialogs/ReleaseConditionDialog';
+import { CircularMask } from '../components/loads/CircularMask';
+import { GameClearCountBox } from '../components/MyPages/GameClearCountBox';
+import { TimeAnalysisBox } from '../components/MyPages/TimeAnalysisBox';
+import { FastAnalysisBox } from '../components/MyPages/FastAnalysisBox';
+import { SecondSelectBox } from '../components/MyPages/SecondSelectBox';
+import { TitleFlashMessage } from '../components/FlashMessages/TitleFlashMessage';
 
 // Images
-import ElementaryGameContentImage from "../images/elementary_game_content.jpg";
-import IntermediateGameContentImage from "../images/intermediate_game_content.jpg";
-import AdvancedGameContentImage from "../images/advanced_game_content.jpg";
+import ElementaryGameContentImage from '../images/elementary_game_content.jpg';
+import IntermediateGameContentImage from '../images/intermediate_game_content.jpg';
+import AdvancedGameContentImage from '../images/advanced_game_content.jpg';
 
 // Contextオブジェクト
-import { UserContext } from "../context/UserProvider";
+import { UserContext } from '../context/UserProvider';
 
 // ログイン状態を確認するAPIコール関数
-import { checkLoginStatus } from "../apis/checkLoginStatus";
+import { checkLoginStatus } from '../apis/checkLoginStatus';
 
 // マイページの情報を取得するAPIコール関数
-import { getMyPageInfo } from "../apis/mypage";
+import { getMyPageInfo } from '../apis/mypage';
 
 // HTTP_STATUS_CODE
-import { HTTP_STATUS_CODE } from "../constants";
+import { HTTP_STATUS_CODE } from '../constants';
 
 // REQUEST_STATE
-import { REQUEST_STATE } from "../constants";
+import { REQUEST_STATE } from '../constants';
 
 // Colors
-import { COLORS } from "../style_constants";
+import { COLORS } from '../style_constants';
 
 // 今月の月を取得する関数
-import { getMonthOfTheMonth } from "../functions/getMonthOfTheMonth";
+import { getMonthOfTheMonth } from '../functions/getMonthOfTheMonth';
 
-import { WIDTH } from "../style_constants";
+import { WIDTH } from '../style_constants';
 
 // myPageStateの型
-import { MyPageState } from "../types/containers/myPages";
+import { MyPageState } from '../types/containers/myPages';
 
 // メインのラッパー
 const MainWrapper = styled.div`
@@ -205,11 +213,11 @@ export const MyPages = (): JSX.Element => {
     prevDifficultyMonthTitle: `上級編(${thisMonth}月)`,
     nextDifficultyMonthTitle: `中級編(${thisMonth}月)`,
     isOpenDialog: false,
-    name: "",
-    releaseDate: "",
-    releaseCondition: "",
+    name: '',
+    releaseDate: '',
+    releaseCondition: '',
     display: false,
-    message: "",
+    message: '',
     getPageInfo: false,
     totalTimePerDifficulty: {
       advanced: 0,
@@ -245,9 +253,9 @@ export const MyPages = (): JSX.Element => {
               user: data.user,
             },
           });
-          if (!data.session && location.key === "default") {
-            navigate("/", {
-              state: { display: true, success: "ログインしてください。" },
+          if (!data.session && location.key === 'default') {
+            navigate('/', {
+              state: { display: true, success: 'ログインしてください。' },
             });
           }
         })
@@ -293,8 +301,7 @@ export const MyPages = (): JSX.Element => {
             fastTimePerDifficulty: data.fast_time_per_difficulty,
             ownedTitles: data.owned_titles,
             selectedTotalTime: data.total_time_per_difficulty.elementary,
-            selectedGameClearCount:
-              data.game_clear_count_per_difficulty.elementary,
+            selectedGameClearCount: data.game_clear_count_per_difficulty.elementary,
             selectedFastTime: data.fast_time_per_difficulty.elementary,
             getPageInfo: true,
           }));
@@ -345,24 +352,16 @@ export const MyPages = (): JSX.Element => {
                 image={user.image}
               />
               <StudyHeatMapWrapper>
-                <StudyHeatMapSentenceWrapper>
-                  学習カレンダー
-                </StudyHeatMapSentenceWrapper>
-                <StudyHeatMap
-                  gameFrequenciesPerDay={myPageState.gameFrequenciesPerDay}
-                />
+                <StudyHeatMapSentenceWrapper>学習カレンダー</StudyHeatMapSentenceWrapper>
+                <StudyHeatMap gameFrequenciesPerDay={myPageState.gameFrequenciesPerDay} />
               </StudyHeatMapWrapper>
             </MainFirstWrapper>
             <MainSecondWrapper>
               <MainSecondSelectWrapper>
                 <SecondSelectBox
                   difficultyMonthTitle={myPageState.difficultyMonthTitle}
-                  prevDifficultyMonthTitle={
-                    myPageState.prevDifficultyMonthTitle
-                  }
-                  nextDifficultyMonthTitle={
-                    myPageState.nextDifficultyMonthTitle
-                  }
+                  prevDifficultyMonthTitle={myPageState.prevDifficultyMonthTitle}
+                  nextDifficultyMonthTitle={myPageState.nextDifficultyMonthTitle}
                   setMyPageState={setMyPageState}
                   thisMonth={thisMonth}
                 />
@@ -376,18 +375,9 @@ export const MyPages = (): JSX.Element => {
             <SecondWrapper>
               <QuestSentenceWrapper>クエスト一覧</QuestSentenceWrapper>
               <MyPageGameContentsWrapper>
-                <GameContent
-                  difficulty="elementary"
-                  image={ElementaryGameContentImage}
-                />
-                <GameContent
-                  difficulty="intermediate"
-                  image={IntermediateGameContentImage}
-                />
-                <GameContent
-                  difficulty="advanced"
-                  image={AdvancedGameContentImage}
-                />
+                <GameContent difficulty="elementary" image={ElementaryGameContentImage} />
+                <GameContent difficulty="intermediate" image={IntermediateGameContentImage} />
+                <GameContent difficulty="advanced" image={AdvancedGameContentImage} />
               </MyPageGameContentsWrapper>
             </SecondWrapper>
             <ThirdWrapper>
@@ -421,9 +411,9 @@ export const MyPages = (): JSX.Element => {
                 setMyPageState((prev) => ({
                   ...prev,
                   isOpenDialog: false,
-                  name: "",
-                  releaseDate: "",
-                  releaseCondition: "",
+                  name: '',
+                  releaseDate: '',
+                  releaseCondition: '',
                 }))
               }
               name={myPageState.name}

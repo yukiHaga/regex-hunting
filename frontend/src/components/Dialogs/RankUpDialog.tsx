@@ -77,7 +77,6 @@ const CustomTable = styled.table`
   width: 60%;
 `;
 
-
 const ButtonsWrapper = styled.div`
   display: flex;
   justify-content: space-around;
@@ -111,7 +110,7 @@ type RankUpDialogArg = {
   setGameState: SetGameState;
   rankUp: true;
   difficulty: string | undefined;
-  gameResult: "" | "progress" | "win" | "lose";
+  gameResult: '' | 'progress' | 'win' | 'lose';
   hasUser: boolean;
 };
 
@@ -127,45 +126,38 @@ export const RankUpDialog = ({
   rankUp,
   difficulty,
   gameResult,
-  hasUser
+  hasUser,
 }: RankUpDialogArg): JSX.Element => {
-
   // ゲームクリア時の音
   useEffect(() => {
-    if(rankUp) {
+    if (rankUp) {
       const audio = new Audio(RankUpSound);
       audio.play();
     }
-  }, [
-    rankUp
-  ]);
+  }, [rankUp]);
 
-  return(
-    <Dialog
-      open={isOpen}
-      maxWidth='lg'
-    >
+  return (
+    <Dialog open={isOpen} maxWidth="lg">
       <CustomDialogInnerWrapper>
         <BackToModalButtonWrapper>
           <BackToModalButton
-            onClick={
-              () => setGameState((prev) => ({
+            onClick={() =>
+              setGameState((prev) => ({
                 ...prev,
                 rankUp: false,
-                dialogGageUp: false
+                dialogGageUp: false,
               }))
             }
           />
         </BackToModalButtonWrapper>
         <CustomDialogTitleWrapper title="Bad">
-          <CustomSpan>
-            LEVEL UP
-          </CustomSpan>
+          <CustomSpan>LEVEL UP</CustomSpan>
           LEVEL UP
         </CustomDialogTitleWrapper>
         <CustomDialogContent>
           <CustomDialogContentSentence>
-            レベルアップおめでとうございます！<br />
+            レベルアップおめでとうございます！
+            <br />
             {`レベル${rank - 1}からレベル${rank}になりました。`}
           </CustomDialogContentSentence>
           <CustomTable>

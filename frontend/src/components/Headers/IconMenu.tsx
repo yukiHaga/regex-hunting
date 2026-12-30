@@ -1,28 +1,28 @@
 import React, { memo, useContext, type JSX } from 'react';
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
 // MUI
-import IconButton from "@mui/material/IconButton";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
-import Avatar from "@mui/material/Avatar";
-import Box from "@mui/material/Box";
-import Tooltip from "@mui/material/Tooltip";
-import Typography from "@mui/material/Typography";
+import IconButton from '@mui/material/IconButton';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
+import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
 
-import { BaseLink } from "../shared_style";
+import { BaseLink } from '../shared_style';
 
 // Contextオブジェクト
-import { UserContext } from "../../context/UserProvider";
+import { UserContext } from '../../context/UserProvider';
 
 // デフォルトのアバター画像
-import DefaultAvatarImage from "../../images/default_avatar.png";
+import DefaultAvatarImage from '../../images/default_avatar.png';
 
 // ログイン関係のAPIコール関数
-import { deleteUserSession } from "../../apis/login";
+import { deleteUserSession } from '../../apis/login';
 
 // HTTP_STATUS_CODE
-import { HTTP_STATUS_CODE } from "../../constants";
+import { HTTP_STATUS_CODE } from '../../constants';
 
 type IconMenuArg = {
   anchorElUser: HTMLElement | null;
@@ -31,11 +31,7 @@ type IconMenuArg = {
 };
 
 export const IconMenu = memo(
-  ({
-    anchorElUser,
-    handleOpenUserMenu,
-    handleCloseUserMenu,
-  }: IconMenuArg): JSX.Element => {
+  ({ anchorElUser, handleOpenUserMenu, handleCloseUserMenu }: IconMenuArg): JSX.Element => {
     // useContext
     const {
       requestUserState: {
@@ -61,8 +57,8 @@ export const IconMenu = memo(
           });
         })
         .then(() => {
-          navigate("/", {
-            state: { display: true, success: "ログアウトしました。" },
+          navigate('/', {
+            state: { display: true, success: 'ログアウトしました。' },
             replace: true,
           });
         })
@@ -89,27 +85,22 @@ export const IconMenu = memo(
             </IconButton>
           </Tooltip>
           <Menu
-            sx={{ mt: "45px" }}
+            sx={{ mt: '45px' }}
             id="menu-appbar"
             anchorEl={anchorElUser}
             anchorOrigin={{
-              vertical: "top",
-              horizontal: "right",
+              vertical: 'top',
+              horizontal: 'right',
             }}
             keepMounted
             transformOrigin={{
-              vertical: "top",
-              horizontal: "right",
+              vertical: 'top',
+              horizontal: 'right',
             }}
             open={Boolean(anchorElUser)}
             onClose={handleCloseUserMenu}
           >
-            <MenuItem
-              key="1"
-              component={BaseLink}
-              to="/my-page"
-              onClick={handleCloseUserMenu}
-            >
+            <MenuItem key="1" component={BaseLink} to="/my-page" onClick={handleCloseUserMenu}>
               <Typography sx={{ textAlign: 'center' }}>マイページ</Typography>
             </MenuItem>
             <MenuItem
@@ -127,5 +118,5 @@ export const IconMenu = memo(
         </Box>
       </>
     );
-  }
+  },
 );
