@@ -11,7 +11,10 @@
     "dev": "vite",
     "build": "pnpm typecheck && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check ."
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.4.0",
@@ -33,6 +36,7 @@
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
     "@types/react": "^19.3.4",
     "@types/react-animations": "^1.0.3",
     "@types/react-calendar-heatmap": "^1.9.0",
