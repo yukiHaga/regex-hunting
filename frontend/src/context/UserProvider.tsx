@@ -1,4 +1,4 @@
-import React, { createContext, useReducer, ReactNode} from "react";
+import React, { createContext, useReducer, type ReactNode, type JSX } from 'react';
 
 // Reducer関連をインポート
 import {

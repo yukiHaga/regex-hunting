@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 import { useNavigate } from 'react-router-dom';
@@ -12,7 +12,7 @@ import { PasswordResetRequestButton } from '../components/Buttons/PasswordResetR
 import { COLORS } from '../style_constants';
 
 // React Hook Form
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type FieldError } from "react-hook-form";
 
 // フォーム関係のコンポーネント
 import FormControl from '@mui/material/FormControl';
@@ -80,7 +80,7 @@ const CustomFormControl = styled(FormControl)`
   width: 100%;
 `;
 
-const CustomFilledEmailInput = styled(FilledInput)<{label: string, errors_box: {message: string, ref: object, type: string} | undefined }>`
+const CustomFilledEmailInput = styled(FilledInput)<{label: string, errors_box: FieldError | undefined}>`
   margin-bottom: ${({
     errors_box
   }) => typeof errors_box === 'undefined' && '5%' };
@@ -100,7 +100,7 @@ export const PasswordResets = (): JSX.Element => {
     control,
     handleSubmit,
     formState: { errors, isValid }
-  } = useForm({
+  } = useForm<{EmailBox: string}>({
     mode: 'all',
     shouldUnregister: false
   });

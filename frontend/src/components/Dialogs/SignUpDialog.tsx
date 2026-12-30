@@ -1,4 +1,4 @@
-import React, { useRef, useContext } from 'react';
+import { useRef, useContext, type JSX } from 'react';
 import styled from 'styled-components';
 
 // 新規会員登録関係のAPIコール関数
@@ -8,7 +8,7 @@ import { postUser } from '../../apis/signup';
 import { DialogContent, Dialog } from '@mui/material';
 
 // React Hook Form
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type FieldError } from "react-hook-form";
 
 // useNavigate
 import { useNavigate } from "react-router-dom";
@@ -79,7 +79,7 @@ const CustomFormControl = styled(FormControl)`
 `;
 
 // ここのwidthはpx指定しないとレイアウトが崩れる為、pxにした
-const CustomFilledInput = styled(FilledInput)<{label: string, errors_box: {message: string, ref: object, type: string} | undefined }>`
+const CustomFilledInput = styled(FilledInput)<{label: string, errors_box: FieldError | undefined}>`
   margin-bottom: ${({
     errors_box
   }) => typeof errors_box === 'undefined' && '4%' };
@@ -113,7 +113,7 @@ export const SignUpDialog = ({
     handleSubmit,
     formState: { errors, isValid },
     watch
-  } = useForm({
+  } = useForm<{NameBox: string, EmailBox: string, PasswordBox: string, PasswordConfirmationBox: string}>({
     mode: 'all',
     shouldUnregister: false
   });
@@ -125,7 +125,7 @@ export const SignUpDialog = ({
   // useRefの場合、変数の値を更新しても再レンダリングは起きない。
   // モーダルコンポーネントが再レンダリングするたびに、
   // password.currentにwatchしている値が代入される。
-  const password = useRef();
+  const password = useRef<string | undefined>(undefined);
   password.current = watch("PasswordBox", "")
 
   // Formの検証後に呼び出される関数

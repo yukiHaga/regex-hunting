@@ -1,4 +1,4 @@
-import React, { Fragment, useRef } from 'react';
+import { useRef, type JSX } from 'react';
 import styled from 'styled-components';
 
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -12,7 +12,7 @@ import { PasswordUpdatesButton } from '../components/Buttons/PasswordUpdatesButt
 import { COLORS } from '../style_constants';
 
 // React Hook Form
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type FieldError } from "react-hook-form";
 
 // フォーム関係のコンポーネント
 import FormControl from '@mui/material/FormControl';
@@ -80,13 +80,13 @@ const CustomFormControl = styled(FormControl)`
   width: 100%;
 `;
 
-const CustomFilledPasswordInput = styled(FilledInput)<{label: string, errors_box: {message: string, ref: object, type: string} | undefined }>`
+const CustomFilledPasswordInput = styled(FilledInput)<{label: string, errors_box: FieldError | undefined}>`
   margin-bottom: ${({
     errors_box
   }) => typeof errors_box === 'undefined' && '5%' };
 `;
 
-const CustomFilledPasswordConfirmationInput = styled(FilledInput)<{label: string, errors_box: {message: string, ref: object, type: string} | undefined }>`
+const CustomFilledPasswordConfirmationInput = styled(FilledInput)<{label: string, errors_box: FieldError | undefined}>`
   margin-bottom: ${({
     errors_box
   }) => typeof errors_box === 'undefined' && '5%' };
@@ -107,7 +107,7 @@ export const PasswordUpdates = (): JSX.Element => {
     handleSubmit,
     formState: { errors, isValid },
     watch
-  } = useForm({
+  } = useForm<{PasswordBox: string, PasswordConfirmationBox: string}>({
     mode: 'all',
     shouldUnregister: false
   });
@@ -119,7 +119,7 @@ export const PasswordUpdates = (): JSX.Element => {
   // useRefの場合、変数の値を更新しても再レンダリングは起きない。
   // モーダルコンポーネントが再レンダリングするたびに、
   // password.currentにwatchしている値が代入される。
-  const password = useRef();
+  const password = useRef<string | undefined>(undefined);
   password.current = watch("PasswordBox", "")
 
   // Formのバリデーション

@@ -1,4 +1,4 @@
-import React, { Fragment, memo } from 'react';
+import { Fragment, memo, type JSX } from 'react';
 import styled from 'styled-components';
 
 // MUI

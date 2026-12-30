@@ -1,4 +1,4 @@
-import React, { memo, ReactNode } from 'react';
+import { memo, type ReactNode, type JSX } from 'react';
 import styled from 'styled-components';
 import { COLORS } from '../style_constants';
 

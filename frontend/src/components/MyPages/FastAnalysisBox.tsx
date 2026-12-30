@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo, type JSX } from 'react';
 import styled from 'styled-components';
 
 import {

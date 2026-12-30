@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect, type JSX } from 'react';
 import { useSearchParams, useNavigate, useParams } from "react-router-dom";
 
 // OAuth関係のAPIコール関数

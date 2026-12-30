@@ -1,4 +1,4 @@
-import React, { useState, useEffect, memo } from 'react';
+import { useState, useEffect, memo, type JSX } from 'react';
 import styled from 'styled-components';
 
 import {

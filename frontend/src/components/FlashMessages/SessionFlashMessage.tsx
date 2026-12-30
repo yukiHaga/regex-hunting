@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import { useState, type JSX } from 'react';
 
 // フラッシュメッセージ関係のコンポーネント;
 import Alert from '@mui/material/Alert';

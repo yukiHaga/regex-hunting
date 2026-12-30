@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, type JSX } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 // Colors
@@ -171,7 +171,7 @@ export const CodeBlock = ({
     }
   };
 
-  const handlekeyPress = useCallback((e) => {
+  const handlekeyPress = useCallback((e: KeyboardEvent) => {
     if(e.key !== 'Enter' && keyAvailable === true) {
       const audio = new Audio(TypeSound);
       audio.play();
@@ -181,7 +181,7 @@ export const CodeBlock = ({
     keyAvailable
   ]);
 
-  const handleBackSpace = useCallback((e) => {
+  const handleBackSpace = useCallback((e: KeyboardEvent) => {
     if(e.key === 'Backspace' && keyAvailable === true) {
       const audio = new Audio(BackSound);
       audio.play();
@@ -192,7 +192,7 @@ export const CodeBlock = ({
   ]);
 
   // questionJudgementがprogressならEnterを押せるようにする
-  const handleEnter = useCallback((e) => {
+  const handleEnter = useCallback((e: KeyboardEvent) => {
     try {
       if(e.key === 'Enter' && questionJudgement === 'progress' && keyAvailable === true) {
         const inputRegex = inputRefObject?.current?.innerText;

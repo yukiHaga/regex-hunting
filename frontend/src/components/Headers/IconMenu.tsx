@@ -1,4 +1,4 @@
-import React, { memo, useContext } from "react";
+import React, { memo, useContext, type JSX } from 'react';
 import { useNavigate } from "react-router-dom";
 
 // MUI
@@ -110,7 +110,7 @@ export const IconMenu = memo(
               to="/my-page"
               onClick={handleCloseUserMenu}
             >
-              <Typography textAlign="center">マイページ</Typography>
+              <Typography sx={{ textAlign: 'center' }}>マイページ</Typography>
             </MenuItem>
             <MenuItem
               key="2"
@@ -118,10 +118,10 @@ export const IconMenu = memo(
               to="/account-settings"
               onClick={handleCloseUserMenu}
             >
-              <Typography textAlign="center">アカウント設定</Typography>
+              <Typography sx={{ textAlign: 'center' }}>アカウント設定</Typography>
             </MenuItem>
             <MenuItem onClick={handleLogout}>
-              <Typography textAlign="center">ログアウト</Typography>
+              <Typography sx={{ textAlign: 'center' }}>ログアウト</Typography>
             </MenuItem>
           </Menu>
         </Box>

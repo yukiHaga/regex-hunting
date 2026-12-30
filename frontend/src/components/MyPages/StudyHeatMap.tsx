@@ -1,12 +1,12 @@
-import React, { memo, useMemo } from 'react';
+import { cloneElement, type ReactElement, type SVGProps, memo, useMemo, type JSX } from 'react';
 import styled from 'styled-components';
 
 // React Heat Map
-import CalendarHeatmap from 'react-calendar-heatmap';
+import CalendarHeatmap, { type TooltipDataAttrs } from 'react-calendar-heatmap';
 import 'react-calendar-heatmap/dist/styles.css';
 
 // Tooltip
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 // functions
 import { makeThisMonthObj } from '../../functions/makeThisMonthObj';
@@ -17,6 +17,8 @@ const InnerStudyHeatMapWrapper = styled.div`
   margin: 0 auto;
   margin-left: 13%;
 `;
+
+const TOOLTIP_ID = 'study-heat-map-tooltip';
 
 type StudyHeatMapArg = {
   gameFrequenciesPerDay: {
@@ -100,18 +102,19 @@ export const StudyHeatMap = memo(({
           gutterSize={1}
           horizontal={false}
           values={monthObjArray}
-          tooltipDataAttrs={({count, date}: {count: number, date: string}) => {
+          tooltipDataAttrs={(value) => {
             return {
-              'data-tip': `ゲーム回数: ${count}, ${
-                date?.replace(/-/g, '/')}`
-            };
+              'data-tooltip-id': TOOLTIP_ID,
+              'data-tooltip-content': `ゲーム回数: ${value?.count}, ${
+                value?.date?.replace(/-/g, '/')}`
+            } as TooltipDataAttrs;
           }}
           classForValue={(value) => getColorForHeatMap(value?.count)}
-          transformDayElement={(element, value, index) =>
-            React.cloneElement(element, { rx: 2, ry: 2 })
+          transformDayElement={(element) =>
+            cloneElement(element as ReactElement<SVGProps<SVGRectElement>>, { rx: 2, ry: 2 })
           }
         />
-        <ReactTooltip />
+        <Tooltip id={TOOLTIP_ID} float />
       </InnerStudyHeatMapWrapper>
     </>
   );

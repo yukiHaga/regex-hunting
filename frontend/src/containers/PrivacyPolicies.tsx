@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useContext } from 'react';
+import { useEffect, useContext, type JSX } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 

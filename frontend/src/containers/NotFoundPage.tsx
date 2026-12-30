@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, type JSX } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 // Responsive

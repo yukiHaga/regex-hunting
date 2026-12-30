@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect, type JSX } from 'react';
 import styled from 'styled-components';
 
 // ダイアログ

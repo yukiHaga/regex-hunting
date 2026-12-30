@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import { useState, useContext, type JSX } from 'react';
 import styled from 'styled-components';
 
 import { useNavigate } from 'react-router-dom';
@@ -20,7 +20,7 @@ import { COLORS } from '../../style_constants';
 import DefaultAvatarImage from '../../images/default_avatar.png';
 
 // React Hook Form
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type FieldError } from "react-hook-form";
 
 // フォーム関係のコンポーネント
 import FormControl from '@mui/material/FormControl';
@@ -72,13 +72,13 @@ const CustomFormControl = styled(FormControl)`
   width: 100%;
 `;
 
-const CustomFilledNameInput = styled(FilledInput)<{label: string, errors_box: {message: string, ref: object, type: string} | undefined }>`
+const CustomFilledNameInput = styled(FilledInput)<{label: string, errors_box: FieldError | undefined}>`
   margin-bottom: ${({
     errors_box
   }) => typeof errors_box === 'undefined' && '4%' };
 `;
 
-const CustomFilledEmailInput = styled(FilledInput)<{label: string, errors_box: {message: string, ref: object, type: string} | undefined }>`
+const CustomFilledEmailInput = styled(FilledInput)<{label: string, errors_box: FieldError | undefined}>`
   margin-bottom: ${({
     errors_box
   }) => typeof errors_box === 'undefined' && '4%' };
@@ -182,7 +182,7 @@ export const AccountSettingBox = ({
     control,
     handleSubmit,
     formState: { errors, isValid }
-  } = useForm({
+  } = useForm<{NameBox: string, EmailBox: string, OpenRankBox: boolean}>({
     mode: 'all',
     shouldUnregister: false
   });

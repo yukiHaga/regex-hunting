@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 import styled from 'styled-components';
 
 // ログイン関係のAPIコール関数
@@ -12,7 +12,7 @@ import { useNavigate } from "react-router-dom";
 import { DialogContent, Dialog } from '@mui/material';
 
 // React Hook Form
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type FieldError } from "react-hook-form";
 
 // Colors
 import { COLORS } from '../../style_constants';
@@ -80,7 +80,7 @@ const CustomFormControl = styled(FormControl)`
 `;
 
 // ここのwidthはpx指定しないとレイアウトが崩れる為、pxにした
-const CustomFilledInput = styled(FilledInput)<{label: string, errors_box: {message: string, ref: object, type: string} | undefined }>`
+const CustomFilledInput = styled(FilledInput)<{label: string, errors_box: FieldError | undefined}>`
   margin-bottom: ${({
     errors_box
   }) => typeof errors_box === 'undefined' && '4%' };
@@ -113,7 +113,7 @@ export const LoginDialog = ({
     control,
     handleSubmit,
     formState: { errors, isValid }
-  } = useForm({
+  } = useForm<{EmailBox: string, PasswordBox: string}>({
     mode: 'all',
     shouldUnregister: false
   });

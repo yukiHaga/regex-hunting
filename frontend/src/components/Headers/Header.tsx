@@ -1,4 +1,4 @@
-import React, { useState, useContext, memo } from "react";
+import React, { useState, useContext, memo, type JSX } from 'react';
 
 // アイコン付きメニュー
 import { IconMenu } from "./IconMenu";
@@ -122,7 +122,7 @@ export const Header = memo(
                     to="/rankings"
                     onClick={handleCloseNavMenu}
                   >
-                    <Typography textAlign="center">ランキング</Typography>
+                    <Typography sx={{ textAlign: 'center' }}>ランキング</Typography>
                   </MenuItem>
                   <MenuItem
                     key="2"
@@ -130,7 +130,7 @@ export const Header = memo(
                     to="/"
                     onClick={handleMobileState}
                   >
-                    <Typography textAlign="center">ログイン</Typography>
+                    <Typography sx={{ textAlign: 'center' }}>ログイン</Typography>
                   </MenuItem>
                   <MenuItem
                     key="3"
@@ -138,7 +138,7 @@ export const Header = memo(
                     to="/"
                     onClick={handleMobileState}
                   >
-                    <Typography textAlign="center">新規会員登録</Typography>
+                    <Typography sx={{ textAlign: 'center' }}>新規会員登録</Typography>
                   </MenuItem>
                 </Menu>
               </Box>

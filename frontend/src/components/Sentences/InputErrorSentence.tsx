@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import type { ReactNode, JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors

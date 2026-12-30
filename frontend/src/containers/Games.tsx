@@ -1,4 +1,5 @@
-import React, { useState, Fragment, useEffect, useLayoutEffect, useContext, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useContext, useRef, type JSX } from 'react';
+import { flushSync } from 'react-dom';
 import { useParams } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
 
@@ -240,12 +241,17 @@ export const Games = (): JSX.Element => {
     if(sessionState === false){
       dispatch({ type: requestUserActionTyps.REQUEST });
       checkLoginStatus().then((data) => {
-        dispatch({
-          type: requestUserActionTyps.REQUEST_SUCCESS,
-          payload: {
-            session: data.session,
-            user: data.user,
-          }
+        // React 18以降は再レンダリングが後回しになり、その間にgetGameStartの応答が届くと、
+        // ログイン中でもゲスト扱いになる。そのため、ここで同期的に反映し、
+        // sessionStateがtrueの状態でgetGameStartを呼び直す
+        flushSync(() => {
+          dispatch({
+            type: requestUserActionTyps.REQUEST_SUCCESS,
+            payload: {
+              session: data.session,
+              user: data.user,
+            }
+          });
         });
       }).catch((e) => {
         if(e.response.status === HTTP_STATUS_CODE.NOT_FOUND){

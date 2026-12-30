@@ -1,4 +1,4 @@
-import React, { Fragment, useMemo } from 'react';
+import React, { useMemo, type JSX } from 'react';
 import styled from 'styled-components';
 
 import { BaseLink } from '../shared_style';

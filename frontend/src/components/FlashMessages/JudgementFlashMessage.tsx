@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect} from 'react';
+import { useState, useEffect, type JSX } from 'react';
 import styled from 'styled-components';
 
 // フラッシュメッセージ関係のコンポーネント;

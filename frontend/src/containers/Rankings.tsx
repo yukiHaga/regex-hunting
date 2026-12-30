@@ -1,10 +1,4 @@
-import React, {
-  Fragment,
-  useState,
-  useEffect,
-  useLayoutEffect,
-  useContext,
-} from "react";
+import { useState, useEffect, useLayoutEffect, useContext, type JSX } from 'react';
 import styled from "styled-components";
 
 // Presentational Components

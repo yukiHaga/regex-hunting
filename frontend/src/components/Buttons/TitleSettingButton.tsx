@@ -1,4 +1,4 @@
-import React, { Fragment, useContext } from 'react';
+import { useContext, type JSX } from 'react';
 import styled from 'styled-components';
 
 import { BaseLink } from '../shared_style';
