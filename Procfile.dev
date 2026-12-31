@@ -1,2 +1,0 @@
-backend: exec /usr/bin/env PORT=3000 sh -c 'bundle exec rails s'
-frontend: exec sh -c 'cd frontend && pnpm dev'
