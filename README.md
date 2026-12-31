@@ -162,7 +162,7 @@ dev と production は、同じ Docker イメージ(`--target production`)と同
 - Amazon ECS
 - Amazon S3
 - Amazon CloudFront(dev のフロント配信)
-- MySQL 8.0
+- MySQL 8.4
   <br>
 
 ## ER 図
