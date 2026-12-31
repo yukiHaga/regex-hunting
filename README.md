@@ -142,7 +142,7 @@ Gemfile を更新したときは、`docker compose build api` のあと `docker 
 | RAILS_ENV | 用途 | 設定値の渡し方 |
 | :-- | :-- | :-- |
 | development | 手元のローカル環境(`docker compose`) | `compose.yml` と `.env`(なくても起動する) |
-| test | 自動テスト | `config/settings/test.yml` など |
+| test | 自動テスト | `config/environments/test.rb` |
 | dev | AWS 上の検証用環境 | 環境変数 |
 | production | 本番環境 | 環境変数 |
 

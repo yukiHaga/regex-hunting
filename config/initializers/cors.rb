@@ -9,7 +9,7 @@
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
     # 省略時は、フロントのURLだけを許可する
-    origins(*(ENV['CORS_ORIGINS'].presence || Settings.site.top_url.chomp('/')).split(',').map(&:strip))
+    origins(*(ENV['CORS_ORIGINS'].presence || Rails.configuration.x.site_url.chomp('/')).split(',').map(&:strip))
 
     resource '*',
              headers: :any,

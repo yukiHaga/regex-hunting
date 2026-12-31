@@ -43,7 +43,7 @@ RSpec.describe 'devとproductionの設定' do
           puts 'RESULT=' + {
             db: db.values_at(:host, :username, :password, :database),
             s3: [bucket.name, bucket.client.config.region, bucket.client.config.credentials.credentials.access_key_id],
-            urls: [Settings.site.top_url, ActionMailer::Base.default_url_options[:host]],
+            urls: [Rails.configuration.x.site_url, ActionMailer::Base.default_url_options[:host]],
             mail: [ApplicationMailer.default[:from], *ActionMailer::Base.smtp_settings.values_at(:address, :port, :user_name, :password)],
             github: [Sorcery::Controller::Config.github.key, Sorcery::Controller::Config.github.callback_url],
             cors: ['https://dev.example.com', 'https://www.regex-hunting.com', 'http://localhost:3001'].map(&cors),

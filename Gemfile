@@ -19,9 +19,6 @@ gem 'rack-cors'
 # User authentication
 gem 'sorcery', '~> 0.19.0'
 
-# 環境ごとに分けて定数を使用するためのgem
-gem 'config'
-
 # シリアライザー
 gem 'active_model_serializers', '~> 0.10.16'
 

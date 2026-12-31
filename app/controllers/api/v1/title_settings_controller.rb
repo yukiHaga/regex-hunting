@@ -22,6 +22,6 @@ class Api::V1::TitleSettingsController < ApplicationController
   private
 
     def has_title?
-      current_user[:rank] >= Settings.TITLE_CONDITION_HASH.to_h[params[:select_title].to_sym]
+      current_user[:rank] >= Title::REQUIRED_RANKS[params[:select_title]]
     end
 end
