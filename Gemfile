@@ -35,8 +35,6 @@ group :development, :test do
 end
 
 group :development do
-  # Detect vulnerable code
-  gem 'brakeman', require: false
   gem 'letter_opener_web', '~> 3.0'
   # config.file_watcher (EventedFileUpdateChecker) が使用する
   gem 'listen', '~> 3.10'
