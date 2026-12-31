@@ -9,7 +9,7 @@ class User < ApplicationRecord
 
   has_one_attached :avatar
 
-  enum active_title: {
+  enum :active_title, {
     見習いハンター: 0,
     一人前ハンター: 1,
     玄人ハンター: 2,
@@ -20,7 +20,7 @@ class User < ApplicationRecord
     語り継がれし英雄: 7
   }
 
-  enum role: {
+  enum :role, {
     general: 0,
     admin: 250
   }

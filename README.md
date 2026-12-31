@@ -114,24 +114,34 @@ Regex Hunting は、モンスターを倒しながら正規表現が学ベる学
 
 ### バックエンド
 
-- Ruby 2.7.4
-- Ruby on Rails 6.0.3.6
-- Rspec 5.0.3
+- Ruby 4.1.0
+- Ruby on Rails 8.1.4.1
+- rspec-rails 8.1.2
 
 #### その他の主要な Gem
 
 - sorcery
 - rack-cors
-- pg
+- mysql2
 - aws-sdk-s3
 - active_model_serializers
 - seed-fu
 
+#### 開発環境の起動
+
+```sh
+docker compose up -d                                  # API(http://localhost:3000)とMySQLを起動
+docker compose exec api ./bin/rails db:seed_fu        # 初期データを投入
+docker compose exec api bundle exec rspec             # テストを実行
+```
+
+Gemfile を更新したときは、`docker compose build api` のあと `docker compose run --rm api bundle install` を実行してください。
+
 ### インフラ
 
-- Heroku
+- Amazon ECS
 - Amazon S3
-- PostgreSQL
+- MySQL 8.0
 - New Relic
   <br>
 

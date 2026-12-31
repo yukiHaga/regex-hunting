@@ -48,6 +48,92 @@ RSpec.describe 'GameManagement', type: :request do
     end
   end
 
-  # game_managements#finishのテスト
-  # csrf対応されていて、テストできないので、一旦保留とする
+  describe 'GET /api/v1/start (ログイン中)' do
+    it 'ログインユーザーのステータスを返す' do
+      user = create(:user, rank: 3, temporary_experience: 40)
+      login_as(user)
+      get api_v1_start_path(difficulty: :elementary)
+
+      expect(json['game_management']['user_id']).to eq(user.id)
+      expect(json['user']).to eq(
+        'rank' => 3,
+        'total_experience' => 0,
+        'maximum_experience_per_rank' => 500,
+        'temporary_experience' => 40,
+        'active_title' => '見習いハンター',
+        'prev_temporary_experience' => 40
+      )
+    end
+  end
+
+  describe 'POST /api/v1/finish' do
+    let(:user) { create(:user) }
+    let(:incorrect_question) { create(:question, :elementary) }
+
+    def finish(current_user:, headers: csrf_headers)
+      post api_v1_finish_path, as: :json, headers: headers, params: {
+        game_management: { difficulty: 'elementary', game_result: 'win', result_time: 12_000 },
+        judgement: {
+          correct: [{ question: { id: elementary_question.id } }],
+          incorrect: [{ question: { id: incorrect_question.id } }]
+        },
+        current_user: current_user
+      }
+    end
+
+    def status(rank: 1, temporary: 100)
+      { rank: rank, total_experience: 600, maximum_experience_per_rank: 500, temporary_experience: temporary }
+    end
+
+    it '未ログインでは保存せずに200を返す' do
+      expect { finish(current_user: status) }.not_to change(GameManagement, :count)
+
+      expect(response).to have_http_status(:ok)
+      expect(json).to eq('send_game_data' => true)
+    end
+
+    it 'ゲーム結果、解答、経験値を保存する' do
+      login_as(user)
+      expect { finish(current_user: status) }.to change(user.game_managements, :count).by(1)
+
+      expect(response).to have_http_status(:created)
+      expect(json).to include('send_game_data' => true, 'session' => true)
+      expect(json['user']).to include('rank' => 1, 'temporary_experience' => 100, 'rank_up' => false)
+
+      game = user.game_managements.last
+      expect(game).to have_attributes(
+        difficulty: 'elementary', game_result: 'win', result_time: 12_000.0, play_date: Time.zone.today
+      )
+      expect(game.solved_questions.map { |solved| [solved.question_id, solved.judgement] })
+        .to contain_exactly([elementary_question.id, 'correct'], [incorrect_question.id, 'incorrect'])
+    end
+
+    it 'レベルアップすると称号を解放する' do
+      title = create(:title, name: '一人前ハンター', release_condition: 'レベルが2に到達')
+      login_as(user)
+      finish(current_user: status(temporary: 500))
+
+      expect(response).to have_http_status(:created)
+      expect(json['user']).to include(
+        'rank' => 2, 'maximum_experience_per_rank' => 600, 'temporary_experience' => 0,
+        'active_title' => '一人前ハンター', 'rank_up' => true
+      )
+      expect(user.reload.has_titles).to eq([title])
+    end
+
+    it '称号の対象外のレベルでは称号を変えない' do
+      login_as(user)
+      finish(current_user: status(rank: 2, temporary: 500))
+
+      expect(json['user']).to include('rank' => 3, 'active_title' => '見習いハンター', 'rank_up' => true)
+      expect(user.reload.has_titles).to be_empty
+    end
+
+    it 'CSRFトークンが無いと保存されない' do
+      login_as(user)
+
+      expect { finish(current_user: status, headers: {}) }.not_to change(GameManagement, :count)
+      expect(response).to have_http_status(:internal_server_error)
+    end
+  end
 end

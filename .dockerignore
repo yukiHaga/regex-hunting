@@ -10,11 +10,10 @@ Dockerfile*
 docker-compose*
 .dockerignore
 
-# ログ・一時ファイル・ローカルDB（ビルドキャッシュ無効化＆肥大化防止）
+# ログ・一時ファイル（ビルドキャッシュ無効化＆肥大化防止）
 log/*
 tmp/*
 storage/*
-db/*.sqlite3*
 !/log/.keep
 !/tmp/.keep
 !/storage/.keep
@@ -24,7 +23,13 @@ db/*.sqlite3*
 config/master.key
 config/credentials/*.key
 
+# ホスト側のBundler設定・インストール済みGem・作業ツリー
+.bundle
+vendor/bundle
+.claude
+
 # フロントエンドやテスト関連（API専用Railsの場合）
+frontend
 node_modules
 coverage
 spec

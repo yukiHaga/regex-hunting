@@ -1,13 +1,15 @@
 inherit_from: .rubocop_todo.yml
 
-## rubocop 関連の gem を require します。
-require:
+## rubocop 関連の gem をプラグインとして読み込みます。
+plugins:
   - rubocop-rails
 
 ## 全体に適応する項目を定義します。ここで Exclude に設定したファイルは、チェック対象外になります。
 AllCops:
-  TargetRubyVersion: 2.7.4
-  TargetRailsVersion: 6.0.3.6
+  TargetRubyVersion: 4.1
+  TargetRailsVersion: 8.1
+  NewCops: disable
+  SuggestExtensions: false
   Exclude:
     - 'vendor/**/*'
     - 'bin/**/*'
@@ -18,6 +20,11 @@ AllCops:
 
 Rails:
   Enabled: true
+
+# 更新前のデータなど、バリデーションを通らない状態をテストで作るため
+Rails/SkipsModelValidations:
+  Exclude:
+    - 'spec/**/*'
 
 Rails/FilePath:
   Exclude:

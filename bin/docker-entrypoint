@@ -1,0 +1,13 @@
+#!/bin/bash -e
+
+# 1. 前回の異常終了で残ったPIDファイルを消す
+rm -f /rails/tmp/pids/server.pid
+
+# 2. 開発環境でサーバーを起動するときだけ、DBの作成とスキーマの適用を行う
+#    本番のマイグレーションは、ECSのタスクなどで明示的に実行する
+if [ "${RAILS_ENV}" = "development" ] && [ "${1}" = "./bin/rails" ] && [ "${2}" = "server" ]; then
+  ./bin/rails db:prepare
+fi
+
+# 3. CMD で渡された本来のコマンドへプロセスを引き継ぐ
+exec "$@"

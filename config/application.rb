@@ -25,6 +25,9 @@ module RegexHunting
     config.load_defaults 6.0
     config.time_zone = 'Asia/Tokyo'
 
+    # 画像の変換(variant)は使っていないので、image_processingとImageMagick/libvipsを不要にする
+    config.active_storage.variant_processor = :disabled
+
     # Disable cross-origin validation.
     config.action_controller.forgery_protection_origin_check = false
     # Settings in config/environments/* take precedence over those specified here.
