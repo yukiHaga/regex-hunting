@@ -1,3 +1,22 @@
+# productionとdevで使う設定(dev.rbがこのファイルを読み込む)。環境ごとに変わる値は環境変数で受け取る。
+
+# 足りないまま起動して後から失敗しないよう、必要な環境変数がなければ起動を止める
+missing = %w[
+  APP_HOST AWS_REGION DB_HOST DB_NAME DB_PASSWORD DB_USERNAME MAIL_FROM
+  S3_BUCKET SECRET_KEY_BASE SMTP_ADDRESS SMTP_PASSWORD SMTP_USER_NAME
+].select { |name| ENV[name].blank? }
+
+# OAuthは使わないなら省略できる。使うなら、プロバイダーごとに3つともそろえる
+%w[GITHUB GOOGLE].each do |provider|
+  names = %w[KEY SECRET CALLBACK_URL].map { |suffix| "#{provider}_#{suffix}" }
+  blanks = names.select { |name| ENV[name].blank? }
+  missing.concat(blanks) if blanks.size < names.size
+end
+
+raise "#{Rails.env}環境に必要な環境変数がありません: #{missing.join(', ')}" if missing.any?
+
+require_relative '../../lib/middleware/token_filtering_logger'
+
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
@@ -12,10 +31,6 @@ Rails.application.configure do
 
   # Full error reports are disabled and caching is turned on.
   config.consider_all_requests_local = false
-
-  # Ensures that a master key has been made available in either ENV["RAILS_MASTER_KEY"]
-  # or in config/master.key. This key is used to decrypt credentials (and other encrypted files).
-  # config.require_master_key = true
 
   # Disable serving static files from the `/public` folder by default since
   # Apache or NGINX already handles this.
@@ -42,9 +57,7 @@ Rails.application.configure do
   # ロードバランサーのヘルスチェックはHTTPで届くので、HTTPSへのリダイレクトから外す
   config.ssl_options = { redirect: { exclude: ->(request) { request.path == '/up' } } }
 
-  # Use the lowest log level to ensure availability of diagnostic information
-  # when problems arise.
-  config.log_level = :debug
+  config.log_level = :info
 
   # Prepend all log lines with the following tags.
   config.log_tags = [:request_id]
@@ -72,14 +85,21 @@ Rails.application.configure do
   # Use default logging formatter so that PID and timestamp are not suppressed.
   config.log_formatter = ::Logger::Formatter.new
 
-  # Use a different logger for distributed setups.
-  # require 'syslog/logger'
-  # config.logger = ActiveSupport::TaggedLogging.new(Syslog::Logger.new 'app-name')
+  # ECSでログを集められるよう、標準出力に出す
+  config.logger = ActiveSupport::TaggedLogging.new(
+    ActiveSupport::Logger.new($stdout, formatter: config.log_formatter)
+  )
 
-  if ENV['RAILS_LOG_TO_STDOUT'].present?
-    logger           = ActiveSupport::Logger.new(STDOUT)
-    logger.formatter = config.log_formatter
-    config.logger    = ActiveSupport::TaggedLogging.new(logger)
+  # :infoでもパラメータ、URL、リダイレクト先はログに出るので、秘密情報と個人情報を伏せる
+  config.filter_parameters += [/token/, /secret/, /email/, /\Acode\z/, /\Astate\z/]
+  config.filter_redirect << /X-Amz-/i
+  config.middleware.swap Rails::Rack::Logger, TokenFilteringLogger, config.log_tags
+
+  # config/initializers/session_store.rbの設定は、application.rbでCookieStoreを直接追加しているため効いていない。
+  # COOKIE_DOMAINを省略すると、APIのホストだけで有効なCookieになる
+  if ENV['COOKIE_DOMAIN'].present?
+    config.middleware.swap ActionDispatch::Session::CookieStore, ActionDispatch::Session::CookieStore,
+                           domain: ENV.fetch('COOKIE_DOMAIN')
   end
 
   # Do not dump schema after migrations.
@@ -108,15 +128,11 @@ Rails.application.configure do
   config.action_mailer.default_url_options = Settings.default_url_options.to_h
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
-    # gmail利用時はaddress,domain,portは下記で固定
-    address: 'smtp.gmail.com',
-    domain: 'gmail.com',
-    port: 587,
-    # gmailのユーザアカウント（xxxx@gmail.com)
-    user_name: Rails.application.credentials.dig(:gmail, :user_name),
-    # gmail２段階認証回避のためにアプリケーションでの利用パスワード
-    password: Rails.application.credentials.dig(:gmail, :password),
-    # パスワードをBase64でエンコード
+    address: ENV.fetch('SMTP_ADDRESS'),
+    port: ENV['SMTP_PORT'].presence&.to_i || 587,
+    domain: ENV.fetch('APP_HOST'),
+    user_name: ENV.fetch('SMTP_USER_NAME'),
+    password: ENV.fetch('SMTP_PASSWORD'),
     authentication: :login
   }
 end

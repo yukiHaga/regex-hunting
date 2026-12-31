@@ -1,4 +1,5 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: Rails.env.dev? ? ENV.fetch('MAIL_FROM') : 'yukihaga598@gmail.com'
+  # devとproductionではMAIL_FROMが必須。省略できるのはdevelopmentとtestだけ
+  default from: ENV['MAIL_FROM'].presence || 'noreply@example.com'
   layout 'mailer'
 end

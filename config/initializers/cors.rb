@@ -8,11 +8,8 @@
 # credentials: trueを設定することで、フロント側でCookieを保持することができる
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    if Rails.env.dev?
-      origins(*(ENV['CORS_ORIGINS'].presence || "https://#{ENV.fetch('APP_HOST')}").split(',').map(&:strip))
-    else
-      origins 'http://localhost:3001', 'https://www.regex-hunting.com'
-    end
+    # 省略時は、フロントのURLだけを許可する
+    origins(*(ENV['CORS_ORIGINS'].presence || Settings.site.top_url.chomp('/')).split(',').map(&:strip))
 
     resource '*',
              headers: :any,

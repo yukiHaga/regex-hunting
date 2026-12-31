@@ -24,3 +24,9 @@ GUEST_USER:
   temporary_experience: 0
   prev_temporary_experience: 0
   active_title: "見習いハンター"
+
+# devとproductionで使う値。developmentとtestは、config/settings/ のファイルで上書きする
+default_url_options:
+  host: <%= ENV['APP_HOST'].to_json %>
+site:
+  top_url: <%= "https://#{ENV['APP_HOST']}/".to_json %>

@@ -81,20 +81,16 @@ Rails.application.config.sorcery.configure do |config|
   # Default: `[]`
   config.external_providers = %i[github google]
 
-  # devは環境変数(GITHUB_KEYなど)、それ以外はcredentialsから読む
-  oauth_setting = ->(provider, name) {
-    Rails.env.dev? ? ENV["#{provider}_#{name}".upcase] : Rails.application.credentials.dig(provider, name)
-  }
-
-  config.github.key = oauth_setting.call(:github, :key)
-  config.github.secret = oauth_setting.call(:github, :secret)
-  config.github.callback_url = oauth_setting.call(:github, :callback_url)
+  # 値が無いプロバイダーは、未設定のまま起動する(ログインだけができない)
+  config.github.key = ENV['GITHUB_KEY'].presence
+  config.github.secret = ENV['GITHUB_SECRET'].presence
+  config.github.callback_url = ENV['GITHUB_CALLBACK_URL'].presence
   config.github.user_info_mapping = { email: 'email', name: 'login' }
   config.github.scope = 'user:email'
 
-  config.google.key = oauth_setting.call(:google, :key)
-  config.google.secret = oauth_setting.call(:google, :secret)
-  config.google.callback_url = oauth_setting.call(:google, :callback_url)
+  config.google.key = ENV['GOOGLE_KEY'].presence
+  config.google.secret = ENV['GOOGLE_SECRET'].presence
+  config.google.callback_url = ENV['GOOGLE_CALLBACK_URL'].presence
   config.google.user_info_mapping = { email: 'email', name: 'given_name' }
   config.google.scope = 'https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile'
 

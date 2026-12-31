@@ -141,12 +141,12 @@ Gemfile を更新したときは、`docker compose build api` のあと `docker 
 
 | RAILS_ENV | 用途 | 設定値の渡し方 |
 | :-- | :-- | :-- |
-| development | 手元のローカル環境(`docker compose`) | `compose.yml` |
+| development | 手元のローカル環境(`docker compose`) | `compose.yml` と `.env`(なくても起動する) |
 | test | 自動テスト | `config/settings/test.yml` など |
-| dev | AWS 上の検証用環境 | 環境変数だけ(credentials は読まない) |
-| production | 本番環境 | 環境変数と `config/credentials/production.yml.enc` |
+| dev | AWS 上の検証用環境 | 環境変数 |
+| production | 本番環境 | 環境変数 |
 
-dev は production と同じ Docker イメージ(`--target production`)を `RAILS_ENV=dev` で起動します。
+dev と production は、同じ Docker イメージ(`--target production`)と同じ設定で動き、違うのは環境変数の値だけです。
 
 ```sh
 ./bin/rails db:prepare    # DBの作成とマイグレーション。サーバーの起動時には実行されない
@@ -155,15 +155,19 @@ dev は production と同じ Docker イメージ(`--target production`)を `RAIL
 
 ヘルスチェックには `/up` を使います。DB には接続せず、HTTP でも 200 を返します。
 
-#### dev に必要な環境変数
+手元で GitHub / Google ログインを試すときは、`.env.example` を `.env` にコピーして値を書きます。`.env` は git 管理外です。
 
-必須のものが 1 つでも足りないと、足りない名前を表示して起動を止めます。「秘密」は Secrets Manager などから渡してください。
+#### dev と production の環境変数
+
+必須のものが 1 つでも足りないと、足りない名前を表示して起動を止めます。
+
+「秘密」の欄が ○ の値は、SSM Parameter Store に `/regex-hunting/<RAILS_ENV>/<環境変数名>` の名前(例: `/regex-hunting/dev/DB_PASSWORD`)で、必ず `SecureString` として置きます。ECS のタスク定義の `secrets`(`valueFrom`)で環境変数として渡します。それ以外の値は、同じ場所に `String` で置くか、タスク定義の `environment` に書きます。dev と production には別の値を使います。
 
 | 名前 | 必須 | 秘密 | 内容 |
 | :-- | :-: | :-: | :-- |
-| `RAILS_ENV` | ○ | | `dev` |
-| `SECRET_KEY_BASE` | ○ | ○ | Cookie などの暗号化に使う鍵。本番と別の値にする |
-| `APP_HOST` | ○ | | フロントの公開ドメイン(`https://` は付けない)。メール内の URL に使う |
+| `RAILS_ENV` | | | dev では `dev` を指定する。省略時は `production`(イメージの既定値) |
+| `SECRET_KEY_BASE` | ○ | ○ | Cookie などの暗号化に使う鍵。`openssl rand -hex 64` などで作る |
+| `APP_HOST` | ○ | | フロントの公開ドメイン(例: `dev.regex-hunting.com`)。`https://` は付けない |
 | `DB_HOST` / `DB_NAME` / `DB_USERNAME` | ○ | | MySQL の接続先 |
 | `DB_PASSWORD` | ○ | ○ | MySQL のパスワード |
 | `AWS_REGION` / `S3_BUCKET` | ○ | | 画像を保存する S3。認証には ECS タスクの IAM ロールを使う |
@@ -172,7 +176,7 @@ dev は production と同じ Docker イメージ(`--target production`)を `RAIL
 | `MAIL_FROM` | ○ | | メールの送信元アドレス |
 | `SMTP_PORT` | | | 省略時は 587 |
 | `CORS_ORIGINS` | | | API の呼び出しを許可するオリジン(カンマ区切り)。省略時は `https://APP_HOST` |
-| `COOKIE_DOMAIN` | | | セッション Cookie の domain。省略時は API のホストだけで有効 |
+| `COOKIE_DOMAIN` | | | セッション Cookie の domain。省略時は API のホストだけで有効。通常は省略する |
 | `GITHUB_KEY` / `GITHUB_CALLBACK_URL` | ※ | | GitHub ログイン |
 | `GITHUB_SECRET` | ※ | ○ | GitHub ログイン |
 | `GOOGLE_KEY` / `GOOGLE_CALLBACK_URL` | ※ | | Google ログイン |
