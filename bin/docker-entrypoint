@@ -9,5 +9,5 @@ if [ "${RAILS_ENV}" = "development" ] && [ "${1}" = "./bin/rails" ] && [ "${2}" 
   ./bin/rails db:prepare
 fi
 
-# 3. CMD で渡された本来のコマンドへプロセスを引き継ぐ（超重要）
+# 3. CMD で渡された本来のコマンドへプロセスを引き継ぐ
 exec "$@"

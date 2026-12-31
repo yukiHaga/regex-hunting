@@ -43,8 +43,6 @@ end
 group :development do
   # Detect vulnerable code
   gem 'brakeman', require: false
-  # APIとクライアント側を一つのコマンドで動かす為に導入する。(rails start:development)
-  gem 'foreman', require: false
   gem 'letter_opener_web', '~> 3.0'
   # config.file_watcher (EventedFileUpdateChecker) が使用する
   gem 'listen', '~> 3.10'
