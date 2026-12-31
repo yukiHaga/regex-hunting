@@ -18,9 +18,52 @@ APIサーバー(Rails)は別途起動しておく。CORSの設定上、開発サ
 | ---------------- | ---------------------------------------------------- |
 | `pnpm dev`       | 開発サーバーを起動する                               |
 | `pnpm build`     | 型チェックのあと、`dist/` に本番用ファイルを出力する |
+| `pnpm build:dev` | 検証用環境dev向けに、`dist/` へ出力する              |
 | `pnpm preview`   | `dist/` の内容をローカルで確認する                   |
 | `pnpm typecheck` | 型チェック                                           |
 | `pnpm check`     | Biomeでlintと整形の確認をする                        |
 | `pnpm lint`      | Biomeでlintだけを実行する                            |
 | `pnpm format`    | Biomeで整形する                                      |
 | `pnpm test`      | Vitestでテストを実行する                             |
+
+## 環境
+
+| 環境        | 用途               | コマンド         | 値を書くファイル  |
+| ----------- | ------------------ | ---------------- | ----------------- |
+| development | 手元のローカル環境 | `pnpm dev`       | `.env`            |
+| dev         | AWS上の検証用環境  | `pnpm build:dev` | `.env.dev`        |
+| production  | 本番環境           | `pnpm build`     | `.env.production` |
+
+値はファイルの代わりに、同じ名前の環境変数でも渡せる。両方あれば環境変数が優先される。`.env` はどの環境でも読み込まれるため、`.env.dev` や `.env.production` に書き忘れた値は `.env` の値になる。
+
+### 環境変数
+
+| 名前                  | dev  | production | 内容                                                                                           |
+| --------------------- | ---- | ---------- | ---------------------------------------------------------------------------------------------- |
+| `VITE_SERVER_URL`     | 必須 | 必須       | APIのURL(`/api/v1` は付けない)                                                                 |
+| `VITE_SITE_URL`       | 必須 | 任意       | 画面を公開するURL。OAuthの戻り先と結果のシェアに使う。省略時は `https://www.regex-hunting.com` |
+| `VITE_GITHUB_APP_ID`  | 必須 | 必須       | GitHubのOAuthアプリのクライアントID                                                            |
+| `VITE_GOOGLE_APP_ID`  | 必須 | 必須       | GoogleのOAuthアプリのクライアントID                                                            |
+| `VITE_G_TRACKING_ID`  | 不要 | 任意       | GoogleアナリティクスのID                                                                       |
+| `VITE_UA_TRACKING_ID` | 不要 | 任意       | GoogleアナリティクスのID(旧形式)                                                               |
+
+必須の値が無いと、足りない名前を表示してビルドを止める。devの `VITE_SERVER_URL` と `VITE_SITE_URL` は、`https://ドメイン` の形でなければ止める。
+
+devのビルドでは、`index.html` の `production-only` で囲んだ部分(Googleアナリティクス、LogRocket、Search Consoleの確認タグ)を取り除く。
+
+devの値は次のとおり。クライアントIDは、dev用に作ったOAuthアプリのものを使う。
+
+```sh
+VITE_SERVER_URL=https://dev-api.regex-hunting.com
+VITE_SITE_URL=https://dev.regex-hunting.com
+VITE_GITHUB_APP_ID=
+VITE_GOOGLE_APP_ID=
+```
+
+OAuthアプリには、戻り先として `https://dev.regex-hunting.com/callback/github/` と `https://dev.regex-hunting.com/callback/google/` を登録する。
+
+### S3 + CloudFrontで配信するとき
+
+- `/my-page` のような画面のパスはS3にファイルがないため、`/index.html` を返すように設定する(CloudFront Functionsでの書き換え、または403と404を `/index.html` の200に置き換えるカスタムエラーレスポンス)
+- `/assets/*` はファイル名にハッシュが付くため、長期間キャッシュしてよい。`index.html` はキャッシュさせない
+- APIは別のドメインなので、Rails側のCORSで画面のURLを許可する
