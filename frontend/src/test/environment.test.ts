@@ -3,8 +3,8 @@ import html from '../../index.html?raw';
 import { findEnvProblems, transformHtml } from '../../vite/environment';
 
 const valid = {
-  VITE_SERVER_URL: 'https://dev.example.com',
-  VITE_SITE_URL: 'https://dev.example.com',
+  VITE_SERVER_URL: 'https://dev-api.regex-hunting.com',
+  VITE_SITE_URL: 'https://dev.regex-hunting.com',
   VITE_GITHUB_APP_ID: 'github',
   VITE_GOOGLE_APP_ID: 'google',
 };
@@ -24,7 +24,7 @@ describe('ビルド時の環境変数の確認', () => {
     ]);
   });
 
-  it.each(['http://localhost:3000', 'https://dev.example.com/', 'dev.example.com'])(
+  it.each(['http://localhost:3000', 'https://dev.regex-hunting.com/', 'dev.example.com'])(
     'devでは %s をURLとして認めない',
     (url) => {
       expect(findEnvProblems('dev', { ...valid, VITE_SERVER_URL: url })).toHaveLength(1);
@@ -38,7 +38,7 @@ describe('index.htmlの加工', () => {
     expect(result).not.toMatch(
       /googletagmanager|gtag|LogRocket|lr-in|google-site-verification|www\.regex-hunting\.com|production-only/,
     );
-    expect(result).toContain('content="https://dev.example.com/ogp.jpg"');
+    expect(result).toContain('content="https://dev.regex-hunting.com/ogp.jpg"');
     expect(result).toContain('<div id="root"></div>');
   });
 
@@ -57,7 +57,7 @@ describe('OAuthの戻り先', () => {
 
   it.each([
     ['', 'https://www.regex-hunting.com'],
-    ['https://dev.example.com', 'https://dev.example.com'],
+    ['https://dev.regex-hunting.com', 'https://dev.regex-hunting.com'],
   ])('VITE_SITE_URLが「%s」なら %s に戻る', async (value, origin) => {
     vi.stubEnv('VITE_SITE_URL', value);
     vi.resetModules();

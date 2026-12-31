@@ -51,14 +51,19 @@ APIサーバー(Rails)は別途起動しておく。CORSの設定上、開発サ
 
 devのビルドでは、`index.html` の `production-only` で囲んだ部分(Googleアナリティクス、LogRocket、Search Consoleの確認タグ)を取り除く。
 
+devの値は次のとおり。クライアントIDは、dev用に作ったOAuthアプリのものを使う。
+
+```sh
+VITE_SERVER_URL=https://dev-api.regex-hunting.com
+VITE_SITE_URL=https://dev.regex-hunting.com
+VITE_GITHUB_APP_ID=
+VITE_GOOGLE_APP_ID=
+```
+
+OAuthアプリには、戻り先として `https://dev.regex-hunting.com/callback/github/` と `https://dev.regex-hunting.com/callback/google/` を登録する。
+
 ### S3 + CloudFrontで配信するとき
 
-画面とAPIを同じドメインに置く場合は、`VITE_SERVER_URL` と `VITE_SITE_URL` に同じURLを指定し、次のように振り分ける。
-
-| パス                                | 転送先 | 設定                                                                                                                         |
-| ----------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `/api/*`、`/rails/active_storage/*` | Rails  | キャッシュしない。全メソッドを許可し、Cookie、クエリ、`Host`、`X-CSRF-Token` を転送する。`X-Forwarded-Proto: https` を付ける |
-| `/assets/*`                         | S3     | ファイル名にハッシュが付くため、長期間キャッシュしてよい                                                                     |
-| それ以外                            | S3     | `/my-page` のような画面のパスは、CloudFront Functionsで `/index.html` に書き換える。`index.html` はキャッシュさせない        |
-
-画面のパスの対応に、CloudFrontのカスタムエラーレスポンス(403や404を `index.html` に置き換える設定)は使わない。ディストリビューション全体に効くため、APIの404まで置き換わり、ログイン失敗などのエラーが表示されなくなる。
+- `/my-page` のような画面のパスはS3にファイルがないため、`/index.html` を返すように設定する(CloudFront Functionsでの書き換え、または403と404を `/index.html` の200に置き換えるカスタムエラーレスポンス)
+- `/assets/*` はファイル名にハッシュが付くため、長期間キャッシュしてよい。`index.html` はキャッシュさせない
+- APIは別のドメインなので、Rails側のCORSで画面のURLを許可する
