@@ -82,8 +82,6 @@ RUN groupadd --system --gid 1000 rails && \
 USER 1000:1000
 
 EXPOSE 3000
-ENTRYPOINT ["/rails/bin/docker-entrypoint"]
-CMD ["./bin/rails", "server", "-b", "0.0.0.0", "-p", "3000"]
 
 # ------------------------------------------------------------------
 # 検証用環境ステージ（ECS / ECR Push用。AWS上のdev）
@@ -92,6 +90,9 @@ FROM deploy AS dev
 
 ENV RAILS_ENV="dev"
 
+ENTRYPOINT ["/rails/bin/docker-entrypoint"]
+CMD ["./bin/rails", "server", "-b", "0.0.0.0", "-p", "3000"]
+
 # ------------------------------------------------------------------
 # 本番環境ステージ（ECS / ECR Push用）
 # --targetを省略するとこのステージになるので、最後に置く
@@ -99,3 +100,6 @@ ENV RAILS_ENV="dev"
 FROM deploy AS production
 
 ENV RAILS_ENV="production"
+
+ENTRYPOINT ["/rails/bin/docker-entrypoint"]
+CMD ["./bin/rails", "server", "-b", "0.0.0.0", "-p", "3000"]
