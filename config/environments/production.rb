@@ -1,14 +1,17 @@
 # productionとdevで使う設定(dev.rbがこのファイルを読み込む)。環境ごとに変わる値は環境変数で受け取る。
 
 # 足りないまま起動して後から失敗しないよう、必要な環境変数がなければ起動を止める
-missing = %w[
-  APP_HOST AWS_REGION DB_HOST DB_NAME DB_PASSWORD DB_USERNAME MAIL_FROM
-  S3_BUCKET SECRET_KEY_BASE SMTP_ADDRESS SMTP_PASSWORD SMTP_USER_NAME
-].select { |name| ENV[name].blank? }
+required = %w[APP_HOST AWS_REGION DB_HOST DB_NAME DB_PASSWORD DB_USERNAME S3_BUCKET SECRET_KEY_BASE]
+mail = %w[MAIL_FROM SMTP_ADDRESS SMTP_PASSWORD SMTP_USER_NAME]
 
-# OAuthは使わないなら省略できる。使うなら、プロバイダーごとに3つともそろえる
-%w[GITHUB GOOGLE].each do |provider|
-  names = %w[KEY SECRET CALLBACK_URL].map { |suffix| "#{provider}_#{suffix}" }
+# 使わない機能の値は、まとめて省略できる。使うなら、組ごとにすべてそろえる
+optional_groups = %w[GITHUB GOOGLE].map { |provider| %w[KEY SECRET CALLBACK_URL].map { |suffix| "#{provider}_#{suffix}" } }
+
+# メールを省略できるのはdevだけ。productionでは、届かないまま公開しないように必須にする
+Rails.env.production? ? required += mail : optional_groups << mail
+
+missing = required.select { |name| ENV[name].blank? }
+optional_groups.each do |names|
   blanks = names.select { |name| ENV[name].blank? }
   missing.concat(blanks) if blanks.size < names.size
 end
@@ -129,13 +132,18 @@ Rails.application.configure do
   config.x.site_url = "https://#{ENV.fetch('APP_HOST')}/"
 
   config.action_mailer.default_url_options = { host: ENV.fetch('APP_HOST') }
-  config.action_mailer.delivery_method = :smtp
-  config.action_mailer.smtp_settings = {
-    address: ENV.fetch('SMTP_ADDRESS'),
-    port: ENV['SMTP_PORT'].presence&.to_i || 587,
-    domain: ENV.fetch('APP_HOST'),
-    user_name: ENV.fetch('SMTP_USER_NAME'),
-    password: ENV.fetch('SMTP_PASSWORD'),
-    authentication: :login
-  }
+  if ENV['SMTP_ADDRESS'].present?
+    config.action_mailer.delivery_method = :smtp
+    config.action_mailer.smtp_settings = {
+      address: ENV.fetch('SMTP_ADDRESS'),
+      port: ENV['SMTP_PORT'].presence&.to_i || 587,
+      domain: ENV.fetch('APP_HOST'),
+      user_name: ENV.fetch('SMTP_USER_NAME'),
+      password: ENV.fetch('SMTP_PASSWORD'),
+      authentication: :login
+    }
+  else
+    # メールの設定を省略したdevでは、送信せずに処理を続ける
+    config.action_mailer.perform_deliveries = false
+  end
 end
