@@ -1,0 +1,5 @@
+# 値が無いときは、config/environments/dev.rbが起動を止める
+default_url_options:
+  host: <%= ENV['APP_HOST'].to_json %>
+site:
+  top_url: <%= "https://#{ENV['APP_HOST']}/".to_json %>

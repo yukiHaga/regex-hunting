@@ -137,10 +137,55 @@ docker compose exec api bundle exec rspec             # テストを実行
 
 Gemfile を更新したときは、`docker compose build api` のあと `docker compose run --rm api bundle install` を実行してください。
 
+#### 環境の一覧
+
+| RAILS_ENV | 用途 | 設定値の渡し方 |
+| :-- | :-- | :-- |
+| development | 手元のローカル環境(`docker compose`) | `compose.yml` |
+| test | 自動テスト | `config/settings/test.yml` など |
+| dev | AWS 上の検証用環境 | 環境変数だけ(credentials は読まない) |
+| production | 本番環境 | 環境変数と `config/credentials/production.yml.enc` |
+
+dev は production と同じ Docker イメージ(`--target production`)を `RAILS_ENV=dev` で起動します。
+
+```sh
+./bin/rails db:prepare    # DBの作成とマイグレーション。サーバーの起動時には実行されない
+./bin/rails db:seed_fu    # 初期データ(db/fixtures/production)を投入
+```
+
+ヘルスチェックには `/up` を使います。DB には接続せず、HTTP でも 200 を返します。
+
+#### dev に必要な環境変数
+
+必須のものが 1 つでも足りないと、足りない名前を表示して起動を止めます。「秘密」は Secrets Manager などから渡してください。
+
+| 名前 | 必須 | 秘密 | 内容 |
+| :-- | :-: | :-: | :-- |
+| `RAILS_ENV` | ○ | | `dev` |
+| `SECRET_KEY_BASE` | ○ | ○ | Cookie などの暗号化に使う鍵。本番と別の値にする |
+| `APP_HOST` | ○ | | フロントの公開ドメイン(`https://` は付けない)。メール内の URL に使う |
+| `DB_HOST` / `DB_NAME` / `DB_USERNAME` | ○ | | MySQL の接続先 |
+| `DB_PASSWORD` | ○ | ○ | MySQL のパスワード |
+| `AWS_REGION` / `S3_BUCKET` | ○ | | 画像を保存する S3。認証には ECS タスクの IAM ロールを使う |
+| `SMTP_ADDRESS` | ○ | | メールサーバー |
+| `SMTP_USER_NAME` / `SMTP_PASSWORD` | ○ | ○ | メールサーバーの認証情報 |
+| `MAIL_FROM` | ○ | | メールの送信元アドレス |
+| `SMTP_PORT` | | | 省略時は 587 |
+| `CORS_ORIGINS` | | | API の呼び出しを許可するオリジン(カンマ区切り)。省略時は `https://APP_HOST` |
+| `COOKIE_DOMAIN` | | | セッション Cookie の domain。省略時は API のホストだけで有効 |
+| `GITHUB_KEY` / `GITHUB_CALLBACK_URL` | ※ | | GitHub ログイン |
+| `GITHUB_SECRET` | ※ | ○ | GitHub ログイン |
+| `GOOGLE_KEY` / `GOOGLE_CALLBACK_URL` | ※ | | Google ログイン |
+| `GOOGLE_SECRET` | ※ | ○ | Google ログイン |
+| `NEW_RELIC_LICENSE_KEY` | | ○ | 渡したときだけ New Relic に送信する |
+
+※ 使わないなら省略できます。使う場合は、GitHub / Google ごとに 3 つともそろえます。
+
 ### インフラ
 
 - Amazon ECS
 - Amazon S3
+- Amazon CloudFront(dev のフロント配信)
 - MySQL 8.0
 - New Relic
   <br>

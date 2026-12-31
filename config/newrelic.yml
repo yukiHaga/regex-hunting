@@ -46,3 +46,11 @@ staging:
 
 production:
   <<: *default_settings
+
+# NEW_RELIC_LICENSE_KEYを渡したときだけ送信する
+dev:
+  <<: *default_settings
+  license_key: <%= ENV['NEW_RELIC_LICENSE_KEY'].to_json %>
+  app_name: regex-hunting (Dev)
+  monitor_mode: <%= ENV['NEW_RELIC_LICENSE_KEY'].present? %>
+  log_file_path: STDOUT

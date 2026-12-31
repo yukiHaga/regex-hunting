@@ -4,6 +4,10 @@ development:
 test:
   adapter: test
 
+# Action Cableは使っていないので、Redisは不要
+dev:
+  adapter: async
+
 production:
   adapter: redis
   url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>

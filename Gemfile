@@ -51,7 +51,7 @@ group :development do
   gem 'rubocop-rails', require: false
 end
 
-group :production do
+group :production, :dev do
   # S3用のgem
   gem 'aws-sdk-s3', require: false
 end

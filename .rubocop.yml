@@ -26,6 +26,14 @@ Rails/SkipsModelValidations:
   Exclude:
     - 'spec/**/*'
 
+# config/environments/ にある環境
+Rails/UnknownEnv:
+  Environments:
+    - development
+    - test
+    - dev
+    - production
+
 Rails/FilePath:
   Exclude:
     - 'lib/tasks/dev.rake'
