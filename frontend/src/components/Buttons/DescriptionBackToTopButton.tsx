@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 import { BaseLink } from '../shared_style';
@@ -34,12 +34,8 @@ const DescriptionBackToTopButtonTextWrapper = styled.div`
 
 export const DescriptionBackToTopButton = (): JSX.Element => {
   return (
-    <>
     <DescriptionBackToTopButtonWrapper to={'/'}>
-        <DescriptionBackToTopButtonTextWrapper>
-          トップに戻る
-        </DescriptionBackToTopButtonTextWrapper>
-      </DescriptionBackToTopButtonWrapper>
-    </>
+      <DescriptionBackToTopButtonTextWrapper>トップに戻る</DescriptionBackToTopButtonTextWrapper>
+    </DescriptionBackToTopButtonWrapper>
   );
 };

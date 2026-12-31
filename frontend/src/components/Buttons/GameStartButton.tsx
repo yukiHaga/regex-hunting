@@ -1,4 +1,4 @@
-import React, { Fragment, useMemo } from 'react';
+import React, { useMemo, type JSX } from 'react';
 import styled from 'styled-components';
 
 import { BaseLink } from '../shared_style';
@@ -40,14 +40,13 @@ const GameStartButtonTextWrapper = styled.div`
 
 type GameStartButtonArg = {
   difficulty: 'elementary' | 'intermediate' | 'advanced';
-  setMobileState?: React.Dispatch<React.SetStateAction<{display: boolean; message: string;}>>;
+  setMobileState?: React.Dispatch<React.SetStateAction<{ display: boolean; message: string }>>;
 };
 
 export const GameStartButton = ({
   difficulty,
-  setMobileState
+  setMobileState,
 }: GameStartButtonArg): JSX.Element => {
-
   // デバイス幅が640px以下の場合にスマホと判定するようにしている
   // タブレットでもゲームして欲しくない為、1000pxにした
   // デバイス幅が640px以下なら、window.matchMedia('(max-device-width: 640px)').matchesがtrueになる
@@ -57,27 +56,21 @@ export const GameStartButton = ({
     } else {
       return `/games/${difficulty}/start`;
     }
-  }, [
-    difficulty
-  ]);
+  }, [difficulty]);
 
   const handleMobileState = (): void => {
-    if(setMobileState) {
-      setMobileState((prev)=>({
+    if (setMobileState) {
+      setMobileState((prev) => ({
         ...prev,
         display: true,
-        message: "PCからご利用ください",
+        message: 'PCからご利用ください',
       }));
     }
   };
 
   return (
-    <>
-      <GameStartButtonWrapper to={url} onClick={handleMobileState}>
-        <GameStartButtonTextWrapper>
-          スタート
-        </GameStartButtonTextWrapper>
-      </GameStartButtonWrapper>
-    </>
+    <GameStartButtonWrapper to={url} onClick={handleMobileState}>
+      <GameStartButtonTextWrapper>スタート</GameStartButtonTextWrapper>
+    </GameStartButtonWrapper>
   );
 };

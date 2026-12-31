@@ -1,29 +1,29 @@
-import React, { Fragment, useEffect, useLayoutEffect, useContext } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import styled from "styled-components";
+import { useEffect, useLayoutEffect, useContext, type JSX } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
 
 // Presentational Components
-import { Header } from "../components/Headers/Header";
-import { Footer } from "../components/Footers/Footer";
-import { AccountSettingBox } from "../components/AccountSettings/AccountSettingBox";
-import { CircularMask } from "../components/loads/CircularMask";
+import { Header } from '../components/Headers/Header';
+import { Footer } from '../components/Footers/Footer';
+import { AccountSettingBox } from '../components/AccountSettings/AccountSettingBox';
+import { CircularMask } from '../components/loads/CircularMask';
 
 // Contextオブジェクト
-import { UserContext } from "../context/UserProvider";
+import { UserContext } from '../context/UserProvider';
 
 // ログイン状態を確認するAPIコール関数
-import { checkLoginStatus } from "../apis/checkLoginStatus";
+import { checkLoginStatus } from '../apis/checkLoginStatus';
 
 // REQUEST_STATE
-import { REQUEST_STATE } from "../constants";
+import { REQUEST_STATE } from '../constants';
 
 // HTTP_STATUS_CODE
-import { HTTP_STATUS_CODE } from "../constants";
+import { HTTP_STATUS_CODE } from '../constants';
 
 // Colors
-import { COLORS } from "../style_constants";
+import { COLORS } from '../style_constants';
 
-import { BottomWrapper, CustomWrapper } from "../components/shared_style";
+import { BottomWrapper, CustomWrapper } from '../components/shared_style';
 
 // メインのラッパー
 const MainWrapper = styled.div`
@@ -68,9 +68,9 @@ export const AccountSettings = (): JSX.Element => {
               user: data.user,
             },
           });
-          if (!data.session && location.key === "default") {
-            navigate("/", {
-              state: { display: true, success: "ログインしてください。" },
+          if (!data.session && location.key === 'default') {
+            navigate('/', {
+              state: { display: true, success: 'ログインしてください。' },
             });
           }
         })
@@ -110,25 +110,20 @@ export const AccountSettings = (): JSX.Element => {
   // マウント時には、フォームがマウントされるが、すぐにCircularが表示される。
   // その後、フォームがまたマウントされる
   return (
-    <>
-      <CustomWrapper>
-        {requestState === REQUEST_STATE.LOADING ? (
-          <CircularMask />
-        ) : (
-          <>
-            <Header />
-            <MainWrapper>
-              <AccountSettingBox
-                requestUserState={requestUserState}
-                user={user}
-              />
-            </MainWrapper>
-            <BottomWrapper>
-              <Footer />
-            </BottomWrapper>
-          </>
-        )}
-      </CustomWrapper>
-    </>
+    <CustomWrapper>
+      {requestState === REQUEST_STATE.LOADING ? (
+        <CircularMask />
+      ) : (
+        <>
+          <Header />
+          <MainWrapper>
+            <AccountSettingBox requestUserState={requestUserState} user={user} />
+          </MainWrapper>
+          <BottomWrapper>
+            <Footer />
+          </BottomWrapper>
+        </>
+      )}
+    </CustomWrapper>
   );
 };

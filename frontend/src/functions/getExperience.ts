@@ -3,7 +3,7 @@ type GetExperience = (difficulty: string | undefined) => number;
 // 各ゲームの獲得経験値を取得するための関数
 export const getExperience: GetExperience = (difficulty) => {
   let experience: number;
-  switch (difficulty){
+  switch (difficulty) {
     case 'elementary':
       experience = 200;
       break;

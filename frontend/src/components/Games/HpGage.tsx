@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -53,12 +53,9 @@ const GageOuterWrapper = styled.div`
   box-shadow: inset 1px 1px 3px 0 rgba(0, 0, 0, 0.8), 1px 1px 0 0 rgba(255, 255, 255, 0.12);
 `;
 
-const GageWrapper = styled.div<{userMaxHp: number, userHp: number}>`
+const GageWrapper = styled.div<{ userMaxHp: number; userHp: number }>`
   height: 100%;
-  width: ${({
-    userHp,
-    userMaxHp
-  }) => `${100 * (userHp / userMaxHp)}%`};
+  width: ${({ userHp, userMaxHp }) => `${100 * (userHp / userMaxHp)}%`};
   background-color: ${({ userHp }) => handleColorType(userHp)};
   box-sizing: border-box;
   border: none;
@@ -77,31 +74,18 @@ type HpGageArg = {
   userMaxHp: number;
 };
 
-export const HpGage = ({
-  userHp,
-  userMaxHp
-}: HpGageArg): JSX.Element => {
+export const HpGage = ({ userHp, userMaxHp }: HpGageArg): JSX.Element => {
   return (
-    <>
-      <HpGageWrapper>
-        <TypeWrapper>
-          <Fuchiue>
-            HP
-          </Fuchiue>
-          HP
-        </TypeWrapper>
-        <FixWrapper>
-          <GageOuterWrapper>
-            {
-              (userHp / userMaxHp) !== 0 &&
-                <GageWrapper
-                  userHp={userHp}
-                  userMaxHp={userMaxHp}
-                />
-            }
-          </GageOuterWrapper>
-        </FixWrapper>
-      </HpGageWrapper>
-    </>
+    <HpGageWrapper>
+      <TypeWrapper>
+        <Fuchiue>HP</Fuchiue>
+        HP
+      </TypeWrapper>
+      <FixWrapper>
+        <GageOuterWrapper>
+          {userHp / userMaxHp !== 0 && <GageWrapper userHp={userHp} userMaxHp={userMaxHp} />}
+        </GageOuterWrapper>
+      </FixWrapper>
+    </HpGageWrapper>
   );
 };

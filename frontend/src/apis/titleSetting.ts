@@ -8,7 +8,7 @@ export const patchTitleSetting = async (id: number, name: string): Promise<any> 
   const response = await axios.patch(
     titleSettings(id),
     { select_title: name },
-    { withCredentials: true }
+    { withCredentials: true },
   );
   axios.defaults.headers.common['X-CSRF-Token'] = response.headers['x-csrf-token'];
   return response.data;

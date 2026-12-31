@@ -1,0 +1,61 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "root": true,
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!pnpm-lock.yaml", "!public", "!src/images"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "assist": {
+    "enabled": false
+  },
+  "overrides": [
+    {
+      "includes": ["index.html"],
+      "linter": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": ["src/apis/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/components/Dialogs/*GameDescriptionDialog.tsx",
+        "src/components/Dialogs/CheckMetaDialog.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noSuspiciousSemicolonInJsx": "off"
+          }
+        }
+      }
+    }
+  ]
+}

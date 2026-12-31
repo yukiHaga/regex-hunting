@@ -8,7 +8,7 @@ type TopTenArray = {
   };
 }[];
 
-type difficultyTitle = "初級編" | "中級編" | "上級編";
+type difficultyTitle = '初級編' | '中級編' | '上級編';
 
 export type RankingState = {
   topTenElementary: TopTenArray;
@@ -20,7 +20,7 @@ export type RankingState = {
   nextDifficultyTitle: difficultyTitle;
   slideIn: boolean;
   slideOut: boolean;
-  direction: "" | "right" | "left";
+  direction: '' | 'right' | 'left';
 };
 
 export type SetRankingState = React.Dispatch<React.SetStateAction<RankingState>>;

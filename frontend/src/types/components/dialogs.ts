@@ -1,5 +1,5 @@
-import { GameState, SetGameState} from '../containers/games';
-import { GetGameStart } from '../../apis/gameManagement';
+import type { GameState, SetGameState } from '../containers/games';
+import type { GetGameStart } from '../../apis/gameManagement';
 
 export type GameClearDialogArg = {
   isOpen: boolean;
@@ -45,7 +45,7 @@ export type GameOverDialogArg = {
 export type GameDescriptionDialogArg = {
   isOpen: true;
   setGameState: SetGameState;
-  gameDescriptionOpen: true,
+  gameDescriptionOpen: true;
   clickDescriptionOpen: boolean;
   hasUser: boolean;
 };

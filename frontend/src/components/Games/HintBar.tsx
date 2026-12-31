@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -63,23 +63,15 @@ const MessageWrapper = styled.div`
 `;
 
 // ヒントを動的に出力するバー
-export const HintBar = ({
-  hint
-}: {hint: string}): JSX.Element => {
+export const HintBar = ({ hint }: { hint: string }): JSX.Element => {
   return (
-    <>
-      <HintBarWrapper>
-        <InnerHintBarWrapper>
-          <TitleWrapper>
-            Hint
-          </TitleWrapper>
-          <OuterMessageWrapper>
-            <MessageWrapper>
-              {hint}
-            </MessageWrapper>
-          </OuterMessageWrapper>
-        </InnerHintBarWrapper>
-      </HintBarWrapper>
-    </>
+    <HintBarWrapper>
+      <InnerHintBarWrapper>
+        <TitleWrapper>Hint</TitleWrapper>
+        <OuterMessageWrapper>
+          <MessageWrapper>{hint}</MessageWrapper>
+        </OuterMessageWrapper>
+      </InnerHintBarWrapper>
+    </HintBarWrapper>
   );
 };

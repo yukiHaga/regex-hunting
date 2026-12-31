@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -26,11 +26,5 @@ const OrDirectionSentenceWrapper = styled.div`
 `;
 
 export const OrDirectionSentence = (): JSX.Element => {
-  return (
-    <>
-      <OrDirectionSentenceWrapper>
-        または
-      </OrDirectionSentenceWrapper>
-    </>
-  );
+  return <OrDirectionSentenceWrapper>または</OrDirectionSentenceWrapper>;
 };

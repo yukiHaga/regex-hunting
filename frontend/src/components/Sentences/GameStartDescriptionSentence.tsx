@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import type { ReactNode, JSX } from 'react';
 import styled from 'styled-components';
 
 // DescriptonWrapper
@@ -22,14 +22,14 @@ const GameStartDescriptionSentenceWrapper = styled(DescriptionWrapper)`
   }
 `;
 
-export const GameStartDescriptionSentence = ({children}: {children: ReactNode}): JSX.Element => {
+export const GameStartDescriptionSentence = ({
+  children,
+}: {
+  children: ReactNode;
+}): JSX.Element => {
   return (
-    <>
-      <GameStartDescriptionWrapper>
-        <GameStartDescriptionSentenceWrapper>
-          {children}
-        </GameStartDescriptionSentenceWrapper>
-      </GameStartDescriptionWrapper>
-    </>
+    <GameStartDescriptionWrapper>
+      <GameStartDescriptionSentenceWrapper>{children}</GameStartDescriptionSentenceWrapper>
+    </GameStartDescriptionWrapper>
   );
 };

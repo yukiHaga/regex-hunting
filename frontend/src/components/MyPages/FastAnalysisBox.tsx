@@ -1,10 +1,7 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo, type JSX } from 'react';
 import styled from 'styled-components';
 
-import {
-  CircularProgressbarWithChildren,
-  buildStyles,
-} from 'react-circular-progressbar';
+import { CircularProgressbarWithChildren, buildStyles } from 'react-circular-progressbar';
 
 import 'react-circular-progressbar/dist/styles.css';
 
@@ -42,49 +39,40 @@ const ContentPercentWrapper = styled.div`
   }
 `;
 
-export const FastAnalysisBox = memo(({
-  minutes
-}: {minutes: number}): JSX.Element => {
-
+export const FastAnalysisBox = memo(({ minutes }: { minutes: number }): JSX.Element => {
   // 今月の最速タイムを出力する処理
   // minutesに任意の難易度の最速タイムが入っている
-  const formatFastestTime =  useMemo(() => getClearTime(0, minutes), [minutes]);
+  const formatFastestTime = useMemo(() => getClearTime(0, minutes), [minutes]);
 
   return (
-    <>
-      <FastAnalysisBoxWrapper>
-        <CircularProgressbarWithChildren
-          value={60}
-          strokeWidth={2}
-          styles={buildStyles({
-            // Rotation of path and trail, in number of turns (0-1)
-            rotation: 0,
+    <FastAnalysisBoxWrapper>
+      <CircularProgressbarWithChildren
+        value={60}
+        strokeWidth={2}
+        styles={buildStyles({
+          // Rotation of path and trail, in number of turns (0-1)
+          rotation: 0,
 
-            // Whether to use rounded or flat corners on the ends - can use 'butt' or 'round'
-            strokeLinecap: 'round',
+          // Whether to use rounded or flat corners on the ends - can use 'butt' or 'round'
+          strokeLinecap: 'round',
 
-            // How long animation takes to go from one percentage to another, in seconds
-            pathTransitionDuration: 0.7,
+          // How long animation takes to go from one percentage to another, in seconds
+          pathTransitionDuration: 0.7,
 
-            // Can specify path transition in more detail, or remove it entirely
-            // pathTransition: 'none',
+          // Can specify path transition in more detail, or remove it entirely
+          // pathTransition: 'none',
 
-            // Colors
-            pathColor: `${COLORS.LIGHT_BLACK}`,
-            textColor: `${COLORS.MAIN}`,
-            trailColor: '#d6d6d6',
-            backgroundColor: '#3e98c7',
-          })}
-          maxValue={60}
-        >
-          <ContentTitleWrapper>
-            最速タイム
-          </ContentTitleWrapper>
-          <ContentPercentWrapper>
-            {minutes ? formatFastestTime : "なし"}
-          </ContentPercentWrapper>
-        </CircularProgressbarWithChildren>
-      </FastAnalysisBoxWrapper>
-    </>
+          // Colors
+          pathColor: `${COLORS.LIGHT_BLACK}`,
+          textColor: `${COLORS.MAIN}`,
+          trailColor: '#d6d6d6',
+          backgroundColor: '#3e98c7',
+        })}
+        maxValue={60}
+      >
+        <ContentTitleWrapper>最速タイム</ContentTitleWrapper>
+        <ContentPercentWrapper>{minutes ? formatFastestTime : 'なし'}</ContentPercentWrapper>
+      </CircularProgressbarWithChildren>
+    </FastAnalysisBoxWrapper>
   );
 });

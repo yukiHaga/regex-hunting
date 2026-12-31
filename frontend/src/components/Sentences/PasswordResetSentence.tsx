@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // DescriptonWrapper
@@ -15,13 +15,9 @@ const PasswordResetSentenceWrapper = styled(DescriptionWrapper)`
 
 export const PasswordResetSentence = (): JSX.Element => {
   return (
-    <>
-      <PasswordResetSentenceWrapper>
-        パスワードを忘れた場合は
-        <BlueBaseLink to={'/users/password/new'}>
-          こちら
-        </BlueBaseLink>
-      </PasswordResetSentenceWrapper>
-    </>
+    <PasswordResetSentenceWrapper>
+      パスワードを忘れた場合は
+      <BlueBaseLink to={'/users/password/new'}>こちら</BlueBaseLink>
+    </PasswordResetSentenceWrapper>
   );
 };

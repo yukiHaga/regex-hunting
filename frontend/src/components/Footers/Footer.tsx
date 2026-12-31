@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -21,35 +21,33 @@ const FooterWrapper = styled.div`
 // hrefを/#にして検証済
 export const Footer = (): JSX.Element => {
   return (
-    <>
-      <FooterWrapper>
-        <Container maxWidth="xl">
-          <Toolbar disableGutters>
-            <Box sx={{ flexDirection: { xs: 'column', md: 'row' }, display: 'flex' }}>
-              <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
-                <Button
-                  key="1"
-                  sx={{ my: 2, color: 'white', display: 'block' }}
-                  component={BaseLink}
-                  to="/policy"
-                >
-                  利用規約
-                </Button>
-              </Box>
-              <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
-                <Button
-                  key="1"
-                  sx={{ my: 2, color: 'white', display: 'block' }}
-                  component={BaseLink}
-                  to="/privacy-policy"
-                >
-                  プライバシーポリシー
-                </Button>
-              </Box>
+    <FooterWrapper>
+      <Container maxWidth="xl">
+        <Toolbar disableGutters>
+          <Box sx={{ flexDirection: { xs: 'column', md: 'row' }, display: 'flex' }}>
+            <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
+              <Button
+                key="1"
+                sx={{ my: 2, color: 'white', display: 'block' }}
+                component={BaseLink}
+                to="/policy"
+              >
+                利用規約
+              </Button>
             </Box>
-          </Toolbar>
-        </Container>
-      </FooterWrapper>
-    </>
+            <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
+              <Button
+                key="1"
+                sx={{ my: 2, color: 'white', display: 'block' }}
+                component={BaseLink}
+                to="/privacy-policy"
+              >
+                プライバシーポリシー
+              </Button>
+            </Box>
+          </Box>
+        </Toolbar>
+      </Container>
+    </FooterWrapper>
   );
 };

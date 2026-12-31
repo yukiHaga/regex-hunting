@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo, type JSX } from 'react';
 import styled from 'styled-components';
 
 // ダイアログ
@@ -32,7 +32,7 @@ import { getMonsterName } from '../../functions/getMonsterName';
 import { getClearTime } from '../../functions/getClearTime';
 
 // GameClearDialogの引数の型
-import { GameClearDialogArg } from '../../types/components/dialogs';
+import type { GameClearDialogArg } from '../../types/components/dialogs';
 
 const CustomDialogInnerWrapper = styled.div`
   width: 40vw;
@@ -122,8 +122,8 @@ const ButtonsWrapper = styled.div`
   margin-top: 2%;
 `;
 
-const ColorTimeSpan = styled.span<{milliSec: number}>`
-  color: ${({ milliSec }) => milliSec < 60000 && COLORS.RED }
+const ColorTimeSpan = styled.span<{ milliSec: number }>`
+  color: ${({ milliSec }) => milliSec < 60000 && COLORS.RED}
 `;
 
 export const GameClearDialog = ({
@@ -144,25 +144,18 @@ export const GameClearDialog = ({
   prevTemporaryExperience,
   dialogGageUp,
   gameResult,
-  rankUp
+  rankUp,
 }: GameClearDialogArg): JSX.Element => {
-
-  const shareClearTime = useMemo(() => getClearTime(
-    gameStartTime,
-    gameEndTime
-  ), [
-    gameStartTime,
-    gameEndTime,
-  ]);
+  const shareClearTime = useMemo(
+    () => getClearTime(gameStartTime, gameEndTime),
+    [gameStartTime, gameEndTime],
+  );
 
   // このミリ秒はタイムに色をつけるために使用する
   const milliSec = gameEndTime - gameStartTime;
 
-  return(
-    <Dialog
-      open={isOpen}
-      maxWidth='lg'
-    >
+  return (
+    <Dialog open={isOpen} maxWidth="lg">
       <CustomDialogInnerWrapper>
         <CustomDialogTitleWrapper>
           <CustomSpan>GAME CLEAR</CustomSpan>
@@ -176,48 +169,41 @@ export const GameClearDialog = ({
             <tbody>
               <tr>
                 <MetaTd>正解数</MetaTd>
-                <CustomTd>{ `${correctQuestions.length}問` }</CustomTd>
+                <CustomTd>{`${correctQuestions.length}問`}</CustomTd>
               </tr>
               <tr>
                 <MetaTd>不正解数</MetaTd>
-                <CustomTd>{ `${incorrectQuestions.length || "0"}問` }</CustomTd>
+                <CustomTd>{`${incorrectQuestions.length || '0'}問`}</CustomTd>
               </tr>
               <tr>
                 <MetaTd>クリアタイム</MetaTd>
                 <CustomTd>
-                  <ColorTimeSpan milliSec={milliSec} >
-                    { shareClearTime }
-                  </ColorTimeSpan>
+                  <ColorTimeSpan milliSec={milliSec}>{shareClearTime}</ColorTimeSpan>
                 </CustomTd>
               </tr>
-              {
-                hasUser &&
-                  <>
-                    <tr>
-                      <ExperienceMetaTd>獲得経験値</ExperienceMetaTd>
-                      <ExperienceTd>
-                        { getExperience(difficulty) }
-                      </ExperienceTd>
-                    </tr>
-                    <tr>
-                      <ExperienceGageTd colSpan={2}>
-                        <DialogExperienceBox
-                          rank={rank}
-                          totalExperience={totalExperience}
-                          maximumExperiencePerRank={maximumExperiencePerRank}
-                          temporaryExperience={temporaryExperience}
-                          prevTemporaryExperience={prevTemporaryExperience}
-                          dialogGageUp={dialogGageUp}
-                        />
-                      </ExperienceGageTd>
-                    </tr>
-                  </>
-              }
+              {hasUser && (
+                <>
+                  <tr>
+                    <ExperienceMetaTd>獲得経験値</ExperienceMetaTd>
+                    <ExperienceTd>{getExperience(difficulty)}</ExperienceTd>
+                  </tr>
+                  <tr>
+                    <ExperienceGageTd colSpan={2}>
+                      <DialogExperienceBox
+                        rank={rank}
+                        totalExperience={totalExperience}
+                        maximumExperiencePerRank={maximumExperiencePerRank}
+                        temporaryExperience={temporaryExperience}
+                        prevTemporaryExperience={prevTemporaryExperience}
+                        dialogGageUp={dialogGageUp}
+                      />
+                    </ExperienceGageTd>
+                  </tr>
+                </>
+              )}
             </tbody>
           </CustomTable>
-          <CheackAnswerSentence
-            setGameState={setGameState}
-          />
+          <CheackAnswerSentence setGameState={setGameState} />
           <ButtonsWrapper>
             <RestartGameButton
               difficulty={difficulty}
@@ -233,12 +219,7 @@ export const GameClearDialog = ({
               clearTime={shareClearTime}
               hasUser={hasUser}
             />
-            {
-              hasUser ?
-                <BackToMyPageButton />
-              :
-                <BackToTopButton />
-            }
+            {hasUser ? <BackToMyPageButton /> : <BackToTopButton />}
           </ButtonsWrapper>
         </CustomDialogContent>
       </CustomDialogInnerWrapper>

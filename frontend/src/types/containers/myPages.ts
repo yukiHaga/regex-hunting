@@ -6,9 +6,9 @@ export type MyPageState = {
     [key in 'elementary' | 'intermediate' | 'advanced']?: number;
   };
   ownedTitles: {
-    name: string
-    release_condition: string
-    release_date: string
+    name: string;
+    release_condition: string;
+    release_date: string;
   }[];
   selectedTotalTime: number;
   selectedGameClearCount: number;

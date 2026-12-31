@@ -1,10 +1,10 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import { useState, useEffect, type JSX } from 'react';
 
 // フラッシュメッセージ関係のコンポーネント;
 import Alert from '@mui/material/Alert';
 import Snackbar from '@mui/material/Snackbar';
 
-import { SetMyPageState } from '../../types/containers/myPages';
+import type { SetMyPageState } from '../../types/containers/myPages';
 
 type TitleFlashMessageArg = {
   display: boolean;
@@ -15,9 +15,8 @@ type TitleFlashMessageArg = {
 export const TitleFlashMessage = ({
   display,
   message,
-  setMyPageState
+  setMyPageState,
 }: TitleFlashMessageArg): JSX.Element => {
-
   const [open, setOpen] = useState<undefined | boolean>(undefined);
 
   const handleClose = () => {
@@ -25,40 +24,37 @@ export const TitleFlashMessage = ({
     setMyPageState((prev) => ({
       ...prev,
       display: false,
-      message: ""
-    }))
+      message: '',
+    }));
   };
 
   useEffect(() => {
-    if(display) {
+    if (display) {
       setOpen(display);
     }
-  },[
-    display
-  ])
+  }, [display]);
 
   return (
-    <>
-      <Snackbar
-        open={open}
-        autoHideDuration={3000}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'right'
-        }}
-        sx={{
-          position: 'fixed',
-          zIndex: 1100,
-          top: { xs: '10%', md: '12%' }
-        }}
-        onClose={handleClose}
+    <Snackbar
+      open={open}
+      autoHideDuration={3000}
+      anchorOrigin={{
+        vertical: 'top',
+        horizontal: 'right',
+      }}
+      sx={{
+        position: 'fixed',
+        zIndex: 1100,
+        top: { xs: '10%', md: '12%' },
+      }}
+      onClose={handleClose}
+    >
+      <Alert
+        variant="filled"
+        severity={message === '称号の変更に失敗しました。' ? 'error' : 'success'}
       >
-        <Alert
-          variant="filled"
-          severity={ message === "称号の変更に失敗しました。" ? "error" : "success" }>
-          {message}
-        </Alert>
-      </Snackbar>
-    </>
+        {message}
+      </Alert>
+    </Snackbar>
   );
 };

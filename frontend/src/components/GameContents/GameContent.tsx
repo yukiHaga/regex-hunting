@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import { memo, type JSX } from 'react';
 import styled from 'styled-components';
 
 import { GameStartButton } from '../Buttons/GameStartButton';
@@ -10,7 +10,7 @@ import { COLORS } from '../../style_constants';
 import { WIDTH } from '../../style_constants';
 
 // setMobileStateの型
-import { SetMobileState } from '../../types/containers/landingPages';
+import type { SetMobileState } from '../../types/containers/landingPages';
 
 const GameContentWrapper = styled.div`
   padding-top: 2%;
@@ -113,61 +113,51 @@ type GameContentArg = {
 
 // LPページの場合、onClickLinkはモーダル管理のstateを更新する関数
 // ログインしている場合、onClickLinkは何もない。
-export const GameContent = memo(({
-  difficulty,
-  image,
-  setMobileState
-}: GameContentArg): JSX.Element => {
-
-  const difficultySentence = (difficulty: GameContentArg['difficulty']): string => {
-    let sentence;
-    switch (difficulty){
-      case 'elementary':
-        sentence = '文字クラスをマスターして、スクータムの群れを倒そう！';
-        break;
-      case 'intermediate':
-        sentence = '最大量指定子, キャプチャグループをマスターして、カスアリウスを倒そう！';
-        break;
-      case 'advanced':
-        sentence = '選択, 先読み, アンカーをマスターして、オルファ・ラパクスを倒そう！';
-        break;
-      default:
-        sentence = 'エラーが発生しています。';
-        break;
+export const GameContent = memo(
+  ({ difficulty, image, setMobileState }: GameContentArg): JSX.Element => {
+    const difficultySentence = (difficulty: GameContentArg['difficulty']): string => {
+      let sentence: string;
+      switch (difficulty) {
+        case 'elementary':
+          sentence = '文字クラスをマスターして、スクータムの群れを倒そう！';
+          break;
+        case 'intermediate':
+          sentence = '最大量指定子, キャプチャグループをマスターして、カスアリウスを倒そう！';
+          break;
+        case 'advanced':
+          sentence = '選択, 先読み, アンカーをマスターして、オルファ・ラパクスを倒そう！';
+          break;
+        default:
+          sentence = 'エラーが発生しています。';
+          break;
+      }
+      return sentence;
     };
-    return sentence;
-  };
 
-  const difficultyTitle = (difficulty: GameContentArg['difficulty']): string => {
-    const difficulty_array = {
-      elementary: "初級編",
-      intermediate: "中級編",
-      advanced: "上級編"
+    const difficultyTitle = (difficulty: GameContentArg['difficulty']): string => {
+      const difficulty_array = {
+        elementary: '初級編',
+        intermediate: '中級編',
+        advanced: '上級編',
+      };
+      return difficulty_array[difficulty];
     };
-    return difficulty_array[difficulty];
-  };
 
-  return (
-    <>
+    return (
       <GameContentWrapper>
-        <GameContentTitleWrapper>
-          {difficultyTitle(difficulty)}
-        </GameContentTitleWrapper>
+        <GameContentTitleWrapper>{difficultyTitle(difficulty)}</GameContentTitleWrapper>
         <GameContentDescriptionWrapper>
-          <GameContentImageWrapper width="357" height="186" src={image}/>
+          <GameContentImageWrapper width="357" height="186" src={image} />
           <GameContentMainWrapper>
             <GameContentSentenceWrapper>
-              {(difficultySentence(difficulty))}
+              {difficultySentence(difficulty)}
             </GameContentSentenceWrapper>
             <GameContentStartWrapper>
-              <GameStartButton
-                difficulty={difficulty}
-                setMobileState={setMobileState}
-              />
+              <GameStartButton difficulty={difficulty} setMobileState={setMobileState} />
             </GameContentStartWrapper>
           </GameContentMainWrapper>
         </GameContentDescriptionWrapper>
       </GameContentWrapper>
-    </>
-  );
-});
+    );
+  },
+);

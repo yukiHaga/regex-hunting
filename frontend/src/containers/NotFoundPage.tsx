@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, type JSX } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 // Responsive
@@ -39,13 +39,11 @@ const FadeOutAnime = keyframes`
   }
 `;
 
-const FadeFunction = (
-  displayState: string
-) => {
-  switch (true){
-    case displayState === "in":
+const FadeFunction = (displayState: string) => {
+  switch (true) {
+    case displayState === 'in':
       return FadeInAnime;
-    case displayState === "out":
+    case displayState === 'out':
       return FadeOutAnime;
     default:
       return false;
@@ -63,12 +61,12 @@ const Mask = styled.div`
   justify-content: center;
 `;
 
-const CustomImage = styled.img<{displayState: string}>`
+const CustomImage = styled.img<{ displayState: string }>`
   width: 100%;
   height: 80%;
   object-fit: contain;
   z-index: 2;
-  animation-name: ${({ displayState }) => FadeFunction(displayState) };
+  animation-name: ${({ displayState }) => FadeFunction(displayState)};
   animation-duration: 2s;
   animation-fill-mode: forwards;
 `;
@@ -120,16 +118,14 @@ const CustomLink = styled(BaseLink)`
 `;
 
 export const NotFoundPage = (): JSX.Element => {
-
-  const [ displayState, setDisplayState ] = useState("in");
+  const [displayState, setDisplayState] = useState('in');
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setDisplayState("out");
+      setDisplayState('out');
     }, 3000);
     return () => clearTimeout(timer);
-  },[
-  ]);
+  }, []);
 
   return (
     <MainOuterWrapper>
@@ -139,7 +135,9 @@ export const NotFoundPage = (): JSX.Element => {
       <MainWrapper>
         <ErrorCodeImageWrapper src={ErrorCodeImage} />
         <CustomSentence>Sorry, the page you're looking for can not be found.</CustomSentence>
-        <CustomSentence><CustomLink to="/">Back to Top</CustomLink></CustomSentence>
+        <CustomSentence>
+          <CustomLink to="/">Back to Top</CustomLink>
+        </CustomSentence>
       </MainWrapper>
     </MainOuterWrapper>
   );

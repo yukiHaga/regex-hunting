@@ -7,9 +7,9 @@ type HandleTitleColorType = (flashTitle: 'Good' | 'Bad') => string;
 // 答えを表示するダイアログでhandleTitleColorTypeを使用する
 export const handleTitleColorType: HandleTitleColorType = (flashTitle) => {
   switch (flashTitle) {
-    case "Good":
+    case 'Good':
       return COLORS.MAIN;
-    case "Bad":
+    case 'Bad':
       return COLORS.RED;
     default:
       return COLORS.RED;

@@ -1,16 +1,12 @@
-import { memo, ReactNode } from 'react'
+import { memo, type ReactNode } from 'react';
 // React Router
-import { Routes } from "react-router-dom";
+import { Routes } from 'react-router-dom';
 // Googleアナリティクス
 import { useTracking } from '../hooks/useTracking';
 
-export const Analytics = memo(({children}: {children: ReactNode}) => {
-  useTracking(process.env.REACT_APP_G_TRACKING_ID);
-  useTracking(process.env.REACT_APP_UA_TRACKING_ID);
+export const Analytics = memo(({ children }: { children: ReactNode }) => {
+  useTracking(import.meta.env.VITE_G_TRACKING_ID);
+  useTracking(import.meta.env.VITE_UA_TRACKING_ID);
 
-  return (
-    <Routes>
-      {children}
-    </Routes>
-  );
+  return <Routes>{children}</Routes>;
 });

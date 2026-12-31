@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import type { ReactNode, JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -11,12 +11,6 @@ const DangerText = styled.p`
   font-size: 0.9em;
 `;
 
-export const InputErrorSentence = ({children}: {children: ReactNode}): JSX.Element => {
-  return (
-    <>
-      <DangerText>
-        {children}
-      </DangerText>
-    </>
-  );
+export const InputErrorSentence = ({ children }: { children: ReactNode }): JSX.Element => {
+  return <DangerText>{children}</DangerText>;
 };

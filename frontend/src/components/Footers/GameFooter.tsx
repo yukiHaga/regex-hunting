@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -9,7 +9,7 @@ import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 
 // setGameStateの型
-import { SetGameState } from '../../types/containers/games';
+import type { SetGameState } from '../../types/containers/games';
 
 const FooterWrapper = styled.div`
   background-color: ${COLORS.BROWN};
@@ -35,53 +35,40 @@ type GameFooterArg = {
   setGameState: SetGameState;
 };
 
-export const GameFooter = ({
-  setGameState,
-}: GameFooterArg): JSX.Element => {
-
+export const GameFooter = ({ setGameState }: GameFooterArg): JSX.Element => {
   // gameDescriptionOpenがtrue, clickDescriptionOpenがtrueの時、
   // スライドを見る用の説明モーダルが開く
   const handleGameDescriptionDialog = () => {
     setGameState((prev) => ({
       ...prev,
       gameDescriptionOpen: true,
-      clickDescriptionOpen: true
+      clickDescriptionOpen: true,
     }));
-  }
+  };
 
   // clickMetaOpenがtrueの時、
   // メタ文字一覧のモーダルが開く
   const handleMetaDialog = () => {
     setGameState((prev) => ({
       ...prev,
-      clickMetaOpen: true
+      clickMetaOpen: true,
     }));
-  }
+  };
 
   return (
-    <>
-      <FooterWrapper>
-        <Container maxWidth="xl">
-          <Toolbar disableGutters>
-            <Box sx={{ flexDirection: { xs: 'column', md: 'row' }, display: 'flex' }}>
-              <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
-                <ModalLinkBlock
-                  onClick={handleGameDescriptionDialog}
-                >
-                  スライドを見る
-                </ModalLinkBlock>
-              </Box>
-              <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
-                <ModalLinkBlock
-                  onClick={handleMetaDialog}
-                >
-                  特殊文字一覧
-                </ModalLinkBlock>
-              </Box>
+    <FooterWrapper>
+      <Container maxWidth="xl">
+        <Toolbar disableGutters>
+          <Box sx={{ flexDirection: { xs: 'column', md: 'row' }, display: 'flex' }}>
+            <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
+              <ModalLinkBlock onClick={handleGameDescriptionDialog}>スライドを見る</ModalLinkBlock>
             </Box>
-          </Toolbar>
-        </Container>
-      </FooterWrapper>
-    </>
+            <Box sx={{ flexGrow: 0, display: { xs: 'flex', md: 'flex' } }}>
+              <ModalLinkBlock onClick={handleMetaDialog}>特殊文字一覧</ModalLinkBlock>
+            </Box>
+          </Box>
+        </Toolbar>
+      </Container>
+    </FooterWrapper>
   );
 };

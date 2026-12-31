@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -19,7 +19,7 @@ import { DescriptionWrapper } from '../shared_style';
 
 import { WIDTH } from '../../style_constants';
 
-import { SetMyPageState } from '../../types/containers/myPages';
+import type { SetMyPageState } from '../../types/containers/myPages';
 
 const TitleLineWrapper = styled.div`
   display: flex;
@@ -43,16 +43,15 @@ type SecondSelectBoxArg = {
   nextDifficultyMonthTitle: string;
   setMyPageState: SetMyPageState;
   thisMonth: number;
-}
+};
 
 export const SecondSelectBox = ({
   difficultyMonthTitle,
   prevDifficultyMonthTitle,
   nextDifficultyMonthTitle,
   setMyPageState,
-  thisMonth
+  thisMonth,
 }: SecondSelectBoxArg): JSX.Element => {
-
   // 初級のデータを表示する関数
   const handleElementary = () => {
     setMyPageState((prev) => ({
@@ -62,7 +61,7 @@ export const SecondSelectBox = ({
       selectedFastTime: prev.fastTimePerDifficulty.elementary as number,
       difficultyMonthTitle: `初級編(${thisMonth}月)`,
       prevDifficultyMonthTitle: `上級編(${thisMonth}月)`,
-      nextDifficultyMonthTitle: `中級編(${thisMonth}月)`
+      nextDifficultyMonthTitle: `中級編(${thisMonth}月)`,
     }));
   };
 
@@ -75,7 +74,7 @@ export const SecondSelectBox = ({
       selectedFastTime: prev.fastTimePerDifficulty.intermediate as number,
       difficultyMonthTitle: `中級編(${thisMonth}月)`,
       prevDifficultyMonthTitle: `初級編(${thisMonth}月)`,
-      nextDifficultyMonthTitle: `上級編(${thisMonth}月)`
+      nextDifficultyMonthTitle: `上級編(${thisMonth}月)`,
     }));
   };
 
@@ -88,7 +87,7 @@ export const SecondSelectBox = ({
       selectedFastTime: prev.fastTimePerDifficulty.advanced as number,
       difficultyMonthTitle: `上級編(${thisMonth}月)`,
       prevDifficultyMonthTitle: `中級編(${thisMonth}月)`,
-      nextDifficultyMonthTitle: `初級編(${thisMonth}月)`
+      nextDifficultyMonthTitle: `初級編(${thisMonth}月)`,
     }));
   };
 
@@ -96,7 +95,7 @@ export const SecondSelectBox = ({
   // difficultyMonthTitleは初め初級が入る
   // そのため、defaultは上級の関数が実行される
   const handleLeftArrow = (difficultyMonthTitle: string) => {
-    switch (difficultyMonthTitle){
+    switch (difficultyMonthTitle) {
       case `中級編(${thisMonth}月)`:
         handleElementary();
         break;
@@ -112,7 +111,7 @@ export const SecondSelectBox = ({
   // difficultyMonthTitleは初め初級が入る
   // そのため、defaultは中級の関数が実行される
   const handleRightArrow = (difficultyMonthTitle: string) => {
-    switch (difficultyMonthTitle){
+    switch (difficultyMonthTitle) {
       case `中級編(${thisMonth}月)`:
         handleAdvanced();
         break;
@@ -126,41 +125,27 @@ export const SecondSelectBox = ({
 
   return (
     <TitleLineWrapper>
-      <Tooltip
-        title={prevDifficultyMonthTitle}
-        placement="top"
-      >
+      <Tooltip title={prevDifficultyMonthTitle} placement="top">
         <IconButton
           sx={{
-            fontSize: '2.5em'
+            fontSize: '2.5em',
           }}
           onClick={() => handleLeftArrow(difficultyMonthTitle)}
         >
-          <ArrowLeftIcon
-            fontSize='inherit'
-            sx={{ color: `${COLORS.BLACK}` }}
-          />
+          <ArrowLeftIcon fontSize="inherit" sx={{ color: `${COLORS.BLACK}` }} />
         </IconButton>
       </Tooltip>
-      <SecondSelectBoxSentenceWrapper>
-        {difficultyMonthTitle}
-      </SecondSelectBoxSentenceWrapper>
-      <Tooltip
-        title={nextDifficultyMonthTitle}
-        placement="top"
-      >
+      <SecondSelectBoxSentenceWrapper>{difficultyMonthTitle}</SecondSelectBoxSentenceWrapper>
+      <Tooltip title={nextDifficultyMonthTitle} placement="top">
         <IconButton
           sx={{
-            fontSize: '2.5em'
+            fontSize: '2.5em',
           }}
           onClick={() => handleRightArrow(difficultyMonthTitle)}
         >
-          <ArrowRightIcon
-            fontSize='inherit'
-            sx={{ color: `${COLORS.BLACK}` }}
-          />
+          <ArrowRightIcon fontSize="inherit" sx={{ color: `${COLORS.BLACK}` }} />
         </IconButton>
       </Tooltip>
     </TitleLineWrapper>
   );
-}
+};

@@ -1,11 +1,11 @@
-import styled, { keyframes } from "styled-components";
+import styled, { keyframes } from 'styled-components';
 //import Button from '@mui/material/Button';
 
 // constants
-import { COLORS } from "../style_constants";
+import { COLORS } from '../style_constants';
 
 // Link
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom';
 
 // 基本的なリンクとなるコンポーネント
 export const BaseLink = styled(Link)`

@@ -14,7 +14,7 @@ export const postPasswordResetRequest = async ({ email }: Email): Promise<any> =
   const response = await axios.post(
     passwordResetsCreate,
     { email: email },
-    { withCredentials: true }
+    { withCredentials: true },
   );
   axios.defaults.headers.common['X-CSRF-Token'] = response.headers['x-csrf-token'];
   return response.data;

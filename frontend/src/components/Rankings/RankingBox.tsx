@@ -1,4 +1,4 @@
-import React, { Fragment, memo } from 'react';
+import { Fragment, memo, type JSX } from 'react';
 import styled from 'styled-components';
 
 // MUI
@@ -32,7 +32,7 @@ import { WIDTH } from '../../style_constants';
 // スライドアニメーション関係の関数
 import { slideFunction } from '../../functions/slideFunction';
 
-import { RankingState, SetRankingState } from '../../types/containers/rankings';
+import type { RankingState, SetRankingState } from '../../types/containers/rankings';
 
 const TitleLineWrapper = styled.div`
   display: flex;
@@ -255,15 +255,16 @@ const NotRankingWrapper = styled(RankingWrapper)`
 
 // animationプロパティは1つしか存在できない
 // 2個存在する場合、2個目で1個目が上書きされる
-const SlideContentWrapper = styled.div<{slideIn: boolean, slideOut: boolean, direction: "" | "right" | "left"}>`
+const SlideContentWrapper = styled.div<{
+  slideIn: boolean;
+  slideOut: boolean;
+  direction: '' | 'right' | 'left';
+}>`
   width: 100%;
   margin: 0 auto;
   transform: translateX(0);
-  animation: ${({
-    slideIn,
-    slideOut,
-    direction
-  }) => slideFunction(slideIn, slideOut, direction)} 0.7s ease forwards;
+  animation: ${({ slideIn, slideOut, direction }) =>
+    slideFunction(slideIn, slideOut, direction)} 0.7s ease forwards;
 `;
 
 type RankingBoxArg = {
@@ -273,164 +274,143 @@ type RankingBoxArg = {
   setRankingState: SetRankingState;
 };
 
-export const RankingBox = memo(({
-  currentTopTenArray,
-  difficultyTitle,
-  rankingState,
-  setRankingState
-}: RankingBoxArg): JSX.Element => {
-
-  // 初級のデータを表示する関数
-  const handleElementary = (
-    direction: RankingState['direction']
-  ) => {
-    setRankingState((prev) => ({
-      ...prev,
-      slideIn: false,
-      slideOut: true,
-      direction: direction,
-    }));
-    setTimeout(() => {
+export const RankingBox = memo(
+  ({
+    currentTopTenArray,
+    difficultyTitle,
+    rankingState,
+    setRankingState,
+  }: RankingBoxArg): JSX.Element => {
+    // 初級のデータを表示する関数
+    const handleElementary = (direction: RankingState['direction']) => {
       setRankingState((prev) => ({
         ...prev,
-        currentTopTenArray: prev.topTenElementary,
-        difficultyTitle: "初級編",
-        prevDifficultyTitle: "上級編",
-        nextDifficultyTitle: "中級編",
-        slideIn: true,
-        slideOut: false,
+        slideIn: false,
+        slideOut: true,
         direction: direction,
       }));
-    }, 350);
-  };
+      setTimeout(() => {
+        setRankingState((prev) => ({
+          ...prev,
+          currentTopTenArray: prev.topTenElementary,
+          difficultyTitle: '初級編',
+          prevDifficultyTitle: '上級編',
+          nextDifficultyTitle: '中級編',
+          slideIn: true,
+          slideOut: false,
+          direction: direction,
+        }));
+      }, 350);
+    };
 
-  // 中級のデータを表示する関数
-  const handleIntermediate = (
-    direction: RankingState['direction']
-  ) => {
-    setRankingState((prev) => ({
-      ...prev,
-      slideIn: false,
-      slideOut: true,
-      direction: direction,
-    }));
-    setTimeout(() => {
+    // 中級のデータを表示する関数
+    const handleIntermediate = (direction: RankingState['direction']) => {
       setRankingState((prev) => ({
         ...prev,
-        currentTopTenArray: prev.topTenIntermediate,
-        difficultyTitle: "中級編",
-        prevDifficultyTitle: "初級編",
-        nextDifficultyTitle: "上級編",
-        slideIn: true,
-        slideOut: false,
+        slideIn: false,
+        slideOut: true,
         direction: direction,
       }));
-    }, 350);
-  };
+      setTimeout(() => {
+        setRankingState((prev) => ({
+          ...prev,
+          currentTopTenArray: prev.topTenIntermediate,
+          difficultyTitle: '中級編',
+          prevDifficultyTitle: '初級編',
+          nextDifficultyTitle: '上級編',
+          slideIn: true,
+          slideOut: false,
+          direction: direction,
+        }));
+      }, 350);
+    };
 
-  // 上級のデータを表示する関数
-  const handleAdvanced = (
-    direction: RankingState['direction']
-  ) => {
-    setRankingState((prev) => ({
-      ...prev,
-      slideIn: false,
-      slideOut: true,
-      direction: direction,
-    }));
-    setTimeout(() => {
+    // 上級のデータを表示する関数
+    const handleAdvanced = (direction: RankingState['direction']) => {
       setRankingState((prev) => ({
         ...prev,
-        currentTopTenArray: prev.topTenAdvanced,
-        difficultyTitle: "上級編",
-        prevDifficultyTitle: "中級編",
-        nextDifficultyTitle: "初級編",
-        slideIn: true,
-        slideOut: false,
+        slideIn: false,
+        slideOut: true,
         direction: direction,
       }));
-    }, 350);
-  };
+      setTimeout(() => {
+        setRankingState((prev) => ({
+          ...prev,
+          currentTopTenArray: prev.topTenAdvanced,
+          difficultyTitle: '上級編',
+          prevDifficultyTitle: '中級編',
+          nextDifficultyTitle: '初級編',
+          slideIn: true,
+          slideOut: false,
+          direction: direction,
+        }));
+      }, 350);
+    };
 
-  // 左矢印のリンクを制御する関数
-  // difficultyTitleは初め初級が入る
-  // そのため、defaultは上級の関数が実行される
-  const handleLeftArrow = (difficultyTitle: RankingState['difficultyTitle']) => {
-    switch (difficultyTitle){
-      case '初級編':
-        handleAdvanced('right');
-        break;
-      case '中級編':
-        handleElementary('right');
-        break;
-      case '上級編':
-        handleIntermediate('right');
-        break;
-      default:
-        handleAdvanced('right');
-    }
-  };
+    // 左矢印のリンクを制御する関数
+    // difficultyTitleは初め初級が入る
+    // そのため、defaultは上級の関数が実行される
+    const handleLeftArrow = (difficultyTitle: RankingState['difficultyTitle']) => {
+      switch (difficultyTitle) {
+        case '初級編':
+          handleAdvanced('right');
+          break;
+        case '中級編':
+          handleElementary('right');
+          break;
+        case '上級編':
+          handleIntermediate('right');
+          break;
+        default:
+          handleAdvanced('right');
+      }
+    };
 
-  // 右矢印のリンクを制御する関数
-  // difficultyTitleは初め初級が入る
-  // そのため、defaultは中級の関数が実行される
-  const handleRightArrow = (difficultyTitle: RankingState['difficultyTitle']) => {
-    switch (difficultyTitle){
-      case '初級編':
-        handleIntermediate('left');
-        break;
-      case '中級編':
-        handleAdvanced('left');
-        break;
-      case '上級編':
-        handleElementary('left');
-        break;
-      default:
-        handleIntermediate('left');
-    }
-  };
+    // 右矢印のリンクを制御する関数
+    // difficultyTitleは初め初級が入る
+    // そのため、defaultは中級の関数が実行される
+    const handleRightArrow = (difficultyTitle: RankingState['difficultyTitle']) => {
+      switch (difficultyTitle) {
+        case '初級編':
+          handleIntermediate('left');
+          break;
+        case '中級編':
+          handleAdvanced('left');
+          break;
+        case '上級編':
+          handleElementary('left');
+          break;
+        default:
+          handleIntermediate('left');
+      }
+    };
 
-  return (
-    <>
-      <TitleLineWrapper>
-        <Tooltip
-          title={rankingState.prevDifficultyTitle}
-          placement="top"
-        >
-          <IconButton
-            sx={{
-              fontSize: '4.0em'
-            }}
-            onClick={() => handleLeftArrow(difficultyTitle)}
-          >
-            <ArrowLeftIcon
-              fontSize='inherit'
-              sx={{ color: `${COLORS.BLACK}` }}
-            />
-          </IconButton>
-        </Tooltip>
-        <ChangeGraphBoxSentenceWrapper>
-          {difficultyTitle}
-        </ChangeGraphBoxSentenceWrapper>
-        <Tooltip
-          title={rankingState.nextDifficultyTitle}
-          placement="top"
-        >
-          <IconButton
-            sx={{
-              fontSize: '4.0em'
-            }}
-            onClick={() => handleRightArrow(difficultyTitle)}
-          >
-            <ArrowRightIcon
-              fontSize='inherit'
-              sx={{ color: `${COLORS.BLACK}` }}
-            />
-          </IconButton>
-        </Tooltip>
-      </TitleLineWrapper>
-      {
-        currentTopTenArray.length ?
+    return (
+      <>
+        <TitleLineWrapper>
+          <Tooltip title={rankingState.prevDifficultyTitle} placement="top">
+            <IconButton
+              sx={{
+                fontSize: '4.0em',
+              }}
+              onClick={() => handleLeftArrow(difficultyTitle)}
+            >
+              <ArrowLeftIcon fontSize="inherit" sx={{ color: `${COLORS.BLACK}` }} />
+            </IconButton>
+          </Tooltip>
+          <ChangeGraphBoxSentenceWrapper>{difficultyTitle}</ChangeGraphBoxSentenceWrapper>
+          <Tooltip title={rankingState.nextDifficultyTitle} placement="top">
+            <IconButton
+              sx={{
+                fontSize: '4.0em',
+              }}
+              onClick={() => handleRightArrow(difficultyTitle)}
+            >
+              <ArrowRightIcon fontSize="inherit" sx={{ color: `${COLORS.BLACK}` }} />
+            </IconButton>
+          </Tooltip>
+        </TitleLineWrapper>
+        {currentTopTenArray.length ? (
           <SlideContentWrapper
             slideIn={rankingState.slideIn}
             slideOut={rankingState.slideOut}
@@ -446,24 +426,13 @@ export const RankingBox = memo(({
                   </tr>
                 </CustomThead>
                 <tbody>
-                  {
-                    currentTopTenArray.map(({
-                      min_result_time,
-                      user: {
-                        name,
-                        rank,
-                        active_title,
-                        image
-                      }
-                    }, index) => (
+                  {currentTopTenArray.map(
+                    ({ min_result_time, user: { name, rank, active_title, image } }, index) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: 順位がそのまま識別子になるため
                       <Fragment key={index}>
                         <tr>
                           <RankingDataTd>{index + 1}</RankingDataTd>
-                          <TimeDataTd>
-                            {
-                              getClearTime(0, min_result_time)
-                            }
-                          </TimeDataTd>
+                          <TimeDataTd>{getClearTime(0, min_result_time)}</TimeDataTd>
                           <HunterDataTd>
                             <StatusWrapper>
                               <AvatarWrapper>
@@ -477,22 +446,14 @@ export const RankingBox = memo(({
                                 <HunterTable>
                                   <tbody>
                                     <tr>
-                                      <HunterTableNameTd colSpan={2}>
-                                        {name}
-                                      </HunterTableNameTd>
+                                      <HunterTableNameTd colSpan={2}>{name}</HunterTableNameTd>
                                     </tr>
                                     <tr>
-                                      <HunterTableRankMetaTd>
-                                        レベル
-                                      </HunterTableRankMetaTd>
-                                      <HunterTableRankDataTd>
-                                        {rank}
-                                      </HunterTableRankDataTd>
+                                      <HunterTableRankMetaTd>レベル</HunterTableRankMetaTd>
+                                      <HunterTableRankDataTd>{rank}</HunterTableRankDataTd>
                                     </tr>
                                     <tr>
-                                      <HunterTableTitleMetaTd>
-                                        称号
-                                      </HunterTableTitleMetaTd>
+                                      <HunterTableTitleMetaTd>称号</HunterTableTitleMetaTd>
                                       <HunterTableTitleDataTd>
                                         {active_title}
                                       </HunterTableTitleDataTd>
@@ -504,19 +465,18 @@ export const RankingBox = memo(({
                           </HunterDataTd>
                         </tr>
                       </Fragment>
-                    ))
-                  }
+                    ),
+                  )}
                 </tbody>
               </CustomTable>
             </RankingWrapper>
           </SlideContentWrapper>
-        :
+        ) : (
           <NotRankingWrapper>
-            <NotDescriptionWrapper>
-              ランキングが存在しません
-            </NotDescriptionWrapper>
+            <NotDescriptionWrapper>ランキングが存在しません</NotDescriptionWrapper>
           </NotRankingWrapper>
-      }
-    </>
-  );
-});
+        )}
+      </>
+    );
+  },
+);

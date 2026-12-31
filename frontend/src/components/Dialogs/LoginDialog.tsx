@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 import styled from 'styled-components';
 
 // ログイン関係のAPIコール関数
@@ -6,19 +6,19 @@ import styled from 'styled-components';
 import { postUserSession } from '../../apis/login';
 
 // useNavigate
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
 // ダイアログ
 import { DialogContent, Dialog } from '@mui/material';
 
 // React Hook Form
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type FieldError } from 'react-hook-form';
 
 // Colors
 import { COLORS } from '../../style_constants';
 
 // Button
-import { LoginButton } from '../Buttons/LoginButton'
+import { LoginButton } from '../Buttons/LoginButton';
 import { OAuthLoginButton } from '../Buttons/OAuthLoginButton';
 import { CloseButton } from '../Buttons/CloseButton';
 
@@ -38,7 +38,7 @@ import { SubmitErrorSentence } from '../Sentences/SubmitErrorSentence';
 import { HTTP_STATUS_CODE } from '../../constants';
 
 // Contextオブジェクト
-import { UserContext } from "../../context/UserProvider";
+import { UserContext } from '../../context/UserProvider';
 
 // OAuthのURL
 import { gitHubOAuth, googleOAuth } from '../../urls/index';
@@ -80,10 +80,11 @@ const CustomFormControl = styled(FormControl)`
 `;
 
 // ここのwidthはpx指定しないとレイアウトが崩れる為、pxにした
-const CustomFilledInput = styled(FilledInput)<{label: string, errors_box: {message: string, ref: object, type: string} | undefined }>`
-  margin-bottom: ${({
-    errors_box
-  }) => typeof errors_box === 'undefined' && '4%' };
+const CustomFilledInput = styled(FilledInput)<{
+  label: string;
+  errors_box: FieldError | undefined;
+}>`
+  margin-bottom: ${({ errors_box }) => typeof errors_box === 'undefined' && '4%'};
 `;
 
 type LoginDialogArg = {
@@ -92,30 +93,21 @@ type LoginDialogArg = {
   onClick: () => void;
 };
 
-export const LoginDialog = ({
-  isOpen,
-  onClose,
-  onClick
-}: LoginDialogArg): JSX.Element => {
-
+export const LoginDialog = ({ isOpen, onClose, onClick }: LoginDialogArg): JSX.Element => {
   // useContext
-  const {
-    requestUserState,
-    dispatch,
-    requestUserActionTyps
-  } = useContext(UserContext);
+  const { requestUserState, dispatch, requestUserActionTyps } = useContext(UserContext);
 
   // navigate
-  let navigate = useNavigate();
+  const navigate = useNavigate();
 
   // useForm
   const {
     control,
     handleSubmit,
-    formState: { errors, isValid }
-  } = useForm({
+    formState: { errors, isValid },
+  } = useForm<{ EmailBox: string; PasswordBox: string }>({
     mode: 'all',
-    shouldUnregister: false
+    shouldUnregister: false,
   });
 
   // Formの検証後に呼び出される関数
@@ -124,68 +116,68 @@ export const LoginDialog = ({
   // postUserSessionで取得したdataを実引数として、dispatchを実行
   // reducer側でちゃんとstateは更新されている。
   // しかし、この関数内でstateをコンソール出力できない。
-  const onSubmit = ({EmailBox, PasswordBox}: {EmailBox: string, PasswordBox: string}) => {
+  const onSubmit = ({ EmailBox, PasswordBox }: { EmailBox: string; PasswordBox: string }) => {
     postUserSession({
       user: {
         email: EmailBox,
-        password: PasswordBox
-      }
-    }).then((data) => {
-      dispatch({
-        type: requestUserActionTyps.REQUEST_SUCCESS,
-        payload: {
-          session: data.session,
-          user: data.user,
+        password: PasswordBox,
+      },
+    })
+      .then((data) => {
+        dispatch({
+          type: requestUserActionTyps.REQUEST_SUCCESS,
+          payload: {
+            session: data.session,
+            user: data.user,
+          },
+        });
+      })
+      .then(() => {
+        return navigate('/my-page', { state: { display: true, success: 'ログインしました。' } });
+      })
+      .catch((e) => {
+        if (e.response.status === HTTP_STATUS_CODE.NOT_FOUND) {
+          dispatch({
+            type: requestUserActionTyps.REQUEST_FAILURE,
+            payload: {
+              errors: e.response.data.errors,
+            },
+          });
+        } else {
+          throw e;
         }
       });
-    }).then(() => {
-      return navigate('/my-page', { state: { display: true, success: "ログインしました。"}})
-    }
-    ).catch((e) => {
-      if(e.response.status === HTTP_STATUS_CODE.NOT_FOUND){
-        dispatch({
-          type: requestUserActionTyps.REQUEST_FAILURE,
-          payload: {
-            errors: e.response.data.errors
-          }
-        });
-      } else {
-        throw e;
-      }
-    })
   };
 
   // Formのバリデーション
   const registerOptions = {
     email: {
-      required: "メールアドレスを入力してください。",
+      required: 'メールアドレスを入力してください。',
       pattern: {
         value: /^[A-Za-z0-9][A-Za-z0-9_.-]*(\+[A-Za-z0-9_.-]+?)??@[A-Za-z0-9_.-]+\.[A-Za-z0-9]+$/,
-        message: "英数字, @, ドメインを含めて入力してください。"
-      }
+        message: '英数字, @, ドメインを含めて入力してください。',
+      },
     },
     password: {
-      required: "パスワードを入力してください。",
+      required: 'パスワードを入力してください。',
       minLength: {
         value: 8,
-        message: "8文字以上のパスワードを入力してください。"
+        message: '8文字以上のパスワードを入力してください。',
       },
       pattern: {
         value: /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?\d)[!-~]+$/,
-        message: "大文字, 小文字, 数字を含めて入力してください。"
-      }
-    }
+        message: '大文字, 小文字, 数字を含めて入力してください。',
+      },
+    },
   };
 
-  return(
-    <Dialog
-      open={isOpen}
-      onClose={onClose}
-      maxWidth='xs'
-    >
+  return (
+    <Dialog open={isOpen} onClose={onClose} maxWidth="xs">
       <CustomDialogInnerWrapper>
         <CloseButton onClose={onClose} fontSize="small" />
-        <TitleWrapper><Fuchiue>Login</Fuchiue>Login</TitleWrapper>
+        <TitleWrapper>
+          <Fuchiue>Login</Fuchiue>Login
+        </TitleWrapper>
         <DialogContent>
           <CustomForm onSubmit={handleSubmit(onSubmit)}>
             <Controller
@@ -203,11 +195,9 @@ export const LoginDialog = ({
                     label="email"
                     errors_box={errors.EmailBox}
                   />
-                  {
-                    errors.EmailBox && <InputErrorSentence>
-                                         {errors.EmailBox.message}
-                                       </InputErrorSentence>
-                  }
+                  {errors.EmailBox && (
+                    <InputErrorSentence>{errors.EmailBox.message}</InputErrorSentence>
+                  )}
                 </CustomFormControl>
               )}
             />
@@ -226,38 +216,23 @@ export const LoginDialog = ({
                     label="password"
                     errors_box={errors.PasswordBox}
                   />
-                  {
-                    errors.PasswordBox && <InputErrorSentence>
-                                            {errors.PasswordBox.message}
-                                          </InputErrorSentence>
-                  }
+                  {errors.PasswordBox && (
+                    <InputErrorSentence>{errors.PasswordBox.message}</InputErrorSentence>
+                  )}
                 </CustomFormControl>
               )}
             />
-            <LoginButton
-              disabled={!isValid}
-            />
-            {
-              requestUserState?.errors?.title === 'Record Not Found' &&
-                <SubmitErrorSentence
-                  errors_title={requestUserState.errors.title}
-                >
-                  {requestUserState.errors.detail}
-                </SubmitErrorSentence>
-            }
+            <LoginButton disabled={!isValid} />
+            {requestUserState?.errors?.title === 'Record Not Found' && (
+              <SubmitErrorSentence errors_title={requestUserState.errors.title}>
+                {requestUserState.errors.detail}
+              </SubmitErrorSentence>
+            )}
           </CustomForm>
           <PasswordResetSentence />
           <OrDirectionSentence />
-          <OAuthLoginButton
-            url={googleOAuth}
-            color={COLORS.RED}
-            type="Google"
-          />
-          <OAuthLoginButton
-            url={gitHubOAuth}
-            color={COLORS.BLACK}
-            type="GitHub"
-          />
+          <OAuthLoginButton url={googleOAuth} color={COLORS.RED} type="Google" />
+          <OAuthLoginButton url={gitHubOAuth} color={COLORS.BLACK} type="GitHub" />
           <SignUpSentence onClick={onClick} />
         </DialogContent>
       </CustomDialogInnerWrapper>

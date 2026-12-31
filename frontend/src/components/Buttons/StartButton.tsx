@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -47,12 +47,8 @@ const StartButtonTextWrapper = styled.div`
 
 export const StartButton = (): JSX.Element => {
   return (
-    <>
-      <StartButtonWrapper type="button">
-        <StartButtonTextWrapper>
-          start
-        </StartButtonTextWrapper>
-      </StartButtonWrapper>
-    </>
+    <StartButtonWrapper type="button">
+      <StartButtonTextWrapper>start</StartButtonTextWrapper>
+    </StartButtonWrapper>
   );
 };

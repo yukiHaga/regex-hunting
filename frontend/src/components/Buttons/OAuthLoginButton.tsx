@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -32,25 +32,19 @@ const OAuthLoginButtonIconWrapper = styled.div`
 `;
 
 type OAuthLoginButtonArg = {
-  url: string,
-  color: string,
-  type: string
+  url: string;
+  color: string;
+  type: string;
 };
 
-export const OAuthLoginButton = ({url, color, type}: OAuthLoginButtonArg): JSX.Element => {
+export const OAuthLoginButton = ({ url, color, type }: OAuthLoginButtonArg): JSX.Element => {
   return (
-    <>
-      <OAuthLoginButtonWrapper href={url} color={color}>
-        <OAuthLoginButtonIconWrapper>
-          {
-            type === "Google" && <ColoredGoogleIcon fontSize="large" />
-          }
-          {
-            type === "GitHub" && <ColoredGitHubIcon fontSize="large" />
-          }
-        </OAuthLoginButtonIconWrapper>
-        {`${type}で続ける`}
-      </OAuthLoginButtonWrapper>
-    </>
+    <OAuthLoginButtonWrapper href={url} color={color}>
+      <OAuthLoginButtonIconWrapper>
+        {type === 'Google' && <ColoredGoogleIcon fontSize="large" />}
+        {type === 'GitHub' && <ColoredGitHubIcon fontSize="large" />}
+      </OAuthLoginButtonIconWrapper>
+      {`${type}で続ける`}
+    </OAuthLoginButtonWrapper>
   );
 };

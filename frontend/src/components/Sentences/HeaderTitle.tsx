@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Image
@@ -24,10 +24,8 @@ const HeaderTitleLink = styled(BaseLink)`
 
 export const HeaderTitle = (): JSX.Element => {
   return (
-    <>
-      <HeaderTitleLink to={`/`}>
-        <MainTitleImageCover width="269" height="80" src={MainTitleImage} alt="main-title" />
-      </HeaderTitleLink>
-    </>
+    <HeaderTitleLink to={`/`}>
+      <MainTitleImageCover width="269" height="80" src={MainTitleImage} alt="main-title" />
+    </HeaderTitleLink>
   );
 };

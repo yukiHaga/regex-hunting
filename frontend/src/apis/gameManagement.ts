@@ -11,53 +11,45 @@ export type GetGameStart = (difficulty: string | undefined) => Promise<any>;
 // judgementの部分で暫定的にany[]を使用した
 type PostGameFinish = {
   game_management: {
-    difficulty: string | undefined,
-    game_result: 'win' | 'lose',
-    result_time: number,
-  },
+    difficulty: string | undefined;
+    game_result: 'win' | 'lose';
+    result_time: number;
+  };
   judgement: {
-    correct: any[],
-    incorrect: any[]
-  },
+    correct: any[];
+    incorrect: any[];
+  };
   current_user: {
-    rank: number,
-    total_experience: number,
-    maximum_experience_per_rank: number,
-    temporary_experience: number,
-    active_title: string
-  }
+    rank: number;
+    total_experience: number;
+    maximum_experience_per_rank: number;
+    temporary_experience: number;
+    active_title: string;
+  };
 };
 
 // ゲームをスタートするためのAPI関数
 // postの第3引数にwithCredentials: trueを指定することで、
 // API(Rails)と通信する際にデータにcookieを含めることができる
 export const getGameStart: GetGameStart = async (difficulty) => {
-  const response = await axios.get(
-    `${gameManagementsStart}?difficulty=${difficulty}`,
-    { withCredentials: true }
-  );
+  const response = await axios.get(`${gameManagementsStart}?difficulty=${difficulty}`, {
+    withCredentials: true,
+  });
   axios.defaults.headers.common['X-CSRF-Token'] = response.headers['x-csrf-token'];
   return response.data;
 };
 
 // ゲームを終了させるためのAPI関数
 export const postGameFinish = async ({
-  game_management: {
-    difficulty,
-    game_result,
-    result_time
-  },
-  judgement: {
-    correct,
-    incorrect
-  },
+  game_management: { difficulty, game_result, result_time },
+  judgement: { correct, incorrect },
   current_user: {
     rank,
     total_experience,
     maximum_experience_per_rank,
     temporary_experience,
-    active_title
-  }
+    active_title,
+  },
 }: PostGameFinish): Promise<any> => {
   const response = await axios.post(
     `${gameManagementsFinish}`,
@@ -65,7 +57,7 @@ export const postGameFinish = async ({
       game_management: {
         difficulty: difficulty,
         game_result: game_result,
-        result_time: result_time
+        result_time: result_time,
       },
       judgement: {
         correct: correct,
@@ -76,10 +68,10 @@ export const postGameFinish = async ({
         total_experience: total_experience,
         maximum_experience_per_rank: maximum_experience_per_rank,
         temporary_experience: temporary_experience,
-        active_title: active_title
-      }
+        active_title: active_title,
+      },
     },
-    { withCredentials: true }
+    { withCredentials: true },
   );
   axios.defaults.headers.common['X-CSRF-Token'] = response.headers['x-csrf-token'];
   return response.data;

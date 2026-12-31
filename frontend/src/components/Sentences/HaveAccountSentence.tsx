@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // DescriptonWrapper
@@ -18,15 +18,13 @@ type HaveAccountSentenceArg = {
   onClick: () => void;
 };
 
-export const HaveAccountSentence = ({onClick}: HaveAccountSentenceArg): JSX.Element => {
+export const HaveAccountSentence = ({ onClick }: HaveAccountSentenceArg): JSX.Element => {
   return (
-    <>
-      <HaveAccountSentenceWrapper>
-        すでにアカウントをお持ちですか？&nbsp;&nbsp;
-        <BlueBaseLink to={'#'} onClick={onClick}>
-          ログイン
-        </BlueBaseLink>
-      </HaveAccountSentenceWrapper>
-    </>
+    <HaveAccountSentenceWrapper>
+      すでにアカウントをお持ちですか？&nbsp;&nbsp;
+      <BlueBaseLink to={'#'} onClick={onClick}>
+        ログイン
+      </BlueBaseLink>
+    </HaveAccountSentenceWrapper>
   );
 };

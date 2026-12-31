@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // DescriptonWrapper
@@ -10,7 +11,7 @@ import { BlueBaseLink } from '../shared_style';
 import { COLORS } from '../../style_constants';
 
 // setGameStateの型
-import { SetGameState } from '../../types/containers/games';
+import type { SetGameState } from '../../types/containers/games';
 
 // SignUpSentenceWrapepr
 const CheackAnswerSentenceWrapper = styled(DescriptionWrapper)`
@@ -22,24 +23,19 @@ type CheackAnswerSentenceArg = {
   setGameState: SetGameState;
 };
 
-export const CheackAnswerSentence = ({
-  setGameState
-}: CheackAnswerSentenceArg): JSX.Element => {
-
+export const CheackAnswerSentence = ({ setGameState }: CheackAnswerSentenceArg): JSX.Element => {
   const handleAnswer = () => {
     setGameState((prev) => ({
       ...prev,
-      checkAnswer: true
+      checkAnswer: true,
     }));
   };
 
   return (
-    <>
-      <CheackAnswerSentenceWrapper>
-        <BlueBaseLink to={'#'} onClick={handleAnswer}>
-          答えを確認する
-        </BlueBaseLink>
-      </CheackAnswerSentenceWrapper>
-    </>
+    <CheackAnswerSentenceWrapper>
+      <BlueBaseLink to={'#'} onClick={handleAnswer}>
+        答えを確認する
+      </BlueBaseLink>
+    </CheackAnswerSentenceWrapper>
   );
 };

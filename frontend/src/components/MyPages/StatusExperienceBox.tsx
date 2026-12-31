@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import { memo, type JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -31,20 +31,21 @@ const ExperienceGageWrapper = styled.div`
 // ExperienceGageのExperienceの幅を取り扱う関数
 const handleExperienceGage = (
   temporaryExperience: number,
-  maximumExperiencePerRank: number
+  maximumExperiencePerRank: number,
 ): string => {
-  if(temporaryExperience >= maximumExperiencePerRank) {
+  if (temporaryExperience >= maximumExperiencePerRank) {
     return '100%';
   } else {
     return `${(temporaryExperience / maximumExperiencePerRank) * 100}%`;
   }
 };
 
-const InnerExperienceGageWrapper = styled.div<{temporaryExperience: number, maximumExperiencePerRank: number}>`
-  width: ${({
-    temporaryExperience,
-    maximumExperiencePerRank
-  }) => handleExperienceGage(temporaryExperience, maximumExperiencePerRank)};
+const InnerExperienceGageWrapper = styled.div<{
+  temporaryExperience: number;
+  maximumExperiencePerRank: number;
+}>`
+  width: ${({ temporaryExperience, maximumExperiencePerRank }) =>
+    handleExperienceGage(temporaryExperience, maximumExperiencePerRank)};
   height: 10px;
   background-color: ${COLORS.EXPERIENCE};
   border-radius: 10px;
@@ -61,36 +62,30 @@ type StatusExperienceBoxArg = {
   temporaryExperience: number;
 };
 
-export const StatusExperienceBox = memo(({
-  totalExperience,
-  maximumExperiencePerRank,
-  temporaryExperience,
-}: StatusExperienceBoxArg): JSX.Element => {
-
-  return (
-    <>
+export const StatusExperienceBox = memo(
+  ({
+    totalExperience,
+    maximumExperiencePerRank,
+    temporaryExperience,
+  }: StatusExperienceBoxArg): JSX.Element => {
+    return (
       <ExperienceBoxWrapper>
-        <ExperienceTextWrapper>
-          現在の経験値： { totalExperience }
-        </ExperienceTextWrapper>
+        <ExperienceTextWrapper>現在の経験値： {totalExperience}</ExperienceTextWrapper>
         <ExperienceGageWrapper>
-          {
-            (temporaryExperience / maximumExperiencePerRank) !== 0 &&
-              <InnerExperienceGageWrapper
-                temporaryExperience={temporaryExperience}
-                maximumExperiencePerRank={maximumExperiencePerRank}
-              />
-          }
+          {temporaryExperience / maximumExperiencePerRank !== 0 && (
+            <InnerExperienceGageWrapper
+              temporaryExperience={temporaryExperience}
+              maximumExperiencePerRank={maximumExperiencePerRank}
+            />
+          )}
         </ExperienceGageWrapper>
         <ExperienceTextWrapper>
-          レベルアップに必要な経験値： {
-            temporaryExperience >= maximumExperiencePerRank ?
-              0
-            :
-              maximumExperiencePerRank - temporaryExperience
-          }
+          レベルアップに必要な経験値：{' '}
+          {temporaryExperience >= maximumExperiencePerRank
+            ? 0
+            : maximumExperiencePerRank - temporaryExperience}
         </ExperienceTextWrapper>
       </ExperienceBoxWrapper>
-    </>
-  );
-});
+    );
+  },
+);

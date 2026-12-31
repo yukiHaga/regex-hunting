@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import type { ReactNode, JSX } from 'react';
 import styled from 'styled-components';
 
 // DescriptonWrapper
@@ -22,14 +22,10 @@ const RankingDescriptionSentenceWrapper = styled(DescriptionWrapper)`
   }
 `;
 
-export const RankingDescriptionSentence = ({children}: {children: ReactNode}): JSX.Element => {
+export const RankingDescriptionSentence = ({ children }: { children: ReactNode }): JSX.Element => {
   return (
-    <>
-      <RankingDescriptionWrapper>
-        <RankingDescriptionSentenceWrapper>
-          {children}
-        </RankingDescriptionSentenceWrapper>
-      </RankingDescriptionWrapper>
-    </>
+    <RankingDescriptionWrapper>
+      <RankingDescriptionSentenceWrapper>{children}</RankingDescriptionSentenceWrapper>
+    </RankingDescriptionWrapper>
   );
 };

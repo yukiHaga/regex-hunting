@@ -1,4 +1,4 @@
-import React, { Fragment, useContext } from 'react';
+import { useContext, type JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -8,16 +8,16 @@ import { COLORS } from '../../style_constants';
 import { HTTP_STATUS_CODE } from '../../constants';
 
 // Contextオブジェクト
-import { UserContext } from "../../context/UserProvider";
+import { UserContext } from '../../context/UserProvider';
 
 // モンスター名を取得する関数
 import { getMonsterName } from '../../functions/getMonsterName';
 
 // gameStateとsetGameStateの型
-import { GameState, SetGameState } from '../../types/containers/games';
+import type { GameState, SetGameState } from '../../types/containers/games';
 
 // getGameStartの型
-import { GetGameStart } from '../../apis/gameManagement';
+import type { GetGameStart } from '../../apis/gameManagement';
 
 const RestartGameButtonWrapper = styled.div`
   border-style: none;
@@ -58,12 +58,11 @@ export const RestartGameButton = ({
   getGameStart,
   initialState,
 }: RestartGameButtonArg): JSX.Element => {
-
   // useContext
   const {
     requestUserState: { sessionState },
     dispatch,
-    requestUserActionTyps
+    requestUserActionTyps,
   } = useContext(UserContext);
 
   // リスタートを制御する関数
@@ -71,81 +70,64 @@ export const RestartGameButton = ({
     difficulty: RestartGameButtonArg['difficulty'],
     setGameState: RestartGameButtonArg['setGameState'],
     getGameStart: RestartGameButtonArg['getGameStart'],
-    initialState: RestartGameButtonArg['initialState']
+    initialState: RestartGameButtonArg['initialState'],
   ): void => {
     dispatch({
       type: requestUserActionTyps.REQUEST_SUCCESS,
       payload: {
-        session: sessionState ? true : false,
-        play: { play: true }
-      }
+        session: !!sessionState,
+        play: { play: true },
+      },
     });
-    getGameStart(difficulty).then((data) => {
-      setGameState({
-        ...initialState,
-        sentence: `${getMonsterName(difficulty)}が現れた！`,
-        nextSentence: data.questions["0"].sentence,
-        nextSentenceNum: 1,
-        nextTargetSentence: data.questions["0"].target_sentence,
-        gameManagement: data.game_management,
-        questions: data.questions,
-        monsterAttack: data.monster.attack,
-        monsterDefence: data.monster.defence,
-        monsterHp: data.monster.max_hp,
-        monsterMaxHp: data.monster.max_hp,
-        sampleAnswer: data.questions["0"].sample_answer,
-        nextHint: data.questions["0"].hint,
-        gameStartTime: performance.now(),
-        hasUser: sessionState ?
-          true
-        :
-          false,
-        rank: sessionState ?
-          data.user.rank
-        :
-          initialState.rank,
-        totalExperience: sessionState ?
-          data.user.total_experience
-        :
-          initialState.totalExperience,
-        maximumExperiencePerRank: sessionState ?
-          data.user.maximum_experience_per_rank
-        :
-          initialState.maximumExperiencePerRank,
-        temporaryExperience: sessionState ?
-          data.user.temporary_experience
-        :
-          initialState.temporaryExperience,
-        prevTemporaryExperience: sessionState ?
-          data.user.prev_temporary_experience
-        :
-          initialState.prevTemporaryExperience,
-        activeTitle: sessionState ?
-          data.user.active_title
-        :
-          initialState.activeTitle
-      });
-    }).catch((e) => {
-      if(e.response.status === HTTP_STATUS_CODE.NOT_FOUND){
+    getGameStart(difficulty)
+      .then((data) => {
         setGameState({
           ...initialState,
-          sentence: ""
+          sentence: `${getMonsterName(difficulty)}が現れた！`,
+          nextSentence: data.questions['0'].sentence,
+          nextSentenceNum: 1,
+          nextTargetSentence: data.questions['0'].target_sentence,
+          gameManagement: data.game_management,
+          questions: data.questions,
+          monsterAttack: data.monster.attack,
+          monsterDefence: data.monster.defence,
+          monsterHp: data.monster.max_hp,
+          monsterMaxHp: data.monster.max_hp,
+          sampleAnswer: data.questions['0'].sample_answer,
+          nextHint: data.questions['0'].hint,
+          gameStartTime: performance.now(),
+          hasUser: !!sessionState,
+          rank: sessionState ? data.user.rank : initialState.rank,
+          totalExperience: sessionState ? data.user.total_experience : initialState.totalExperience,
+          maximumExperiencePerRank: sessionState
+            ? data.user.maximum_experience_per_rank
+            : initialState.maximumExperiencePerRank,
+          temporaryExperience: sessionState
+            ? data.user.temporary_experience
+            : initialState.temporaryExperience,
+          prevTemporaryExperience: sessionState
+            ? data.user.prev_temporary_experience
+            : initialState.prevTemporaryExperience,
+          activeTitle: sessionState ? data.user.active_title : initialState.activeTitle,
         });
-      } else {
-        throw e;
-      }
-    });
-  }
+      })
+      .catch((e) => {
+        if (e.response.status === HTTP_STATUS_CODE.NOT_FOUND) {
+          setGameState({
+            ...initialState,
+            sentence: '',
+          });
+        } else {
+          throw e;
+        }
+      });
+  };
 
   return (
-    <>
     <RestartGameButtonWrapper
       onClick={() => handleRestart(difficulty, setGameState, getGameStart, initialState)}
     >
-        <RestartGameButtonTextWrapper>
-          もう一度始める
-        </RestartGameButtonTextWrapper>
-      </RestartGameButtonWrapper>
-    </>
+      <RestartGameButtonTextWrapper>もう一度始める</RestartGameButtonTextWrapper>
+    </RestartGameButtonWrapper>
   );
 };

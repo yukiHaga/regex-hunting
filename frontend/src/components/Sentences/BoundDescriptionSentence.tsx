@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { bounce } from 'react-animations';
 import { COLORS } from '../../style_constants';
@@ -31,12 +31,8 @@ const BouncyDiv = styled.div`
 
 export const BoundDescriptionSentence = (): JSX.Element => {
   return (
-    <>
-      <BouncyDiv>
-        <BoundDescriptionSentenceWrapper>
-          ⬇︎ What's Regex Hunting？⬇︎
-        </BoundDescriptionSentenceWrapper>
-      </BouncyDiv>
-    </>
+    <BouncyDiv>
+      <BoundDescriptionSentenceWrapper>⬇︎ What's Regex Hunting？⬇︎</BoundDescriptionSentenceWrapper>
+    </BouncyDiv>
   );
 };

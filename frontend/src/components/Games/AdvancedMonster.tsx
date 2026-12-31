@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
@@ -10,16 +10,12 @@ import AdvancedMonsterImage from '../../images/advanced.png';
 import { handleColorType } from '../../functions/handleColorType';
 
 // アニメーション
-import {
-  MonsterFlash,
-  FadeInAnime,
-  FadeOutAnime
-} from '../shared_style';
+import { MonsterFlash, FadeInAnime, FadeOutAnime } from '../shared_style';
 
-import { MonsterArg } from '../../types/components/games';
+import type { MonsterArg } from '../../types/components/games';
 
-const AdvancedWrapper = styled.div<{gameResult: "" | "progress" | "win" | "lose"}>`
-  animation-name: ${({ gameResult }) => gameResult === "win" && FadeOutAnime};
+const AdvancedWrapper = styled.div<{ gameResult: '' | 'progress' | 'win' | 'lose' }>`
+  animation-name: ${({ gameResult }) => gameResult === 'win' && FadeOutAnime};
   animation-duration: 3s;
   animation-fill-mode: forwards;
   text-align: center;
@@ -43,7 +39,9 @@ const FirstAdvancedMonsterWrapper = styled.img`
   animation-fill-mode: forwards;
 `;
 
-const AdvancedMonsterWrapper = styled.img<{questionJudgement: "progress" | "correct" | "incorrect"}>`
+const AdvancedMonsterWrapper = styled.img<{
+  questionJudgement: 'progress' | 'correct' | 'incorrect';
+}>`
   position: absolute;
   top: 50%;
   left: 50%;
@@ -54,13 +52,13 @@ const AdvancedMonsterWrapper = styled.img<{questionJudgement: "progress" | "corr
   height: 55vh;
   z-index: 2;
   object-fit: contain;
-  animation-name: ${({ questionJudgement }) => questionJudgement === "correct" && MonsterFlash};
+  animation-name: ${({ questionJudgement }) => questionJudgement === 'correct' && MonsterFlash};
   animation-duration: 1s;
   animation-timing-function: linear;
   animation-iteration-count: 1;
 `;
 
-const HpGageWrapper = styled.div<{firstAppearance: boolean}>`
+const HpGageWrapper = styled.div<{ firstAppearance: boolean }>`
   width: 50vw;
   border-radius: 3px;
   background-color: ${COLORS.LIGHT_BLACK};
@@ -72,7 +70,7 @@ const HpGageWrapper = styled.div<{firstAppearance: boolean}>`
   margin: 0 auto;
 `;
 
-const InnerHpGageWrapper = styled.div<{monsterHp: number, monsterMaxHp: number}>`
+const InnerHpGageWrapper = styled.div<{ monsterHp: number; monsterMaxHp: number }>`
   width: ${({ monsterHp, monsterMaxHp }) => `${100 * (monsterHp / monsterMaxHp)}%`};
   transition: 0.5s;
   height: 15px;
@@ -89,37 +87,25 @@ export const AdvancedMonster = ({
   questionJudgement,
   firstAppearance,
   gameResult,
-  gameDescriptionOpen
+  gameDescriptionOpen,
 }: MonsterArg): JSX.Element => {
   return (
     <>
-      {
-        !gameDescriptionOpen &&
-          <AdvancedWrapper
-            gameResult={gameResult}
-          >
-            {
-              firstAppearance ?
-                <FirstAdvancedMonsterWrapper
-                  src={AdvancedMonsterImage}
-                />
-              :
-                <AdvancedMonsterWrapper
-                  src={AdvancedMonsterImage}
-                  questionJudgement={questionJudgement}
-                />
-            }
-            <HpGageWrapper
-              firstAppearance={firstAppearance}
-            >
-              <InnerHpGageWrapper
-                monsterHp={monsterHp}
-                monsterMaxHp={monsterMaxHp}
-              />
-            </HpGageWrapper>
-          </AdvancedWrapper>
-
-      }
+      {!gameDescriptionOpen && (
+        <AdvancedWrapper gameResult={gameResult}>
+          {firstAppearance ? (
+            <FirstAdvancedMonsterWrapper src={AdvancedMonsterImage} />
+          ) : (
+            <AdvancedMonsterWrapper
+              src={AdvancedMonsterImage}
+              questionJudgement={questionJudgement}
+            />
+          )}
+          <HpGageWrapper firstAppearance={firstAppearance}>
+            <InnerHpGageWrapper monsterHp={monsterHp} monsterMaxHp={monsterMaxHp} />
+          </HpGageWrapper>
+        </AdvancedWrapper>
+      )}
     </>
   );
 };

@@ -1,19 +1,19 @@
-import React, { memo } from "react";
-import styled from "styled-components";
+import { memo, type JSX } from 'react';
+import styled from 'styled-components';
 
 // MUI
-import Avatar from "@mui/material/Avatar";
+import Avatar from '@mui/material/Avatar';
 
 // Presentational Components
-import { StatusExperienceBox } from "./StatusExperienceBox";
+import { StatusExperienceBox } from './StatusExperienceBox';
 
 // Colors
-import { COLORS } from "../../style_constants";
+import { COLORS } from '../../style_constants';
 
 // デフォルトのアバター画像
-import DefaultAvatarImage from "../../images/default_avatar.png";
+import DefaultAvatarImage from '../../images/default_avatar.png';
 
-import { WIDTH } from "../../style_constants";
+import { WIDTH } from '../../style_constants';
 
 // ステータスのラッパー
 const StatusWrapper = styled.div`
@@ -101,44 +101,42 @@ export const UserStatus = memo(
   }: UserStatusArg): JSX.Element => {
     // sxを%指定すると、円から楕円形になってしまった為、やめた
     return (
-      <>
-        <StatusWrapper>
-          <Avatar
-            alt="Hunter"
-            src={image || DefaultAvatarImage}
-            sx={{
-              width: { xs: 140, sm: 160, md: 180, lg: 213 },
-              height: { xs: 140, sm: 160, md: 180, lg: 213 },
-              ml: "0.4%",
-              mr: "3.6%",
-            }}
-          />
-          <CustomTable>
-            <tbody>
-              <tr>
-                <NameTd colSpan={2}>{name}</NameTd>
-              </tr>
-              <tr>
-                <MetaTd>レベル</MetaTd>
-                <CustomTd>{rank}</CustomTd>
-              </tr>
-              <tr>
-                <MetaTd>称号</MetaTd>
-                <CustomTd>{activeTitle}</CustomTd>
-              </tr>
-              <tr>
-                <ExpTd colSpan={2}>
-                  <StatusExperienceBox
-                    temporaryExperience={temporaryExperience}
-                    totalExperience={totalExperience}
-                    maximumExperiencePerRank={maximumExperiencePerRank}
-                  />
-                </ExpTd>
-              </tr>
-            </tbody>
-          </CustomTable>
-        </StatusWrapper>
-      </>
+      <StatusWrapper>
+        <Avatar
+          alt="Hunter"
+          src={image || DefaultAvatarImage}
+          sx={{
+            width: { xs: 140, sm: 160, md: 180, lg: 213 },
+            height: { xs: 140, sm: 160, md: 180, lg: 213 },
+            ml: '0.4%',
+            mr: '3.6%',
+          }}
+        />
+        <CustomTable>
+          <tbody>
+            <tr>
+              <NameTd colSpan={2}>{name}</NameTd>
+            </tr>
+            <tr>
+              <MetaTd>レベル</MetaTd>
+              <CustomTd>{rank}</CustomTd>
+            </tr>
+            <tr>
+              <MetaTd>称号</MetaTd>
+              <CustomTd>{activeTitle}</CustomTd>
+            </tr>
+            <tr>
+              <ExpTd colSpan={2}>
+                <StatusExperienceBox
+                  temporaryExperience={temporaryExperience}
+                  totalExperience={totalExperience}
+                  maximumExperiencePerRank={maximumExperiencePerRank}
+                />
+              </ExpTd>
+            </tr>
+          </tbody>
+        </CustomTable>
+      </StatusWrapper>
     );
-  }
+  },
 );

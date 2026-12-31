@@ -1,4 +1,4 @@
-import React, { useRef, useContext } from 'react';
+import { useRef, useContext, type JSX } from 'react';
 import styled from 'styled-components';
 
 // 新規会員登録関係のAPIコール関数
@@ -8,10 +8,10 @@ import { postUser } from '../../apis/signup';
 import { DialogContent, Dialog } from '@mui/material';
 
 // React Hook Form
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type FieldError } from 'react-hook-form';
 
 // useNavigate
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
 // Colors
 import { COLORS } from '../../style_constants';
@@ -37,7 +37,7 @@ import { SubmitErrorSentence } from '../Sentences/SubmitErrorSentence';
 import { HTTP_STATUS_CODE } from '../../constants';
 
 // Contextオブジェクト
-import { UserContext } from "../../context/UserProvider";
+import { UserContext } from '../../context/UserProvider';
 
 // OAuthのURL
 import { gitHubOAuth, googleOAuth } from '../../urls/index';
@@ -79,10 +79,11 @@ const CustomFormControl = styled(FormControl)`
 `;
 
 // ここのwidthはpx指定しないとレイアウトが崩れる為、pxにした
-const CustomFilledInput = styled(FilledInput)<{label: string, errors_box: {message: string, ref: object, type: string} | undefined }>`
-  margin-bottom: ${({
-    errors_box
-  }) => typeof errors_box === 'undefined' && '4%' };
+const CustomFilledInput = styled(FilledInput)<{
+  label: string;
+  errors_box: FieldError | undefined;
+}>`
+  margin-bottom: ${({ errors_box }) => typeof errors_box === 'undefined' && '4%'};
 `;
 
 type SignUpDialogArg = {
@@ -91,31 +92,27 @@ type SignUpDialogArg = {
   onClick: () => void;
 };
 
-export const SignUpDialog = ({
-  isOpen,
-  onClose,
-  onClick
-}: SignUpDialogArg): JSX.Element => {
-
+export const SignUpDialog = ({ isOpen, onClose, onClick }: SignUpDialogArg): JSX.Element => {
   // useContext
-  const {
-    requestUserState,
-    dispatch,
-    requestUserActionTyps
-  } = useContext(UserContext);
+  const { requestUserState, dispatch, requestUserActionTyps } = useContext(UserContext);
 
   // navigate
-  let navigate = useNavigate();
+  const navigate = useNavigate();
 
   // useForm
   const {
     control,
     handleSubmit,
     formState: { errors, isValid },
-    watch
-  } = useForm({
+    watch,
+  } = useForm<{
+    NameBox: string;
+    EmailBox: string;
+    PasswordBox: string;
+    PasswordConfirmationBox: string;
+  }>({
     mode: 'all',
-    shouldUnregister: false
+    shouldUnregister: false,
   });
 
   // refObject(password)を定義
@@ -125,8 +122,8 @@ export const SignUpDialog = ({
   // useRefの場合、変数の値を更新しても再レンダリングは起きない。
   // モーダルコンポーネントが再レンダリングするたびに、
   // password.currentにwatchしている値が代入される。
-  const password = useRef();
-  password.current = watch("PasswordBox", "")
+  const password = useRef<string | undefined>(undefined);
+  password.current = watch('PasswordBox', '');
 
   // Formの検証後に呼び出される関数
   // dataにはフォームに入力したデータが入る
@@ -138,95 +135,102 @@ export const SignUpDialog = ({
     NameBox,
     EmailBox,
     PasswordBox,
-    PasswordConfirmationBox
-  }: {NameBox: string, EmailBox: string, PasswordBox: string, PasswordConfirmationBox: string}) => {
+    PasswordConfirmationBox,
+  }: {
+    NameBox: string;
+    EmailBox: string;
+    PasswordBox: string;
+    PasswordConfirmationBox: string;
+  }) => {
     postUser({
       user: {
         name: NameBox,
         email: EmailBox,
         password: PasswordBox,
-        password_confirmation: PasswordConfirmationBox
-      }
-    }).then((data) => {
-      dispatch({
-        type: requestUserActionTyps.REQUEST_SUCCESS,
-        payload: {
-          session: data.session,
-          user: data.user,
+        password_confirmation: PasswordConfirmationBox,
+      },
+    })
+      .then((data) => {
+        dispatch({
+          type: requestUserActionTyps.REQUEST_SUCCESS,
+          payload: {
+            session: data.session,
+            user: data.user,
+          },
+        });
+      })
+      .then(() =>
+        navigate('/my-page', { state: { display: true, success: 'アカウントを登録しました。' } }),
+      )
+      .catch((e) => {
+        if (e.response.status === HTTP_STATUS_CODE.NOT_FOUND) {
+          dispatch({
+            type: requestUserActionTyps.REQUEST_FAILURE,
+            payload: {
+              errors: e.response.data.errors,
+            },
+          });
+        } else {
+          throw e;
         }
       });
-    }).then(() =>
-      navigate('/my-page', { state: { display: true, success: "アカウントを登録しました。"}})
-    ).catch((e) => {
-      if(e.response.status === HTTP_STATUS_CODE.NOT_FOUND){
-        dispatch({
-          type: requestUserActionTyps.REQUEST_FAILURE,
-          payload: {
-            errors: e.response.data.errors
-          }
-        });
-      } else {
-        throw e;
-      }
-    })
   };
 
   // Formのバリデーション
   const registerOptions = {
     name: {
-      required: "名前を入力してください。",
+      required: '名前を入力してください。',
       minLength: {
         value: 2,
-        message: "2文字以上の名前を入力してください。"
+        message: '2文字以上の名前を入力してください。',
       },
       maxLength: {
         value: 25,
-        message: "25文字以下の名前を入力してください。"
+        message: '25文字以下の名前を入力してください。',
       },
     },
     email: {
-      required: "メールアドレスを入力してください。",
+      required: 'メールアドレスを入力してください。',
       pattern: {
         value: /^[A-Za-z0-9][A-Za-z0-9_.-]*(\+[A-Za-z0-9_.-]+?)??@[A-Za-z0-9_.-]+\.[A-Za-z0-9]+$/,
-        message: "英数字, @, ドメインを含めて入力してください。"
-      }
+        message: '英数字, @, ドメインを含めて入力してください。',
+      },
     },
     password: {
-      required: "パスワードを入力してください。",
+      required: 'パスワードを入力してください。',
       minLength: {
         value: 8,
-        message: "8文字以上のパスワードを入力してください。"
+        message: '8文字以上のパスワードを入力してください。',
       },
       pattern: {
         value: /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?\d)[!-~]+$/,
-        message: "大文字, 小文字, 数字を含めて入力してください。"
-      }
+        message: '大文字, 小文字, 数字を含めて入力してください。',
+      },
     },
     passwordConfirmation: {
-      required: "確認用のパスワードを入力してください。",
+      required: '確認用のパスワードを入力してください。',
       minLength: {
         value: 8,
-        message: "8文字以上の確認用パスワードを入力してください。"
+        message: '8文字以上の確認用パスワードを入力してください。',
       },
       pattern: {
         value: /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?\d)[!-~]+$/,
-        message: "大文字, 小文字, 数字を含めて入力してください。"
+        message: '大文字, 小文字, 数字を含めて入力してください。',
       },
       validate: {
-        confirmPassword: (value: string) => value === password.current || "パスワードが一致しません。"
-      }
-    }
+        confirmPassword: (value: string) =>
+          value === password.current || 'パスワードが一致しません。',
+      },
+    },
   };
 
-  return(
-    <Dialog
-      open={isOpen}
-      onClose={onClose}
-      maxWidth='xs'
-    >
+  return (
+    <Dialog open={isOpen} onClose={onClose} maxWidth="xs">
       <CustomDialogInnerWrapper>
         <CloseButton onClose={onClose} fontSize="small" />
-        <TitleWrapper><Fuchiue>SignUp</Fuchiue>SignUp</TitleWrapper>
+        <TitleWrapper>
+          <Fuchiue>SignUp</Fuchiue>SignUp
+        </TitleWrapper>
         <DialogContent>
           <CreateAccountSentence />
           <CustomForm onSubmit={handleSubmit(onSubmit)}>
@@ -245,11 +249,9 @@ export const SignUpDialog = ({
                     label="name"
                     errors_box={errors.NameBox}
                   />
-                  {
-                    errors.NameBox && <InputErrorSentence>
-                                        {errors.NameBox.message}
-                                      </InputErrorSentence>
-                  }
+                  {errors.NameBox && (
+                    <InputErrorSentence>{errors.NameBox.message}</InputErrorSentence>
+                  )}
                 </CustomFormControl>
               )}
             />
@@ -268,11 +270,9 @@ export const SignUpDialog = ({
                     label="email"
                     errors_box={errors.EmailBox}
                   />
-                  {
-                    errors.EmailBox && <InputErrorSentence>
-                                         {errors.EmailBox.message}
-                                       </InputErrorSentence>
-                  }
+                  {errors.EmailBox && (
+                    <InputErrorSentence>{errors.EmailBox.message}</InputErrorSentence>
+                  )}
                 </CustomFormControl>
               )}
             />
@@ -291,11 +291,9 @@ export const SignUpDialog = ({
                     label="password"
                     errors_box={errors.PasswordBox}
                   />
-                  {
-                    errors.PasswordBox && <InputErrorSentence>
-                                            {errors.PasswordBox.message}
-                                          </InputErrorSentence>
-                  }
+                  {errors.PasswordBox && (
+                    <InputErrorSentence>{errors.PasswordBox.message}</InputErrorSentence>
+                  )}
                 </CustomFormControl>
               )}
             />
@@ -316,35 +314,24 @@ export const SignUpDialog = ({
                     label="password-confirmation"
                     errors_box={errors.PasswordConfirmationBox}
                   />
-                  {
-                    errors.PasswordConfirmationBox && <InputErrorSentence>
-                                                        {errors.PasswordConfirmationBox.message}
-                                                      </InputErrorSentence>
-                  }
+                  {errors.PasswordConfirmationBox && (
+                    <InputErrorSentence>
+                      {errors.PasswordConfirmationBox.message}
+                    </InputErrorSentence>
+                  )}
                 </CustomFormControl>
               )}
             />
             <SignUpButton disabled={!isValid} />
-            {
-              requestUserState?.errors?.title === 'Record Not Found' &&
-                <SubmitErrorSentence
-                  errors_title={requestUserState.errors.title}
-                >
-                  {requestUserState.errors.detail}
-                </SubmitErrorSentence>
-            }
+            {requestUserState?.errors?.title === 'Record Not Found' && (
+              <SubmitErrorSentence errors_title={requestUserState.errors.title}>
+                {requestUserState.errors.detail}
+              </SubmitErrorSentence>
+            )}
           </CustomForm>
           <OrDirectionSentence />
-          <OAuthLoginButton
-            url={googleOAuth}
-            color={COLORS.RED}
-            type="Google"
-          />
-          <OAuthLoginButton
-            url={gitHubOAuth}
-            color={COLORS.BLACK}
-            type="GitHub"
-          />
+          <OAuthLoginButton url={googleOAuth} color={COLORS.RED} type="Google" />
+          <OAuthLoginButton url={gitHubOAuth} color={COLORS.BLACK} type="GitHub" />
           <HaveAccountSentence onClick={onClick} />
         </DialogContent>
       </CustomDialogInnerWrapper>

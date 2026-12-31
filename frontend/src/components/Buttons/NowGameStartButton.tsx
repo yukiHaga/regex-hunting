@@ -1,11 +1,11 @@
-import React, { Fragment } from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // Colors
 import { COLORS } from '../../style_constants';
 
 // gameStateの型
-import { SetGameState } from '../../types/containers/games'
+import type { SetGameState } from '../../types/containers/games';
 
 const NowGameStartButtonWrapper = styled.div`
   margin-top: 2%;
@@ -37,15 +37,10 @@ type NowGameStartButtonArg = {
   setGameState: SetGameState;
 };
 
-export const NowGameStartButton = ({
-  setGameState,
-}: NowGameStartButtonArg): JSX.Element => {
-
+export const NowGameStartButton = ({ setGameState }: NowGameStartButtonArg): JSX.Element => {
   // スタートを制御する関数
   // このボタンを押したと同時にタイムを測る
-  const handleFinallyStart = (
-    setGameState: SetGameState
-  ): void => {
+  const handleFinallyStart = (setGameState: SetGameState): void => {
     setGameState((prev) => ({
       ...prev,
       gameDescriptionOpen: false,
@@ -54,14 +49,8 @@ export const NowGameStartButton = ({
   };
 
   return (
-    <>
-    <NowGameStartButtonWrapper
-      onClick={() => handleFinallyStart(setGameState)}
-    >
-        <NowGameStartButtonTextWrapper>
-          スライドを見ずに始める
-        </NowGameStartButtonTextWrapper>
-      </NowGameStartButtonWrapper>
-    </>
+    <NowGameStartButtonWrapper onClick={() => handleFinallyStart(setGameState)}>
+      <NowGameStartButtonTextWrapper>スライドを見ずに始める</NowGameStartButtonTextWrapper>
+    </NowGameStartButtonWrapper>
   );
 };

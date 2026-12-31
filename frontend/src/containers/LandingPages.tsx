@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect, useLayoutEffect, useContext } from 'react';
+import { useState, useEffect, useLayoutEffect, useContext, type JSX } from 'react';
 import { useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 
@@ -15,7 +15,7 @@ import AdvancedGameContentImage from '../images/advanced_game_content.jpg';
 // Presentational Components
 import { Header } from '../components/Headers/Header';
 import { SubText } from '../components/SubText';
-import { StartButton } from '../components/Buttons/StartButton'
+import { StartButton } from '../components/Buttons/StartButton';
 import { Footer } from '../components/Footers/Footer';
 import { LoginDialog } from '../components/Dialogs/LoginDialog';
 import { SignUpDialog } from '../components/Dialogs/SignUpDialog';
@@ -29,7 +29,7 @@ import { SubTitleSentence } from '../components/Sentences/SubTitleSentence';
 import { MobileFlashMessage } from '../components/FlashMessages/MobileFlashMessage';
 
 // Contextオブジェクト
-import { UserContext } from "../context/UserProvider";
+import { UserContext } from '../context/UserProvider';
 
 // ログイン状態を確認するAPIコール関数
 import { checkLoginStatus } from '../apis/checkLoginStatus';
@@ -184,12 +184,11 @@ const GameContentsWrapper = styled.div`
 `;
 
 export const LandingPages = (): JSX.Element => {
-
   // モーダルに関するstateの初期値
   const loginInitialState = {
     isOpenDialog: false,
-    modalType: ""
-  }
+    modalType: '',
+  };
 
   // モーダルを管理するstate
   const [state, setState] = useState(loginInitialState);
@@ -197,20 +196,17 @@ export const LandingPages = (): JSX.Element => {
   // モバイルに関するstateの初期値
   const mobileInitialState = {
     display: false,
-    message: ""
-  }
+    message: '',
+  };
 
   // モバイルを管理するstate
   const [mobileState, setMobileState] = useState(mobileInitialState);
 
   // useContext
   const {
-    requestUserState: {
-      sessionState,
-      battleAudioState
-    },
+    requestUserState: { sessionState, battleAudioState },
     dispatch,
-    requestUserActionTyps
+    requestUserActionTyps,
   } = useContext(UserContext);
 
   // location
@@ -219,74 +215,73 @@ export const LandingPages = (): JSX.Element => {
   // 初めてLPページに訪れた場合、ログインしていない為、
   // dispatchのdata.sessionはfalseとなる
   useLayoutEffect(() => {
-    if(sessionState === false){
-      checkLoginStatus().then((data) => {
-        dispatch({
-          type: requestUserActionTyps.REQUEST_SUCCESS,
-          payload: {
-            session: data.session,
-            user: data.user,
+    if (sessionState === false) {
+      checkLoginStatus()
+        .then((data) => {
+          dispatch({
+            type: requestUserActionTyps.REQUEST_SUCCESS,
+            payload: {
+              session: data.session,
+              user: data.user,
+            },
+          });
+        })
+        .catch((e) => {
+          if (e.response.status === HTTP_STATUS_CODE.NOT_FOUND) {
+            dispatch({
+              type: requestUserActionTyps.REQUEST_FAILURE,
+              payload: {
+                errors: e.response.data.errors,
+              },
+            });
+          } else {
+            throw e;
           }
         });
-      }).catch((e) => {
-        if(e.response.status === HTTP_STATUS_CODE.NOT_FOUND){
-          dispatch({
-            type: requestUserActionTyps.REQUEST_FAILURE,
-            payload: {
-              errors: e.response.data.errors
-            }
-          });
-        } else {
-          throw e;
-        }
-      })
     }
   }, [
     dispatch,
     sessionState,
     requestUserActionTyps.REQUEST_SUCCESS,
-    requestUserActionTyps.REQUEST_FAILURE
+    requestUserActionTyps.REQUEST_FAILURE,
   ]);
 
   // ゲーム中のユーザーがトップページに戻ったときに
   // 音を消すuseEffect
   useEffect(() => {
-    if(battleAudioState.play) {
+    if (battleAudioState.play) {
       battleAudioState.audio.pause();
       battleAudioState.audio.currentTime = 0;
     }
-  },[
-    battleAudioState.play,
-    battleAudioState.audio
-  ])
+  }, [battleAudioState.play, battleAudioState.audio]);
 
   return (
     <>
       <Header
-        onClickLink={(modalType) => setState({
-          isOpenDialog: true,
-          modalType: modalType
-        })}
+        onClickLink={(modalType) =>
+          setState({
+            isOpenDialog: true,
+            modalType: modalType,
+          })
+        }
         setMobileState={setMobileState}
       />
       <MainWrapper>
-        {
-          location.state &&
-            <SessionFlashMessage
-              location={location}
-            />
-        }
+        {location.state && <SessionFlashMessage location={location} />}
         <MobileFlashMessage
           display={mobileState.display}
           message={mobileState.message}
           setMobileState={setMobileState}
         />
-        <BackGroundImageCover width="868" height="495" src={GroupBackGroundImage} alt="main-image" />
-        <MainTitleImageCover width="1187" height="354" src={MainTitleImage} alt="main-title"/>
+        <BackGroundImageCover
+          width="868"
+          height="495"
+          src={GroupBackGroundImage}
+          alt="main-image"
+        />
+        <MainTitleImageCover width="1187" height="354" src={MainTitleImage} alt="main-title" />
         <Filter />
-        <SubTitleSentence color={COLORS.SUB}>
-          正規表現を学ぶ狩りに出よう
-        </SubTitleSentence>
+        <SubTitleSentence color={COLORS.SUB}>正規表現を学ぶ狩りに出よう</SubTitleSentence>
         <Scroll to="gameContent" smooth={true}>
           <StartButton />
         </Scroll>
@@ -295,24 +290,32 @@ export const LandingPages = (): JSX.Element => {
         </Scroll>
       </MainWrapper>
       <SecondWrapper id="what'sRegex">
-        <SubText>
-          What's Regex Hunting？
-        </SubText>
+        <SubText>What's Regex Hunting？</SubText>
         <GameDescriptionSentence>
-          Regex Huntingは、凶悪なモンスターを倒しながら<br/>
+          Regex Huntingは、凶悪なモンスターを倒しながら
+          <br />
           正規表現が学べる学習ゲームです。
         </GameDescriptionSentence>
-        <SecondBattleSceneImageCover width="821" height="450" src={BattleSceneImage} alt="battle-scene"/>
+        <SecondBattleSceneImageCover
+          width="821"
+          height="450"
+          src={BattleSceneImage}
+          alt="battle-scene"
+        />
       </SecondWrapper>
       <ThirdWrapper>
         <GameDescriptionSentence>
-          アカウント作成すると、学習頻度や最速タイムを<br />確認できます。
+          アカウント作成すると、学習頻度や最速タイムを
+          <br />
+          確認できます。
         </GameDescriptionSentence>
         <ThirdMyPageImageCover width="914" height="501" src={MyPageImage} alt="my-page" />
       </ThirdWrapper>
       <FourthWrapper>
         <RankingDescriptionSentence>
-          全世界のハンターと競争して、<br />最強の正規表現ハンターを目指そう！
+          全世界のハンターと競争して、
+          <br />
+          最強の正規表現ハンターを目指そう！
         </RankingDescriptionSentence>
         <FourthRaknkingImageCover width="914" height="500" src={RaknkingImage} alt="ranking" />
       </FourthWrapper>
@@ -322,51 +325,57 @@ export const LandingPages = (): JSX.Element => {
         </GameStartDescriptionSentence>
         <GameContentsWrapper>
           <GameContent
-            difficulty='elementary'
+            difficulty="elementary"
             image={ElementaryGameContentImage}
             setMobileState={setMobileState}
           />
           <GameContent
-            difficulty='intermediate'
+            difficulty="intermediate"
             image={IntermediateGameContentImage}
             setMobileState={setMobileState}
           />
           <GameContent
-            difficulty='advanced'
+            difficulty="advanced"
             image={AdvancedGameContentImage}
             setMobileState={setMobileState}
           />
         </GameContentsWrapper>
       </FifthWrapper>
       <Footer />
-      {
-        state.isOpenDialog && state.modalType === "login" &&
-          <LoginDialog
-            isOpen={state.isOpenDialog}
-            onClose={() => setState({
+      {state.isOpenDialog && state.modalType === 'login' && (
+        <LoginDialog
+          isOpen={state.isOpenDialog}
+          onClose={() =>
+            setState({
               isOpenDialog: false,
-              modalType: ""
-            })}
-            onClick={() => setState({
+              modalType: '',
+            })
+          }
+          onClick={() =>
+            setState({
               isOpenDialog: true,
-              modalType: "signUp"
-            })}
-          />
-      }
-      {
-        state.isOpenDialog && state.modalType === "signUp" &&
-          <SignUpDialog
-            isOpen={state.isOpenDialog}
-            onClose={() => setState({
+              modalType: 'signUp',
+            })
+          }
+        />
+      )}
+      {state.isOpenDialog && state.modalType === 'signUp' && (
+        <SignUpDialog
+          isOpen={state.isOpenDialog}
+          onClose={() =>
+            setState({
               isOpenDialog: false,
-              modalType: ""
-            })}
-            onClick={() => setState({
+              modalType: '',
+            })
+          }
+          onClick={() =>
+            setState({
               isOpenDialog: true,
-              modalType: "login"
-            })}
-          />
-      }
+              modalType: 'login',
+            })
+          }
+        />
+      )}
     </>
   );
 };

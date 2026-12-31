@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 
 // DescriptonWrapper
@@ -22,22 +22,20 @@ const CreateAccountAgreeSentenceWrapper = styled(DescriptionWrapper)`
 
 export const CreateAccountSentence = (): JSX.Element => {
   return (
-    <>
-      <CreateAccountSentenceWrapper>
-        <CreateAccountAgreeSentenceWrapper>
-          アカウントを作成することにより、
-          <BlueBaseLink to="/policy" target="_blank" rel="noopener noreferrer">
-            利用規約
-          </BlueBaseLink>
-          および
-          <BlueBaseLink to="/privacy-policy" target="_blank" rel="noopener noreferrer">
-            プライバシーポリシー
-          </BlueBaseLink>
-          に同意するものとします。
-          <br />ユーザー名はランキングに表示されます。
-          (アカウント設定で編集や非表示が可能です)
-        </CreateAccountAgreeSentenceWrapper>
-      </CreateAccountSentenceWrapper>
-    </>
+    <CreateAccountSentenceWrapper>
+      <CreateAccountAgreeSentenceWrapper>
+        アカウントを作成することにより、
+        <BlueBaseLink to="/policy" target="_blank" rel="noopener noreferrer">
+          利用規約
+        </BlueBaseLink>
+        および
+        <BlueBaseLink to="/privacy-policy" target="_blank" rel="noopener noreferrer">
+          プライバシーポリシー
+        </BlueBaseLink>
+        に同意するものとします。
+        <br />
+        ユーザー名はランキングに表示されます。 (アカウント設定で編集や非表示が可能です)
+      </CreateAccountAgreeSentenceWrapper>
+    </CreateAccountSentenceWrapper>
   );
 };

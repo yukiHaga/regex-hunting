@@ -1,35 +1,29 @@
-import React, {
-  Fragment,
-  useState,
-  useEffect,
-  useLayoutEffect,
-  useContext,
-} from "react";
-import styled from "styled-components";
+import { useState, useEffect, useLayoutEffect, useContext, type JSX } from 'react';
+import styled from 'styled-components';
 
 // Presentational Components
-import { Header } from "../components/Headers/Header";
-import { Footer } from "../components/Footers/Footer";
-import { RankingBox } from "../components/Rankings/RankingBox";
-import { LoginDialog } from "../components/Dialogs/LoginDialog";
-import { SignUpDialog } from "../components/Dialogs/SignUpDialog";
+import { Header } from '../components/Headers/Header';
+import { Footer } from '../components/Footers/Footer';
+import { RankingBox } from '../components/Rankings/RankingBox';
+import { LoginDialog } from '../components/Dialogs/LoginDialog';
+import { SignUpDialog } from '../components/Dialogs/SignUpDialog';
 
 // Contextオブジェクト
-import { UserContext } from "../context/UserProvider";
+import { UserContext } from '../context/UserProvider';
 
 // ログイン状態を確認するAPIコール関数
-import { checkLoginStatus } from "../apis/checkLoginStatus";
+import { checkLoginStatus } from '../apis/checkLoginStatus';
 
 // ランキングを取得するAPIコール関数
-import { getRanking } from "../apis/ranking";
+import { getRanking } from '../apis/ranking';
 
 // HTTP_STATUS_CODE
-import { HTTP_STATUS_CODE } from "../constants";
+import { HTTP_STATUS_CODE } from '../constants';
 
 // rankingStateの型
-import { RankingState } from "../types/containers/rankings";
+import type { RankingState } from '../types/containers/rankings';
 
-import { BottomWrapper, CustomWrapper } from "../components/shared_style";
+import { BottomWrapper, CustomWrapper } from '../components/shared_style';
 
 // メインのラッパー
 const MainWrapper = styled.div`
@@ -51,12 +45,12 @@ export const Rankings = (): JSX.Element => {
     topTenIntermediate: [],
     topTenAdvanced: [],
     currentTopTenArray: [],
-    difficultyTitle: "初級編",
-    prevDifficultyTitle: "上級編",
-    nextDifficultyTitle: "中級編",
+    difficultyTitle: '初級編',
+    prevDifficultyTitle: '上級編',
+    nextDifficultyTitle: '中級編',
     slideIn: false,
     slideOut: false,
-    direction: "",
+    direction: '',
   };
 
   // ランキングを制御するstate
@@ -65,13 +59,13 @@ export const Rankings = (): JSX.Element => {
   // モーダルに関するstateの初期値
   const loginInitialState = {
     isOpenDialog: false,
-    modalType: "",
+    modalType: '',
   };
 
   // モバイルに関するstateの初期値
   const mobileInitialState = {
     display: false,
-    message: "",
+    message: '',
   };
 
   // モバイルを管理するstate
@@ -109,7 +103,6 @@ export const Rankings = (): JSX.Element => {
   }, [
     dispatch,
     sessionState,
-    requestUserActionTyps.REQUEST,
     requestUserActionTyps.REQUEST_SUCCESS,
     requestUserActionTyps.REQUEST_FAILURE,
   ]);
@@ -124,7 +117,7 @@ export const Rankings = (): JSX.Element => {
           topTenIntermediate: data.top_ten_intermediate,
           topTenAdvanced: data.top_ten_advanced,
           currentTopTenArray: data.top_ten_elementary,
-          difficultyTitle: "初級編",
+          difficultyTitle: '初級編',
         }));
       })
       .catch((e) => {
@@ -171,36 +164,36 @@ export const Rankings = (): JSX.Element => {
           <Footer />
         </BottomWrapper>
       </CustomWrapper>
-      {state.isOpenDialog && state.modalType === "login" && (
+      {state.isOpenDialog && state.modalType === 'login' && (
         <LoginDialog
           isOpen={state.isOpenDialog}
           onClose={() =>
             setState({
               isOpenDialog: false,
-              modalType: "",
+              modalType: '',
             })
           }
           onClick={() =>
             setState({
               isOpenDialog: true,
-              modalType: "signUp",
+              modalType: 'signUp',
             })
           }
         />
       )}
-      {state.isOpenDialog && state.modalType === "signUp" && (
+      {state.isOpenDialog && state.modalType === 'signUp' && (
         <SignUpDialog
           isOpen={state.isOpenDialog}
           onClose={() =>
             setState({
               isOpenDialog: false,
-              modalType: "",
+              modalType: '',
             })
           }
           onClick={() =>
             setState({
               isOpenDialog: true,
-              modalType: "login",
+              modalType: 'login',
             })
           }
         />

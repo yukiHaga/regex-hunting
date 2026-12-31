@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect} from 'react';
+import { useState, useEffect, type JSX } from 'react';
 import styled from 'styled-components';
 
 // フラッシュメッセージ関係のコンポーネント;
@@ -21,14 +21,13 @@ const JudgementMessageTitle = styled.div`
 // JudgementFlashMessageの引数の型
 type JudgementFlashMessageArg = {
   flashDisplay: boolean;
-  flashTitle: "" | "Good" | "Bad";
+  flashTitle: '' | 'Good' | 'Bad';
 };
 
 export const JudgementFlashMessage = ({
   flashDisplay,
   flashTitle,
 }: JudgementFlashMessageArg): JSX.Element => {
-
   const [display, setDisplay] = useState(flashDisplay);
 
   const handleClose = () => {
@@ -36,40 +35,30 @@ export const JudgementFlashMessage = ({
   };
 
   useEffect(() => {
-    if(flashDisplay) {
+    if (flashDisplay) {
       setDisplay(flashDisplay);
     }
-  },[
-    flashDisplay
-  ])
+  }, [flashDisplay]);
 
   return (
-    <>
-      <Snackbar
-        open={display}
-        autoHideDuration={2000}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'right'
-        }}
-        sx={{
-          position: 'fixed',
-          zIndex: 1100,
-          top: { xs: '12.5%', md: '12.5%' },
-          right: { xs: '1.5%', md: '1.5%' }
-        }}
-        onClose={handleClose}
-      >
-        <Alert
-          icon={false}
-          variant="filled"
-          severity={flashTitle === "Good" ? "success" : "error"}
-        >
-          <JudgementMessageTitle>
-            {flashTitle}
-          </JudgementMessageTitle>
-        </Alert>
-      </Snackbar>
-    </>
+    <Snackbar
+      open={display}
+      autoHideDuration={2000}
+      anchorOrigin={{
+        vertical: 'top',
+        horizontal: 'right',
+      }}
+      sx={{
+        position: 'fixed',
+        zIndex: 1100,
+        top: { xs: '12.5%', md: '12.5%' },
+        right: { xs: '1.5%', md: '1.5%' },
+      }}
+      onClose={handleClose}
+    >
+      <Alert icon={false} variant="filled" severity={flashTitle === 'Good' ? 'success' : 'error'}>
+        <JudgementMessageTitle>{flashTitle}</JudgementMessageTitle>
+      </Alert>
+    </Snackbar>
   );
 };

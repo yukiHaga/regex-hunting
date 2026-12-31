@@ -1,24 +1,20 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 declare global {
   interface Window {
-    gtag?: (
-      key: string,
-      trackingId: string,
-      config: { page_path: string }
-    ) => void;
+    gtag?: (key: string, trackingId: string, config: { page_path: string }) => void;
   }
 }
 
 export const useTracking = (
-  trackingId: string | undefined = process.env.REACT_APP_G_TRACKING_ID
+  trackingId: string | undefined = import.meta.env.VITE_G_TRACKING_ID,
 ) => {
-  let location = useLocation();
+  const location = useLocation();
 
   useEffect(() => {
     if (!window.gtag) return;
     if (!trackingId) return;
-    window.gtag("config", trackingId, { page_path: location.pathname });
+    window.gtag('config', trackingId, { page_path: location.pathname });
   }, [trackingId, location]);
 };

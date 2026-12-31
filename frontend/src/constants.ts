@@ -8,5 +8,5 @@ export const REQUEST_STATE = {
 export const HTTP_STATUS_CODE = {
   BAD_REQUEST: 400,
   NOT_FOUND: 404,
-  NOT_ACCEPTABLE: 406
+  NOT_ACCEPTABLE: 406,
 };

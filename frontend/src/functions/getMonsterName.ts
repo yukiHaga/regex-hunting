@@ -4,7 +4,7 @@ type GetMonsterName = (difficulty: string | undefined) => string | undefined;
 // QuestionBlock.jsx, Games.jsx, RestartButton.jsxでgetMonsterNameを使用する
 export const getMonsterName: GetMonsterName = (difficulty) => {
   let monsterName: string | undefined;
-  switch (difficulty){
+  switch (difficulty) {
     case 'elementary':
       monsterName = 'スクータムの群れ';
       break;

@@ -1,4 +1,4 @@
-import React from 'react';
+import type { JSX } from 'react';
 import styled from 'styled-components';
 import CircularProgress from '@mui/material/CircularProgress';
 
@@ -10,12 +10,9 @@ const CustomDiv = styled.div`
 `;
 
 export const CircularMask = (): JSX.Element => {
-
   return (
-    <>
-      <CustomDiv>
-        <CircularProgress />
-      </CustomDiv>
-    </>
+    <CustomDiv>
+      <CircularProgress />
+    </CustomDiv>
   );
 };

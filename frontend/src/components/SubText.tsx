@@ -1,4 +1,4 @@
-import React, { memo, ReactNode } from 'react';
+import { memo, type ReactNode, type JSX } from 'react';
 import styled from 'styled-components';
 import { COLORS } from '../style_constants';
 
@@ -20,12 +20,6 @@ const SubTextWrapper = styled.div`
   }
 `;
 
-export const SubText = memo(({ children }: {children: ReactNode}): JSX.Element => {
-  return (
-    <>
-      <SubTextWrapper>
-        {children}
-      </SubTextWrapper>
-    </>
-  );
+export const SubText = memo(({ children }: { children: ReactNode }): JSX.Element => {
+  return <SubTextWrapper>{children}</SubTextWrapper>;
 });

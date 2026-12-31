@@ -1,12 +1,12 @@
-import React, { createContext, useReducer, ReactNode} from "react";
+import React, { createContext, useReducer, type ReactNode, type JSX } from 'react';
 
 // Reducer関連をインポート
 import {
   initialState,
-  InitialState,
+  type InitialState,
   requestUserActionTyps,
   requestUserReducer,
-  Action
+  type Action,
 } from '../reducers/requestUser';
 
 // コンテキストのvalueの型
@@ -24,7 +24,7 @@ type UserContextType = {
 const initialContextValue = {
   requestUserState: initialState,
   dispatch: () => {},
-  requestUserActionTyps: requestUserActionTyps
+  requestUserActionTyps: requestUserActionTyps,
 };
 
 // UserContextというコンテキストオブジェクトを作成
@@ -33,8 +33,7 @@ export const UserContext = createContext<UserContextType>(initialContextValue);
 
 // JSX.Elementは、React.createElementの値の型を表す
 // ReactNodeは、コンポーネントの値の型を表す
-export const UserProvider = ({children}: {children: ReactNode}): JSX.Element => {
-
+export const UserProvider = ({ children }: { children: ReactNode }): JSX.Element => {
   // useReducerの第2引数がstateの初期値となる
   // dispatchの第1引数に自動的に入る
   const [requestUserState, dispatch] = useReducer(requestUserReducer, initialState);
@@ -48,9 +47,5 @@ export const UserProvider = ({children}: {children: ReactNode}): JSX.Element => 
   };
 
   // 拡張子.tsxを使わないと、JSXが書けない
-  return (
-    <UserContext.Provider value={value}>
-      {children}
-    </UserContext.Provider>
-  );
+  return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 };
