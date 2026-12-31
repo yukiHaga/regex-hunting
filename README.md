@@ -160,7 +160,7 @@ Gemfile を更新したときは、`docker compose build api` のあと `docker 
 | dev | AWS 上の検証用環境 | 環境変数 |
 | production | 本番環境 | 環境変数 |
 
-dev と production は、同じ Docker イメージ(`--target production`)と同じ設定で動き、違うのは環境変数の値だけです。
+dev と production は、同じ中身の Docker イメージと同じ設定で動き、違うのは環境変数の値だけです。イメージは `--target dev` と `--target production` で作り分け、`RAILS_ENV` はイメージに設定済みです。
 
 ```sh
 ./bin/rails db:prepare    # DBの作成とマイグレーション。サーバーの起動時には実行されない

@@ -47,12 +47,11 @@ ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 CMD ["./bin/rails", "server", "-b", "0.0.0.0", "-p", "3000"]
 
 # ------------------------------------------------------------------
-# 本番ビルドステージ（本番Gemのみ入れる）
+# デプロイ用ビルドステージ（devとproductionで共通。本番Gemのみ入れる）
 # ------------------------------------------------------------------
-FROM build-base AS build-prod
+FROM build-base AS build-deploy
 
-ENV RAILS_ENV="production" \
-    BUNDLE_DEPLOYMENT="1" \
+ENV BUNDLE_DEPLOYMENT="1" \
     BUNDLE_WITHOUT="development:test"
 
 COPY .ruby-version Gemfile Gemfile.lock ./
@@ -63,17 +62,16 @@ RUN bundle install && \
 COPY . .
 
 # ------------------------------------------------------------------
-# 本番環境ステージ（ECS / ECR Push用）
+# デプロイ用の共通ステージ（下のdevとproductionの元になる）
 # ------------------------------------------------------------------
-FROM base AS production
+FROM base AS deploy
 
-ENV RAILS_ENV="production" \
-    BUNDLE_DEPLOYMENT="1" \
+ENV BUNDLE_DEPLOYMENT="1" \
     BUNDLE_WITHOUT="development:test"
 
 # buildステージからインストール済みのGemとアプリコードのみをコピー
-COPY --from=build-prod /usr/local/bundle /usr/local/bundle
-COPY --from=build-prod /rails /rails
+COPY --from=build-deploy /usr/local/bundle /usr/local/bundle
+COPY --from=build-deploy /rails /rails
 
 # セキュリティのため非rootユーザーで実行
 RUN groupadd --system --gid 1000 rails && \
@@ -84,5 +82,24 @@ RUN groupadd --system --gid 1000 rails && \
 USER 1000:1000
 
 EXPOSE 3000
+
+# ------------------------------------------------------------------
+# 検証用環境ステージ（ECS / ECR Push用。AWS上のdev）
+# ------------------------------------------------------------------
+FROM deploy AS dev
+
+ENV RAILS_ENV="dev"
+
+ENTRYPOINT ["/rails/bin/docker-entrypoint"]
+CMD ["./bin/rails", "server", "-b", "0.0.0.0", "-p", "3000"]
+
+# ------------------------------------------------------------------
+# 本番環境ステージ（ECS / ECR Push用）
+# --targetを省略するとこのステージになるので、最後に置く
+# ------------------------------------------------------------------
+FROM deploy AS production
+
+ENV RAILS_ENV="production"
+
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 CMD ["./bin/rails", "server", "-b", "0.0.0.0", "-p", "3000"]
