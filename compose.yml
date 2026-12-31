@@ -26,6 +26,10 @@ services:
     volumes:
       - .:/rails
       - bundle_data:/usr/local/bundle
+    # OAuthなどを手元で試すときの値。ファイルが無くても起動する(.env.exampleを参照)
+    env_file:
+      - path: .env
+        required: false
     environment:
       RAILS_ENV: development
       DB_HOST: db

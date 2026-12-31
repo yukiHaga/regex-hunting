@@ -22,15 +22,18 @@
 /storage/*
 !/storage/.keep
 
-# Ignore master key for decrypting credentials and more.
+# 手元の値を書くファイル。名前の見本だけを共有する
+/.env*
+!/.env.example
+
+# 今は使っていない鍵。手元に残っている場合に、誤ってcommitしないよう除外を続ける
 /config/master.key
+/config/credentials/*.key
 
 # Ignore ruby gems
 /vendor/bundle
 
 /public
-
-/config/credentials/production.key
 
 config/settings.local.yml
 config/settings/*.local.yml
