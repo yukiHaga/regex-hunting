@@ -14,6 +14,8 @@ import { getJpDifficulty } from '../../functions/getJpDifficulty';
 // Contextオブジェクト
 import { UserContext } from '../../context/UserProvider';
 
+import { SITE_URL } from '../../urls/index';
+
 // InitialStateの型
 import type { InitialState } from '../../reducers/requestUser';
 
@@ -104,7 +106,7 @@ export const ResultShareButton = ({
 
   return (
     <ResultShareButtonWrapper
-      href={`https://twitter.com/share?text=${text}&hashtags=RegexHunting,正規表現,ゲーム&url=https://www.regex-hunting.com`}
+      href={`https://twitter.com/share?text=${text}&hashtags=RegexHunting,正規表現,ゲーム&url=${SITE_URL}`}
       target="_blank"
       rel="noopener noreferrer"
     >

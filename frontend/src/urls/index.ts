@@ -1,8 +1,10 @@
 const DEFAULT_API_URL = `${import.meta.env.VITE_SERVER_URL}/api/v1`;
+// 画面を公開しているURL。OAuthの戻り先と、結果のシェアに使う
+export const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://www.regex-hunting.com';
 const GITHUB_APP_ID = `${import.meta.env.VITE_GITHUB_APP_ID}`;
-const GITHUB_REDIRECT_URL = 'https://www.regex-hunting.com/callback/github/';
+const GITHUB_REDIRECT_URL = `${SITE_URL}/callback/github/`;
 const GOOGLE_APP_ID = `${import.meta.env.VITE_GOOGLE_APP_ID}`;
-const GOOGLE_REDIRECT_URL = 'https://www.regex-hunting.com/callback/google/';
+const GOOGLE_REDIRECT_URL = `${SITE_URL}/callback/google/`;
 const GOOGLE_SCOPE = 'email profile';
 
 // ゲーム関係

@@ -1,8 +1,9 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
+import { environment } from './vite/environment.ts';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), environment()],
   server: {
     // Rails側のCORS設定(config/initializers/cors.rb)がこのポートを許可している
     port: 3001,
