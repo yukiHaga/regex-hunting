@@ -137,12 +137,32 @@ docker compose exec api bundle exec rspec             # テストを実行
 
 Gemfile を更新したときは、`docker compose build api` のあと `docker compose run --rm api bundle install` を実行してください。
 
+#### 環境の一覧
+
+| RAILS_ENV | 用途 | 設定値の渡し方 |
+| :-- | :-- | :-- |
+| development | 手元のローカル環境(`docker compose`) | `compose.yml` と `.env`(なくても起動する) |
+| test | 自動テスト | `config/environments/test.rb` |
+| dev | AWS 上の検証用環境 | 環境変数 |
+| production | 本番環境 | 環境変数 |
+
+dev と production は、同じ Docker イメージ(`--target production`)と同じ設定で動き、違うのは環境変数の値だけです。
+
+```sh
+./bin/rails db:prepare    # DBの作成とマイグレーション。サーバーの起動時には実行されない
+./bin/rails db:seed_fu    # 初期データ(db/fixtures/production)を投入
+```
+
+ヘルスチェックには `/up` を使います。DB には接続せず、HTTP でも 200 を返します。
+
+手元で GitHub / Google ログインを試すときは、`.env.sample` を `.env` にコピーして値を書きます。`.env` は git 管理外です。
+
 ### インフラ
 
 - Amazon ECS
 - Amazon S3
-- MySQL 8.0
-- New Relic
+- Amazon CloudFront(dev のフロント配信)
+- MySQL 8.4
   <br>
 
 ## ER 図

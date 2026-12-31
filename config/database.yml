@@ -15,6 +15,13 @@ test:
   <<: *default
   database: regehun_test
 
-production:
+# 値が無いときは、config/environments/production.rbが起動を止める
+production: &production
   <<: *default
-  database: <%= ENV.fetch("DB_NAME") { "regehun_dev" } %>
+  username: <%= ENV['DB_USERNAME'].to_json %>
+  password: <%= ENV['DB_PASSWORD'].to_json %>
+  host: <%= ENV['DB_HOST'].to_json %>
+  database: <%= ENV['DB_NAME'].to_json %>
+
+dev:
+  <<: *production

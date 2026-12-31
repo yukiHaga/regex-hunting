@@ -1,5 +1,16 @@
 class Api::V1::GameManagementsController < ApplicationController
   MIN_TIMES = 14
+
+  # ログインせずに遊ぶ人の初期値
+  GUEST_USER = {
+    rank: 1,
+    total_experience: 0,
+    maximum_experience_per_rank: 500,
+    temporary_experience: 0,
+    prev_temporary_experience: 0,
+    active_title: '見習いハンター'
+  }.freeze
+
   skip_before_action :require_login
   skip_before_action :verify_authenticity_token, only: :start
   after_action :set_csrf_token_header, only: %i[start finish]
@@ -41,14 +52,14 @@ class Api::V1::GameManagementsController < ApplicationController
     # レベルアップしている場合、temporary_experienceが0になる
     # さらに、あるレベルに到達すると称号を解放する
     # current_userにsaltやcrypted_passwordなどのカラムを含めてjsonを送ってはダメ
-    if rank_up? && Settings.GAME_CONDITION_HASH.to_h.values.include?(params[:current_user][:rank] + 1)
-      current_user.release_new_title((Title.find_by(name: Settings.GAME_CONDITION_HASH.to_h.key(params[:current_user][:rank] + 1)))[:id])
+    if rank_up? && Title::RANK_UP_REWARDS.values.include?(params[:current_user][:rank] + 1)
+      current_user.release_new_title((Title.find_by(name: Title::RANK_UP_REWARDS.key(params[:current_user][:rank] + 1)))[:id])
       current_user.update(
         rank: params[:current_user][:rank] + 1,
         total_experience: params[:current_user][:total_experience],
         maximum_experience_per_rank: params[:current_user][:maximum_experience_per_rank] + 100,
         temporary_experience: 0,
-        active_title: Settings.GAME_CONDITION_HASH.to_h.key(params[:current_user][:rank] + 1)
+        active_title: Title::RANK_UP_REWARDS.key(params[:current_user][:rank] + 1)
       )
     elsif rank_up?
       current_user.update(
@@ -100,7 +111,7 @@ class Api::V1::GameManagementsController < ApplicationController
       @user = if current_user
                 User.handle_game_user_serializer(current_user)
               else
-                Settings.GUEST_USER.to_h
+                GUEST_USER
               end
     end
 

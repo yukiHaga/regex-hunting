@@ -41,6 +41,9 @@ Rails.application.configure do
   # ActionMailer::Base.deliveries array.
   config.action_mailer.delivery_method = :test
 
+  # フロントのURL。メール内のリンクとCORSの許可に使う
+  config.x.site_url = 'http://localhost:3001/'
+
   # Print deprecation notices to the stderr.
   config.active_support.deprecation = :stderr
 

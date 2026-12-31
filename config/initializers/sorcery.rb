@@ -81,15 +81,16 @@ Rails.application.config.sorcery.configure do |config|
   # Default: `[]`
   config.external_providers = %i[github google]
 
-  config.github.key = Rails.application.credentials.dig(:github, :key)
-  config.github.secret = Rails.application.credentials.dig(:github, :secret)
-  config.github.callback_url = Rails.application.credentials.dig(:github, :callback_url)
+  # 値が無いプロバイダーは、未設定のまま起動する(ログインだけができない)
+  config.github.key = ENV['GITHUB_KEY'].presence
+  config.github.secret = ENV['GITHUB_SECRET'].presence
+  config.github.callback_url = ENV['GITHUB_CALLBACK_URL'].presence
   config.github.user_info_mapping = { email: 'email', name: 'login' }
   config.github.scope = 'user:email'
 
-  config.google.key = Rails.application.credentials.dig(:google, :key)
-  config.google.secret = Rails.application.credentials.dig(:google, :secret)
-  config.google.callback_url = Rails.application.credentials.dig(:google, :callback_url)
+  config.google.key = ENV['GOOGLE_KEY'].presence
+  config.google.secret = ENV['GOOGLE_SECRET'].presence
+  config.google.callback_url = ENV['GOOGLE_CALLBACK_URL'].presence
   config.google.user_info_mapping = { email: 'email', name: 'given_name' }
   config.google.scope = 'https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile'
 

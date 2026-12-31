@@ -19,17 +19,11 @@ gem 'rack-cors'
 # User authentication
 gem 'sorcery', '~> 0.19.0'
 
-# 環境ごとに分けて定数を使用するためのgem
-gem 'config'
-
 # シリアライザー
 gem 'active_model_serializers', '~> 0.10.16'
 
 # seed_fu
 gem 'seed-fu'
-
-# new Relic
-gem 'newrelic_rpm'
 
 group :development, :test do
   # Call 'binding.break' anywhere in the code to stop execution and get a debugger console
@@ -51,7 +45,7 @@ group :development do
   gem 'rubocop-rails', require: false
 end
 
-group :production do
+group :production, :dev do
   # S3用のgem
   gem 'aws-sdk-s3', require: false
 end
