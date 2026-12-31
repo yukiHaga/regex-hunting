@@ -31,10 +31,6 @@ gem 'seed-fu'
 # new Relic
 gem 'newrelic_rpm'
 
-# Sentry
-gem 'sentry-rails'
-gem 'sentry-ruby'
-
 group :development, :test do
   # Call 'binding.break' anywhere in the code to stop execution and get a debugger console
   gem 'debug', require: 'debug/prelude'
