@@ -177,7 +177,6 @@ dev は production と同じ Docker イメージ(`--target production`)を `RAIL
 | `GITHUB_SECRET` | ※ | ○ | GitHub ログイン |
 | `GOOGLE_KEY` / `GOOGLE_CALLBACK_URL` | ※ | | Google ログイン |
 | `GOOGLE_SECRET` | ※ | ○ | Google ログイン |
-| `NEW_RELIC_LICENSE_KEY` | | ○ | 渡したときだけ New Relic に送信する |
 
 ※ 使わないなら省略できます。使う場合は、GitHub / Google ごとに 3 つともそろえます。
 
@@ -187,7 +186,6 @@ dev は production と同じ Docker イメージ(`--target production`)を `RAIL
 - Amazon S3
 - Amazon CloudFront(dev のフロント配信)
 - MySQL 8.0
-- New Relic
   <br>
 
 ## ER 図

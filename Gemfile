@@ -28,9 +28,6 @@ gem 'active_model_serializers', '~> 0.10.16'
 # seed_fu
 gem 'seed-fu'
 
-# new Relic
-gem 'newrelic_rpm'
-
 group :development, :test do
   # Call 'binding.break' anywhere in the code to stop execution and get a debugger console
   gem 'debug', require: 'debug/prelude'
