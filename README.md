@@ -157,33 +157,6 @@ dev と production は、同じ Docker イメージ(`--target production`)と同
 
 手元で GitHub / Google ログインを試すときは、`.env.sample` を `.env` にコピーして値を書きます。`.env` は git 管理外です。
 
-#### dev と production の環境変数
-
-必須のものが 1 つでも足りないと、足りない名前を表示して起動を止めます。
-
-「秘密」の欄が ○ の値は、SSM Parameter Store に `/regex-hunting/<RAILS_ENV>/<環境変数名>` の名前(例: `/regex-hunting/dev/DB_PASSWORD`)で、必ず `SecureString` として置きます。ECS のタスク定義の `secrets`(`valueFrom`)で環境変数として渡します。それ以外の値は、同じ場所に `String` で置くか、タスク定義の `environment` に書きます。dev と production には別の値を使います。
-
-| 名前 | 必須 | 秘密 | 内容 |
-| :-- | :-: | :-: | :-- |
-| `RAILS_ENV` | | | dev では `dev` を指定する。省略時は `production`(イメージの既定値) |
-| `SECRET_KEY_BASE` | ○ | ○ | Cookie などの暗号化に使う鍵。`openssl rand -hex 64` などで作る |
-| `APP_HOST` | ○ | | フロントの公開ドメイン(例: `dev.regex-hunting.com`)。`https://` は付けない |
-| `DB_HOST` / `DB_NAME` / `DB_USERNAME` | ○ | | MySQL の接続先 |
-| `DB_PASSWORD` | ○ | ○ | MySQL のパスワード |
-| `AWS_REGION` / `S3_BUCKET` | ○ | | 画像を保存する S3。認証には ECS タスクの IAM ロールを使う |
-| `SMTP_ADDRESS` | ○ | | メールサーバー |
-| `SMTP_USER_NAME` / `SMTP_PASSWORD` | ○ | ○ | メールサーバーの認証情報 |
-| `MAIL_FROM` | ○ | | メールの送信元アドレス |
-| `SMTP_PORT` | | | 省略時は 587 |
-| `CORS_ORIGINS` | | | API の呼び出しを許可するオリジン(カンマ区切り)。省略時は `https://APP_HOST` |
-| `COOKIE_DOMAIN` | | | セッション Cookie の domain。省略時は API のホストだけで有効。通常は省略する |
-| `GITHUB_KEY` / `GITHUB_CALLBACK_URL` | ※ | | GitHub ログイン |
-| `GITHUB_SECRET` | ※ | ○ | GitHub ログイン |
-| `GOOGLE_KEY` / `GOOGLE_CALLBACK_URL` | ※ | | Google ログイン |
-| `GOOGLE_SECRET` | ※ | ○ | Google ログイン |
-
-※ 使わないなら省略できます。使う場合は、GitHub / Google ごとに 3 つともそろえます。
-
 ### インフラ
 
 - Amazon ECS
