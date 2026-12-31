@@ -155,7 +155,7 @@ dev と production は、同じ Docker イメージ(`--target production`)と同
 
 ヘルスチェックには `/up` を使います。DB には接続せず、HTTP でも 200 を返します。
 
-手元で GitHub / Google ログインを試すときは、`.env.example` を `.env` にコピーして値を書きます。`.env` は git 管理外です。
+手元で GitHub / Google ログインを試すときは、`.env.sample` を `.env` にコピーして値を書きます。`.env` は git 管理外です。
 
 #### dev と production の環境変数
 

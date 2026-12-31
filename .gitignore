@@ -24,7 +24,7 @@
 
 # 手元の値を書くファイル。名前の見本だけを共有する
 /.env*
-!/.env.example
+!/.env.sample
 
 # 今は使っていない鍵。手元に残っている場合に、誤ってcommitしないよう除外を続ける
 /config/master.key
