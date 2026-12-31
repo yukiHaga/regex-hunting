@@ -149,8 +149,6 @@ docker compose exec api ./bin/rails db:seed_fu        # 初期データを投入
 docker compose exec api bundle exec rspec             # テストを実行
 ```
 
-初期データには、記録の入ったユーザーが13人います。`hunter01@example.com` 〜 `hunter13@example.com`、パスワード `password1` でログインできます。`db:seed_fu` をもう一度実行すると、この13人の記録は最初の状態に戻ります。
-
 Gemfile を更新したときは、`docker compose build api` のあと `docker compose run --rm api bundle install` を実行してください。
 
 #### 環境の一覧
